@@ -3,6 +3,8 @@ import { useState, type MouseEvent } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
 import { ThemeToggle } from "./ThemeToggle";
+import mark from "../assets/brand/mark-72.webp";
+import markDark from "../assets/brand/mark-dark-72.webp";
 
 type Mode = "landing" | "pro" | "student";
 
@@ -25,7 +27,8 @@ export function TopBar() {
   return (
     <header className={`topbar${open ? " open" : ""}`}>
       <NavLink to="/" className="brand">
-        <span className="brand-mark">LG</span>
+        <img className="brand-mark brand-mark-light" src={mark} width={36} height={36} alt="" />
+        <img className="brand-mark brand-mark-dark" src={markDark} width={36} height={36} alt="" />
         <span>Leuven Go</span>
       </NavLink>
 
