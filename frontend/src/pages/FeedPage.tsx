@@ -1,3 +1,4 @@
+import { Camera } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api } from "../api/client";
 import { errorMessage } from "../api/http";
@@ -84,7 +85,7 @@ function FeedResults({ clan, onTotal }: { clan?: string; onTotal: (n: number) =>
   if (photos.length === 0 && !loading) {
     return (
       <div className="card">
-        <EmptyState icon="🗑" title={clan ? `No reports for ${clan} yet` : "No reports yet"}>
+        <EmptyState icon={Camera} title={clan ? `No reports for ${clan} yet` : "No reports yet"}>
           Send one on WhatsApp or from your browser to see it here.
         </EmptyState>
       </div>

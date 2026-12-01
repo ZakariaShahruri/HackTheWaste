@@ -1,3 +1,4 @@
+import { CircleCheck } from "lucide-react";
 import { useState } from "react";
 import { api } from "../api/client";
 import { errorMessage } from "../api/http";
@@ -60,7 +61,7 @@ export default function OperationsPage() {
           <div style={{ marginTop: 12 }}>
             <AsyncContent
               state={orders}
-              empty={<EmptyState icon="✅" title="No work orders">Hotspots that reach three reports show up here.</EmptyState>}
+              empty={<EmptyState icon={CircleCheck} title="No work orders">Hotspots that reach three reports show up here.</EmptyState>}
             >
               {(list) => (
                 <div className="stack">

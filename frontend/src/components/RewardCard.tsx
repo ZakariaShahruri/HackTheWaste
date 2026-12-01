@@ -1,5 +1,16 @@
+import { Beer, Bike, BookOpen, Gift, Landmark, Shirt, Ticket, Utensils, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import type { RewardItemDto } from "../api/types";
+
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  Drinks: Beer,
+  Food: Utensils,
+  Transport: Bike,
+  Study: BookOpen,
+  Entertainment: Ticket,
+  Experience: Landmark,
+  Merch: Shirt,
+};
 
 interface Props {
   reward: RewardItemDto;
@@ -12,11 +23,12 @@ interface Props {
 /** A marketplace reward. Redeeming takes a second click to confirm, since it spends points. */
 export function RewardCard({ reward, blocker, busy, onRedeem }: Props) {
   const [confirming, setConfirming] = useState(false);
+  const CategoryIcon = CATEGORY_ICONS[reward.category] ?? Gift;
 
   return (
     <article className="card">
-      <div className="reward-art" style={{ background: gradientFor(reward.id) }} aria-hidden>
-        {iconFor(reward.category)}
+      <div className="reward-art" aria-hidden>
+        <CategoryIcon size={48} strokeWidth={1.5} />
       </div>
       <div className="spread" style={{ marginTop: 14 }}>
         <span className="tag">{reward.category}</span>
@@ -57,29 +69,4 @@ export function RewardCard({ reward, blocker, busy, onRedeem }: Props) {
       </div>
     </article>
   );
-}
-
-function gradientFor(seed: number): string {
-  const palettes = [
-    "linear-gradient(135deg, #f59e0b, #fb923c)",
-    "linear-gradient(135deg, #2563eb, #38bdf8)",
-    "linear-gradient(135deg, #16a34a, #22d3ee)",
-    "linear-gradient(135deg, #9333ea, #ec4899)",
-    "linear-gradient(135deg, #f43f5e, #fb7185)",
-    "linear-gradient(135deg, #0891b2, #14b8a6)",
-  ];
-  return palettes[seed % palettes.length];
-}
-
-function iconFor(category: string): string {
-  const map: Record<string, string> = {
-    Drinks: "🍺",
-    Food: "🍱",
-    Transport: "🚲",
-    Study: "📚",
-    Entertainment: "🎟",
-    Experience: "🏛",
-    Merch: "👕",
-  };
-  return map[category] ?? "🎁";
 }

@@ -1,11 +1,10 @@
+import { Camera, Trophy } from "lucide-react";
 import { Link } from "react-router";
 import { api } from "../api/client";
 import type { LeaderboardEntry } from "../api/types";
 import { useApi } from "../hooks/useApi";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
-
-const MEDALS = ["🥇", "🥈", "🥉"];
 
 export default function LeaderboardPage() {
   const board = useApi((signal) => api.leaderboard(signal));
@@ -20,12 +19,13 @@ export default function LeaderboardPage() {
           </div>
         </div>
         <Link to="/report" className="btn btn-accent btn-sm">
-          📱 Report litter
+          <Camera size={16} aria-hidden />
+          Report litter
         </Link>
       </div>
 
       <section className="card">
-        <AsyncContent state={board} empty={<EmptyState icon="🏆" title="No clans yet" />}>
+        <AsyncContent state={board} empty={<EmptyState icon={Trophy} title="No clans yet" />}>
           {(entries) => {
             const max = Math.max(1, ...entries.map((e) => e.points));
             return (
@@ -46,7 +46,7 @@ function BoardRow({ entry: e, leader, share }: { entry: LeaderboardEntry; leader
   return (
     <li className={`board-row${leader ? " board-leader" : ""}`}>
       <div className={`board-rank${e.rank <= 3 ? " top" : ""}`}>
-        {e.rank <= 3 ? MEDALS[e.rank - 1] : `#${e.rank}`}
+        #{e.rank}
       </div>
       <div className="board-emoji" aria-hidden>{e.emoji}</div>
       <div className="board-name">

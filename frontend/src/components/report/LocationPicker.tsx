@@ -1,3 +1,4 @@
+import { LocateFixed } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CircleMarker, useMap, useMapEvents } from "react-leaflet";
 import type { LatLngTuple } from "leaflet";
@@ -41,7 +42,8 @@ export function LocationPicker({ value, onChange }: Props) {
     <div className="location-picker">
       <div className="row location-actions">
         <button type="button" className="btn btn-ghost btn-sm" onClick={locate}>
-          📍 Use my location
+          <LocateFixed size={16} aria-hidden />
+          Use my location
         </button>
         <span className="muted">or tap the map where the litter is</span>
       </div>

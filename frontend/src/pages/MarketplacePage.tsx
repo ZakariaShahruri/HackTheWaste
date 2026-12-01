@@ -1,3 +1,4 @@
+import { Gift } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api/client";
@@ -97,7 +98,7 @@ export default function MarketplacePage() {
       <AsyncContent
         state={rewards}
         loading={<div className="reward-grid"><Skeleton count={3} className="reward-skeleton" /></div>}
-        empty={<div className="card"><EmptyState icon="🎁" title="No rewards on offer right now" /></div>}
+        empty={<div className="card"><EmptyState icon={Gift} title="No rewards on offer right now" /></div>}
       >
         {() => (
           <section className="reward-grid">

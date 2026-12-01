@@ -103,7 +103,7 @@ export function StudentMap({ faculties, segments, hotspots, selectedFaculty }: P
             pathOptions={{ color: "#7c2d12", weight: 1, dashArray: "4 3", fillColor: "#fb923c", fillOpacity: 0.5 }}
           >
             <Popup>
-              <strong>🔥 {h.label}</strong>
+              <strong>{h.label}</strong>
               <br />
               {h.reportCount} reports merged
               <br />

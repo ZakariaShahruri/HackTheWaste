@@ -1,3 +1,4 @@
+import { Camera } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import type { LatLngTuple } from "leaflet";
@@ -91,7 +92,7 @@ export function BrowserReport() {
             {photo ? (
               <img src={photo.url} alt="The photo you picked" />
             ) : (
-              <span>📸 Take a photo or choose one</span>
+              <span className="photo-drop-cta"><Camera size={20} aria-hidden /> Take a photo or choose one</span>
             )}
           </label>
         </li>

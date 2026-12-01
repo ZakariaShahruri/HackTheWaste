@@ -1,3 +1,4 @@
+import { Menu, X } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
@@ -36,7 +37,7 @@ export function TopBar() {
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? "✕" : "☰"}
+        {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
       </button>
 
       <div id="topbar-menu" className="topbar-menu" onClick={closeOnLink}>

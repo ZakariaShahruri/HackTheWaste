@@ -91,7 +91,7 @@ export default function ProfessionalDashboard() {
             <AsyncContent
               state={stats}
               isEmpty={(s) => s.topHotspots.length === 0}
-              empty={<EmptyState title="All clear ✨" />}
+              empty={<EmptyState title="All clear" />}
             >
               {(s) => (
                 <div className="stack">

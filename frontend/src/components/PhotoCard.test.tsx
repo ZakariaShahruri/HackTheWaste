@@ -22,7 +22,7 @@ describe("PhotoCard", () => {
     render(<PhotoCard photo={report} />);
 
     expect(screen.getByRole("img", { name: "Litter report at Oude Markt" })).toHaveAttribute("src", "/api/photos/abc");
-    expect(screen.getByText("📍 Oude Markt")).toBeInTheDocument();
+    expect(screen.getByText("Oude Markt")).toBeInTheDocument();
     expect(screen.getByText("32")).toBeInTheDocument();
     expect(screen.getByText("Plastic cups and cans around the benches.")).toBeInTheDocument();
     expect(screen.getAllByText(/^#/).map((t) => t.textContent)).toEqual(["#cans", "#cups"]);

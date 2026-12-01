@@ -1,3 +1,4 @@
+import { ArrowRight, Gift } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api/client";
@@ -10,7 +11,6 @@ import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
 import { FacultySwatch } from "../components/FacultySwatch";
 
-const MEDALS = ["🥇", "🥈", "🥉"];
 const RANKINGS_SHOWN = 8;
 const POLL = { pollMs: 8000 };
 
@@ -34,7 +34,7 @@ export default function StudentDashboard() {
     <div className="container">
       <section className="card student-hero">
         <div className="student-hero-title">
-          <span className="student-eyebrow">🎓 Leuven Go · student crew</span>
+          <span className="student-eyebrow">Leuven Go · student crew</span>
           <h1>{myFaculty ? `${myFaculty.emoji} ${myFaculty.name}` : "Pick your clan, claim your streets"}</h1>
           {myFaculty && myRank && (
             <div className="student-hero-rank">
@@ -89,7 +89,8 @@ export default function StudentDashboard() {
               </h2>
             </div>
             <Link to="/student/leaderboard" className="btn btn-ghost btn-sm">
-              Full leaderboard →
+              Full leaderboard
+              <ArrowRight size={16} aria-hidden />
             </Link>
           </div>
           <StudentMap
@@ -129,7 +130,10 @@ export default function StudentDashboard() {
             <div className="card-title">Streets to clean up</div>
             <h2 className="card-heading">Lowest scoring spots near you</h2>
           </div>
-          <Link to="/market" className="btn btn-accent btn-sm">🛍 Spend points</Link>
+          <Link to="/market" className="btn btn-accent btn-sm">
+            <Gift size={16} aria-hidden />
+            Spend points
+          </Link>
         </div>
         <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />}>
           {(list) => (
@@ -177,7 +181,7 @@ function RankingRow({ entry: e, selected, onToggle }: { entry: LeaderboardEntry;
       onClick={onToggle}
       style={{ borderColor: selected ? e.color : undefined }}
     >
-      <span className={`lb-rank${e.rank <= 3 ? " top" : ""}`}>{e.rank <= 3 ? MEDALS[e.rank - 1] : e.rank}</span>
+      <span className={`lb-rank${e.rank <= 3 ? " top" : ""}`}>{e.rank}</span>
       <span className="lb-emoji" aria-hidden>{e.emoji}</span>
       <span className="lb-name">
         <strong>{e.name}</strong>

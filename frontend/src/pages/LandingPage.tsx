@@ -1,3 +1,4 @@
+import { ArrowRight, Camera, Globe } from "lucide-react";
 import { Link } from "react-router";
 import { useApi } from "../hooks/useApi";
 import { api } from "../api/client";
@@ -26,7 +27,8 @@ export default function LandingPage() {
         <div className="landing-hero-cta">
           <WhatsAppReportCTA variant="inline" />
           <Link to="/report?via=browser" className="btn btn-ghost">
-            🌐 Try it in your browser
+            <Globe size={18} aria-hidden />
+            Try it in your browser
           </Link>
         </div>
       </section>
@@ -65,7 +67,7 @@ export default function LandingPage() {
             Heatmap, AI cleanliness scores per street segment, and Planon work-order
             monitoring.
           </p>
-          <span className="landing-arrow">→</span>
+          <span className="landing-arrow"><ArrowRight size={22} aria-hidden /></span>
         </Link>
 
         <Link to="/student" className="landing-card landing-card-student">
@@ -75,7 +77,7 @@ export default function LandingPage() {
             Pick your clan, claim your streets, climb the 24 Uur leaderboard, redeem
             rewards.
           </p>
-          <span className="landing-arrow">→</span>
+          <span className="landing-arrow"><ArrowRight size={22} aria-hidden /></span>
         </Link>
       </section>
 
@@ -88,8 +90,9 @@ export default function LandingPage() {
               Real-time trash reports from across Leuven
             </p>
           </div>
-          <Link to="/feed" style={{ fontSize: 14, color: "var(--primary)", fontWeight: 600 }}>
-            See all →
+          <Link to="/feed" className="text-link">
+            See all
+            <ArrowRight size={16} aria-hidden />
           </Link>
         </div>
 
@@ -98,7 +101,7 @@ export default function LandingPage() {
           isEmpty={(page) => page.content.length === 0}
           empty={
             <div className="card">
-              <EmptyState icon="🗑" title="No reports yet">
+              <EmptyState icon={Camera} title="No reports yet">
                 Send one on WhatsApp or from your browser to see it here.
               </EmptyState>
             </div>

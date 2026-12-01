@@ -1,3 +1,4 @@
+import { MessageCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { isWhatsAppConfigured } from "../lib/whatsapp";
 import { WhatsAppReportCTA } from "./WhatsAppReportCTA";
@@ -34,7 +35,7 @@ export function WhatsAppFloatingButton() {
         onClick={() => setOpen((o) => !o)}
         aria-label="Report litter on WhatsApp"
       >
-        {open ? "✕" : "💬"}
+        {open ? <X size={24} aria-hidden /> : <MessageCircle size={24} aria-hidden />}
       </button>
     </div>
   );

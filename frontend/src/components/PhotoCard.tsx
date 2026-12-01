@@ -1,3 +1,4 @@
+import { ImageOff, MapPin } from "lucide-react";
 import { useState } from "react";
 import { assetUrl } from "../api/http";
 import type { FeedItemDto } from "../api/types";
@@ -21,7 +22,7 @@ export function PhotoCard({ photo: p }: { photo: FeedItemDto }) {
           loading="lazy"
         />
       ) : (
-        <div className="feed-placeholder" aria-hidden>🗑</div>
+        <div className="feed-placeholder" aria-hidden><ImageOff size={40} strokeWidth={1.5} /></div>
       )}
 
       <div className="feed-meta">
@@ -33,7 +34,7 @@ export function PhotoCard({ photo: p }: { photo: FeedItemDto }) {
               </span>
             )}
             <div className="feed-username">{p.username}</div>
-            {p.segmentName && <div className="feed-location">📍 {p.segmentName}</div>}
+            {p.segmentName && <div className="feed-location"><MapPin size={12} aria-hidden /> {p.segmentName}</div>}
           </div>
           {p.cleanlinessScore != null ? (
             <ScoreChip score={p.cleanlinessScore} />

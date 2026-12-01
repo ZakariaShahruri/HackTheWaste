@@ -1,13 +1,14 @@
+import { Camera, Globe, MapPin, MessageCircle, Sparkles, Trophy } from "lucide-react";
 import { useSearchParams } from "react-router";
 import { WhatsAppReportCTA } from "../components/WhatsAppReportCTA";
 import { BrowserReport } from "../components/report/BrowserReport";
 import { isWhatsAppConfigured } from "../lib/whatsapp";
 
 const STEPS = [
-  { icon: "📍", title: "Send your location", desc: "Share a location pin in the chat — just where you're standing." },
-  { icon: "📸", title: "Send a photo", desc: "Snap the litter. Our AI checks it's a genuine on-site photo." },
-  { icon: "🤖", title: "Get an instant score", desc: "Gemini rates the cleanliness 0–100 and tags what it sees, in seconds." },
-  { icon: "🏆", title: "Score points for your clan", desc: "Text “clan CODE” once, and every report credits your faculty." },
+  { Icon: MapPin, title: "Send your location", desc: "Share a location pin in the chat — just where you're standing." },
+  { Icon: Camera, title: "Send a photo", desc: "Snap the litter. Our AI checks it's a genuine on-site photo." },
+  { Icon: Sparkles, title: "Get an instant score", desc: "Gemini rates the cleanliness 0–100 and tags what it sees, in seconds." },
+  { Icon: Trophy, title: "Score points for your clan", desc: "Text “clan CODE” once, and every report credits your faculty." },
 ];
 
 type Channel = "whatsapp" | "browser";
@@ -31,10 +32,12 @@ export default function ReportPage() {
       {whatsApp && (
         <div className="tabbar report-tabs" role="tablist" aria-label="How to report">
           <ChannelTab channel="whatsapp" current={channel} onSelect={() => setParams({}, { replace: true })}>
-            💬 WhatsApp
+            <MessageCircle size={16} aria-hidden />
+            WhatsApp
           </ChannelTab>
           <ChannelTab channel="browser" current={channel} onSelect={() => setParams({ via: "browser" }, { replace: true })}>
-            🌐 In your browser
+            <Globe size={16} aria-hidden />
+            In your browser
           </ChannelTab>
         </div>
       )}
@@ -84,7 +87,7 @@ function WhatsAppSteps() {
         <ol className="stack report-how-steps">
           {STEPS.map((s) => (
             <li key={s.title} className="card report-how-step">
-              <div className="report-how-icon" aria-hidden>{s.icon}</div>
+              <s.Icon className="report-how-icon" size={24} aria-hidden />
               <div>
                 <div className="report-how-title">{s.title}</div>
                 <div className="muted">{s.desc}</div>

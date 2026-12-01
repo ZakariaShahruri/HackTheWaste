@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import {
   WHATSAPP_JOIN_CODE,
@@ -23,7 +24,8 @@ export function WhatsAppReportCTA({ variant, message, className }: Props) {
       rel="noopener noreferrer"
       className="btn btn-whatsapp"
     >
-      💬 Report on WhatsApp
+      <MessageCircle size={18} aria-hidden />
+      Report on WhatsApp
     </a>
   );
 

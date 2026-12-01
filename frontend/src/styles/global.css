@@ -772,6 +772,9 @@
 }
 
 .tabbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   flex-shrink: 0;
   white-space: nowrap;
   border: none;
@@ -1060,7 +1063,8 @@
 }
 
 .state-icon {
-  font-size: 40px;
+  color: var(--text-2);
+  margin-bottom: 4px;
 }
 
 .state-title {
@@ -1127,15 +1131,21 @@
   min-width: 0;
 }
 
+.feed-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .feed-location,
 .feed-time {
-  display: block;
   font-size: 12px;
   color: var(--text-2);
   margin-top: 2px;
 }
 
 .feed-time {
+  display: block;
   margin-top: 8px;
   font-size: 11px;
 }
@@ -1385,6 +1395,15 @@
   font-size: 12px;
 }
 
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
 .link-btn {
   background: none;
   border: 0;
@@ -1524,7 +1543,8 @@
 }
 
 .report-how-icon {
-  font-size: 24px;
+  flex-shrink: 0;
+  color: var(--primary-text);
 }
 
 .report-how-title {
@@ -1538,7 +1558,9 @@
   gap: 24px;
 }
 
+/* Chrome sets tabular figures on list markers, and this font's tabular full stop is wide. */
 .report-steps > li::marker {
+  font-variant-numeric: normal;
   font-weight: 700;
   color: var(--primary-text);
 }
@@ -1595,6 +1617,12 @@
   width: 1px;
   height: 1px;
   opacity: 0;
+}
+
+.photo-drop-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .photo-drop.has-photo {
@@ -1695,6 +1723,7 @@
   }
   .menu-toggle {
     display: grid;
+    flex-shrink: 0;
     place-items: center;
     width: 40px;
     height: 40px;
