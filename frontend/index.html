@@ -14,7 +14,20 @@
       name="description"
       content="Report litter in Leuven with a photo on WhatsApp or in your browser. AI scores every street, hotspots dispatch cleaning crews, and student clans compete for the cleanest city."
     />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Picks the theme before first paint, so dark-mode visitors never see a white flash.
+      // src/lib/theme.ts takes over once the app loads.
+      (function () {
+        var saved;
+        try {
+          saved = localStorage.getItem("leuven-go-theme");
+        } catch (e) {}
+        var dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        if (dark) document.querySelector('meta[name="theme-color"]').content = "#181c19";
+      })();
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Leuven Go" />

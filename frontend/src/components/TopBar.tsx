@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
+import { ThemeToggle } from "./ThemeToggle";
 
 type Mode = "landing" | "pro" | "student";
 
@@ -66,6 +67,7 @@ export function TopBar() {
             </>
           )}
         </nav>
+        <ThemeToggle />
         <AuthArea />
       </div>
     </header>
