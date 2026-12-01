@@ -3,8 +3,8 @@ import { useState, type MouseEvent } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
 import { ThemeToggle } from "./ThemeToggle";
-import mark from "../assets/brand/mark-72.webp";
-import markDark from "../assets/brand/mark-dark-72.webp";
+import mark from "../assets/brand/mark-72.webp?no-inline";
+import markDark from "../assets/brand/mark-dark-72.webp?no-inline";
 import "./TopBar.css";
 
 type Mode = "landing" | "pro" | "student";
