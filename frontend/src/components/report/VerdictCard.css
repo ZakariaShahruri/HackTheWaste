@@ -1,0 +1,39 @@
+.verdict {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.verdict-photo {
+  width: 100%;
+  border-radius: var(--r-md);
+  display: block;
+}
+
+.verdict-score {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.verdict-description {
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+.verdict-points {
+  margin: 12px 0 0;
+  font-weight: 700;
+  color: var(--amber-text);
+}
+
+.verdict-actions {
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .verdict {
+      grid-template-columns: minmax(0, 1fr);
+    }
+}

@@ -10,6 +10,7 @@ import { byNeed, cleanest } from "../lib/scores";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
 import { FacultySwatch } from "../components/FacultySwatch";
+import "./StudentDashboard.css";
 
 const RANKINGS_SHOWN = 8;
 const POLL = { pollMs: 8000 };

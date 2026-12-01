@@ -1,0 +1,165 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-synthesis: none;
+}
+
+.brand-mark {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+/* The forest green disappears on the dark background, so dark mode gets the lifted green. */
+.brand-mark-dark,
+[data-theme="dark"] .brand-mark-light {
+  display: none;
+}
+
+[data-theme="dark"] .brand-mark-dark {
+  display: block;
+}
+
+.topbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav a,
+.nav button {
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-2);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.nav a.active,
+.nav a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.nav a.active {
+  color: var(--primary-text);
+}
+
+.nav .btn-primary,
+.nav .btn-primary:hover { color: var(--on-primary); background: var(--primary-hover); }
+
+.nav .btn-primary { background: var(--primary); }
+
+.nav .btn-ghost { color: var(--text); }
+
+/* topbar auth area */
+.topbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.topbar-user {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-points {
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  white-space: nowrap;
+  border-radius: var(--r-sm);
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+      flex-wrap: wrap;
+      padding: 10px 16px;
+    }
+
+  .menu-toggle {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      background: transparent;
+      color: inherit;
+    }
+
+  .topbar-menu {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+  .topbar.open .topbar-menu {
+      display: flex;
+    }
+
+  .nav {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+  .nav a,
+    .nav button {
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      font-size: 15px;
+    }
+
+  .topbar-auth {
+      flex-wrap: wrap;
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+}

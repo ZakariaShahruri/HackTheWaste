@@ -7,6 +7,7 @@ import { ClanPills } from "../components/ClanPills";
 import { PhotoCard } from "../components/PhotoCard";
 import { EmptyState, ErrorState, Skeleton } from "../components/States";
 import type { FeedItemDto } from "../api/types";
+import "./FeedPage.css";
 
 const PAGE_SIZE = 12;
 

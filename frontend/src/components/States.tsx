@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import "./States.css";
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (

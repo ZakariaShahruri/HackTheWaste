@@ -1,6 +1,7 @@
 import type { FacultyDto } from "../api/types";
 import { readableText } from "../lib/colors";
 import { Skeleton } from "./States";
+import "./ClanPills.css";
 
 // Roughly how many clans there are, so the pills don't push the page down when they arrive.
 const PLACEHOLDERS = 21;

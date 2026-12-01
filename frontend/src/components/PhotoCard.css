@@ -1,0 +1,124 @@
+/* photo feed */
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.feed-card {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.feed-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.feed-photo {
+  aspect-ratio: 1;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.feed-placeholder {
+  aspect-ratio: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-2);
+  background: var(--surface-2);
+}
+
+.feed-skeleton {
+  aspect-ratio: 1;
+  min-height: 280px;
+}
+
+.feed-meta {
+  padding: 12px 14px 14px;
+}
+
+.feed-clan {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  letter-spacing: 0.04em;
+}
+
+.feed-username {
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed-tag {
+  font-size: 11px;
+  color: var(--primary-text);
+  background: var(--primary-soft);
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  font-weight: 500;
+}
+
+.feed-heading {
+  align-items: flex-start;
+}
+
+.feed-who {
+  min-width: 0;
+}
+
+.feed-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.feed-location,
+.feed-time {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+
+.feed-time {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.feed-pending {
+  font-size: 10px;
+  color: var(--text-2);
+  border: 1px dashed var(--border);
+  border-radius: var(--r-sm);
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.feed-description {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.feed-tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

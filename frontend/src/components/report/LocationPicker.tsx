@@ -4,6 +4,7 @@ import { CircleMarker, useMap, useMapEvents } from "react-leaflet";
 import type { LatLngTuple } from "leaflet";
 import { MapBase } from "../Map/MapBase";
 import { isInLeuven } from "../Map/leuvenMap";
+import "./LocationPicker.css";
 
 interface Props {
   value: LatLngTuple | null;

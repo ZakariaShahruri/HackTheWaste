@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { hasSlowReads, subscribeToSlowReads } from "../api/slowReads";
+import "./ServerWakeNotice.css";
 
 /** Tells visitors the backend is starting, so a slow first load doesn't look broken. */
 export function ServerWakeNotice() {

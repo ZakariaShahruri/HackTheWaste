@@ -1,6 +1,7 @@
 import { Beer, Bike, BookOpen, Gift, Landmark, Shirt, Ticket, Utensils, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import type { RewardItemDto } from "../api/types";
+import "./RewardCard.css";
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Drinks: Beer,

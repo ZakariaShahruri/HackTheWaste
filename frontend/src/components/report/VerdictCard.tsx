@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { assetUrl } from "../../api/http";
 import type { DemoReportResult } from "../../api/types";
 import { ScoreChip } from "../ScoreChip";
+import "./VerdictCard.css";
 
 interface Props {
   result: DemoReportResult;

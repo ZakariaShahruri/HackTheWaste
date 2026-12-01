@@ -5,6 +5,7 @@ import type { LeaderboardEntry } from "../api/types";
 import { useApi } from "../hooks/useApi";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
+import "./LeaderboardPage.css";
 
 export default function LeaderboardPage() {
   const board = useApi((signal) => api.leaderboard(signal));

@@ -1,0 +1,40 @@
+/* Bottom left, clear of the floating WhatsApp button, and above map legends. */
+.wake-notice {
+  position: fixed;
+  left: 16px;
+  right: 88px;
+  bottom: 20px;
+  z-index: 600;
+  max-width: 400px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-overlay);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.wake-notice-detail {
+  margin-top: 2px;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+.wake-spinner {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border: 2px solid color-mix(in srgb, var(--on-primary) 35%, transparent);
+  border-top-color: var(--on-primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

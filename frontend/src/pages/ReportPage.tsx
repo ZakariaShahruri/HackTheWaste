@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { WhatsAppReportCTA } from "../components/WhatsAppReportCTA";
 import { BrowserReport } from "../components/report/BrowserReport";
 import { isWhatsAppConfigured } from "../lib/whatsapp";
+import "./ReportPage.css";
 
 const STEPS = [
   { Icon: MapPin, title: "Send your location", desc: "Share a location pin in the chat — just where you're standing." },

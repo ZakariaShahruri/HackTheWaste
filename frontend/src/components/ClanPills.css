@@ -1,0 +1,32 @@
+/* clan pickers on the feed and sign-up */
+.clan-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.clan-pill {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--clan, var(--border));
+}
+
+.clan-pill-skeleton {
+  width: 62px;
+  height: 30px;
+  border-radius: var(--r-md);
+}
+
+.clan-pill.active {
+  background: var(--clan, var(--text));
+  color: var(--clan-ink, var(--on-primary));
+}
+
+.clan-pill-none.active {
+  background: var(--text);
+}
+
+.form-grid .clan-pills {
+  margin-bottom: 0;
+}

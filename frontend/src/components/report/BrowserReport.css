@@ -1,0 +1,95 @@
+.report-steps {
+  margin: 0;
+  padding: 0 0 0 22px;
+  display: grid;
+  gap: 24px;
+}
+
+/* Chrome sets tabular figures on list markers, and this font's tabular full stop is wide. */
+.report-steps > li::marker {
+  font-variant-numeric: normal;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.report-step-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.report-step-title .muted {
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.photo-drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.photo-drop:focus-within {
+  outline: 2px solid var(--primary-text);
+  outline-offset: 2px;
+}
+
+.photo-drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.photo-drop-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo-drop.has-photo {
+  border-style: solid;
+  padding: 0;
+}
+
+.photo-drop img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.clan-select {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.report-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.report-hint a {
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.report-submit {
+  margin-top: 20px;
+  width: 100%;
+  justify-content: center;
+  padding: 12px 16px;
+}

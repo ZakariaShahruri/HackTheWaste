@@ -1,0 +1,47 @@
+.wa-float-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 500;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: var(--on-whatsapp);
+  border: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-overlay);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.wa-float-btn:hover {
+  transform: translateY(-2px);
+}
+
+.wa-float-btn:active {
+  transform: scale(0.96);
+}
+
+.wa-float-popover {
+  position: fixed;
+  bottom: 84px;
+  right: 20px;
+  z-index: 500;
+  width: 220px;
+  padding: 16px;
+}
+
+@media (max-width: 760px) {
+  .wa-float-btn {
+      width: 48px;
+      height: 48px;
+      right: 16px;
+      bottom: 16px;
+    }
+
+  .wa-float-popover {
+      right: 16px;
+      bottom: 72px;
+    }
+}

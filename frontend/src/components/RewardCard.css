@@ -1,0 +1,18 @@
+.reward-art {
+  height: 140px;
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+.reward-action {
+  white-space: nowrap;
+}
+
+.reward-stock,
+.reward-sponsor {
+  font-size: 12px;
+  color: var(--text-2);
+}

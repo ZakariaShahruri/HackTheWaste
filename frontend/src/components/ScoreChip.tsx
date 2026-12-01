@@ -1,5 +1,6 @@
 import { filled } from "../lib/colors";
 import { scoreColor } from "../lib/scores";
+import "./ScoreChip.css";
 
 export function ScoreChip({ score }: { score: number | null }) {
   if (score === null) {

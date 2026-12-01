@@ -1,4 +1,5 @@
 import type { RedemptionDto } from "../api/types";
+import "./VoucherList.css";
 
 /** The rewards a user has redeemed, with the codes to show at the counter. */
 export function VoucherList({ redemptions }: { redemptions: RedemptionDto[] }) {

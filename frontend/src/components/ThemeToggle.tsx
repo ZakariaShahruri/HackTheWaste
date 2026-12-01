@@ -1,5 +1,6 @@
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { setPreference, useThemePreference, type ThemePreference } from "../lib/theme";
+import "./ThemeToggle.css";
 
 const OPTIONS: { value: ThemePreference; label: string; Icon: LucideIcon }[] = [
   { value: "system", label: "Match system theme", Icon: Monitor },

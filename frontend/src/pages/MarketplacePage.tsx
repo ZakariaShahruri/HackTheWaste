@@ -11,6 +11,7 @@ import { VoucherList } from "../components/VoucherList";
 import { useAuth } from "../context/auth";
 import { useApi } from "../hooks/useApi";
 import { redeemBlocker } from "../lib/rewards";
+import "./MarketplacePage.css";
 
 export default function MarketplacePage() {
   const { user, setPoints } = useAuth();

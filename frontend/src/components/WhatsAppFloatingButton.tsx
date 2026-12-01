@@ -2,6 +2,7 @@ import { MessageCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { isWhatsAppConfigured } from "../lib/whatsapp";
 import { WhatsAppReportCTA } from "./WhatsAppReportCTA";
+import "./WhatsAppFloatingButton.css";
 
 export function WhatsAppFloatingButton() {
   const [open, setOpen] = useState(false);

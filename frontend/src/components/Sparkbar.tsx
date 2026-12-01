@@ -1,4 +1,5 @@
 import type { TimeBucket } from "../api/types";
+import "./Sparkbar.css";
 
 export function Sparkbar({ data }: { data: TimeBucket[] }) {
   if (!data?.length) return <div className="muted">No data</div>;

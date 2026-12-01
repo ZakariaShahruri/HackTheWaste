@@ -5,6 +5,7 @@ import type { FeedItemDto } from "../api/types";
 import { filled } from "../lib/colors";
 import { timeAgo } from "../lib/time";
 import { ScoreChip } from "./ScoreChip";
+import "./PhotoCard.css";
 
 /** One report in the photo feed: the photo, who sent it, where, and the AI's verdict. */
 export function PhotoCard({ photo: p }: { photo: FeedItemDto }) {

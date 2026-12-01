@@ -11,6 +11,7 @@ import { shrinkPhoto } from "../../lib/photos";
 import { reportErrorMessage } from "../../lib/reportErrors";
 import { LocationPicker } from "./LocationPicker";
 import { VerdictCard } from "./VerdictCard";
+import "./BrowserReport.css";
 
 interface Filed {
   result: DemoReportResult;

@@ -8,6 +8,7 @@ import { StatusTag } from "../components/StatusTag";
 import { HotspotMap } from "../components/Map/HotspotMap";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
+import "./OperationsPage.css";
 
 export default function OperationsPage() {
   const orders = useApi((signal) => api.workOrders(signal));

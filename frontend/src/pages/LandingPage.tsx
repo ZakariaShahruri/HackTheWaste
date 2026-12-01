@@ -6,6 +6,7 @@ import { AsyncContent } from "../components/AsyncContent";
 import { PhotoCard } from "../components/PhotoCard";
 import { EmptyState, Skeleton } from "../components/States";
 import { WhatsAppReportCTA } from "../components/WhatsAppReportCTA";
+import "./LandingPage.css";
 
 export default function LandingPage() {
   const POLL = { pollMs: 10000 };
