@@ -1,0 +1,98 @@
+/*
+ * Design tokens. Light is the default; the inline script in index.html sets
+ * data-theme="dark" on <html> before first paint when the visitor (or their
+ * system) prefers dark, so components only ever read these variables.
+ */
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #efede7;
+  --border: #e3e0d8;
+  --border-strong: #cbc6ba;
+  --text: #1b1f1c;
+  --text-2: #5a605c;
+
+  --primary: #065536;
+  --primary-hover: #04452b;
+  --primary-soft: #e2efe7;
+  --primary-text: #065536;
+  --on-primary: #ffffff;
+
+  /* Points, rewards and top ranks. */
+  --amber: #d4900f;
+  --amber-text: #8a5600;
+  --amber-soft: #fbf0d9;
+  --on-amber: #1b1f1c;
+
+  /* The rare accent: live dots, new badges, chart highlights. Never next to scores. */
+  --pink: #ff2e88;
+  --pink-text: #c2185b;
+  --pink-soft: #ffe3ef;
+
+  --success: #1f7a47;
+  --success-soft: #e3f2e8;
+  --warning: #a15c07;
+  --warning-soft: #fdf0dc;
+  --danger: #b3261e;
+  --danger-soft: #fbe5e3;
+  --info: #1f5fa6;
+  --info-soft: #e3edf8;
+
+  /* WhatsApp's own green, only on WhatsApp buttons; too light for white text. */
+  --whatsapp: #25d366;
+  --on-whatsapp: #1b1f1c;
+
+  --shadow-overlay: 0 12px 32px rgba(20, 24, 21, 0.16), 0 2px 6px rgba(20, 24, 21, 0.08);
+
+  --font-sans: "Schibsted Grotesk", "Schibsted Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Young Serif", "Young Serif Fallback", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #111412;
+  --surface: #181c19;
+  --surface-2: #20251f;
+  --border: #2b312d;
+  --border-strong: #3b423d;
+  --text: #e8eae6;
+  --text-2: #a3aaa5;
+
+  --primary: #2f7a52;
+  --primary-hover: #38905f;
+  --primary-soft: #18301f;
+  --primary-text: #6fbf8f;
+
+  --amber: #e3a93a;
+  --amber-text: #f0c36b;
+  --amber-soft: #33270f;
+
+  --pink: #ff5fa2;
+  --pink-text: #ff7db3;
+  --pink-soft: #3a1426;
+
+  --success: #5cc08a;
+  --success-soft: #16301f;
+  --warning: #e9a64c;
+  --warning-soft: #33240f;
+  --danger: #f2837a;
+  --danger-soft: #3a1715;
+  --info: #7db0ec;
+  --info-soft: #14243a;
+
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+
+  color-scheme: dark;
+}

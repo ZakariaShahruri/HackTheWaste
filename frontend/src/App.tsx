@@ -32,15 +32,10 @@ const HIDE_FLOATING_WHATSAPP = ["/", "/report", "/login", "/signup"];
 export default function App() {
   const location = useLocation();
   const path = location.pathname;
-  const themeClass = path.startsWith("/pro")
-    ? "theme-pro"
-    : path.startsWith("/student") || path.startsWith("/market")
-      ? "theme-student"
-      : "";
 
   return (
     <AuthProvider>
-      <div className={`app-shell ${themeClass}`}>
+      <div className="app-shell">
         <TopBar />
         {!HIDE_FLOATING_WHATSAPP.includes(path) && <WhatsAppFloatingButton />}
         <ServerWakeNotice />

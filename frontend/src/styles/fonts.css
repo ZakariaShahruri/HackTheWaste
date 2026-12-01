@@ -1,0 +1,35 @@
+/* Both families are SIL OFL, subset to Latin + Latin Extended-A; licences sit next to the files. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk-latin-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Young Serif";
+  src: url("/fonts/young-serif-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Local fonts scaled to the web fonts' metrics, so the swap doesn't shift the layout. */
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 104.1%;
+  ascent-override: 93.81%;
+  descent-override: 24.76%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Young Serif Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 113.04%;
+  ascent-override: 92.53%;
+  descent-override: 32.38%;
+  line-gap-override: 0%;
+}
