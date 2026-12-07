@@ -4,3 +4,7 @@ numpy==2.5.5
 fastapi==0.163.2
 uvicorn[standard]==0.54.0
 joblib==1.6.0
+# Pulled in by fastapi. 1.46 deprecates the opentelemetry._logs module fastapi
+# still imports, and pytest's filterwarnings = error turns that into a failure.
+# Drop this pin once fastapi imports opentelemetry.logs instead.
+opentelemetry-api==1.45.3
