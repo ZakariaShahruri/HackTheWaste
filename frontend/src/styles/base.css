@@ -35,6 +35,12 @@ button {
   cursor: pointer;
 }
 
+/* Checkboxes and sliders in the brand green instead of the browser's blue. */
+input[type="checkbox"],
+input[type="range"] {
+  accent-color: var(--primary);
+}
+
 h1,
 h2,
 h3,

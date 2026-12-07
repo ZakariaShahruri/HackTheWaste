@@ -12,6 +12,7 @@ import { reportErrorMessage } from "../../lib/reportErrors";
 import { LocationPicker } from "./LocationPicker";
 import { VerdictCard } from "./VerdictCard";
 import { Button } from "../Button";
+import { Select } from "../Field";
 import "./BrowserReport.css";
 
 interface Filed {
@@ -103,14 +104,14 @@ export function BrowserReport() {
           <h2 className="report-step-title">
             Score for a clan <span className="muted">(optional)</span>
           </h2>
-          <select name="clan" aria-label="Clan" className="clan-select" value={clan} onChange={(e) => setClan(e.target.value)}>
+          <Select name="clan" aria-label="Clan" className="clan-select" value={clan} onChange={(e) => setClan(e.target.value)}>
             <option value="">No clan</option>
             {(faculties.data ?? []).map((f) => (
               <option key={f.id} value={f.shortCode}>
                 {f.emoji} {f.name === f.shortCode ? f.name : `${f.name} (${f.shortCode})`}
               </option>
             ))}
-          </select>
+          </Select>
           {!user && (
             <p className="muted report-hint">
               <Link to="/login" state={{ from: { pathname: "/report" } }}>Log in</Link> to earn points you can spend on

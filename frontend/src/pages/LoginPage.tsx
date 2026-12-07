@@ -4,6 +4,7 @@ import { useAuth } from "../context/auth";
 import { errorMessage, isApiError } from "../api/http";
 import { AuthCard } from "../components/AuthCard";
 import { Button } from "../components/Button";
+import { TextField } from "../components/Field";
 
 /** Public demo account seeded by the backend (leuvengo.demo.*). */
 const DEMO_CREW = { email: "crew@leuvengo.demo", password: "cleanleuven" };
@@ -44,31 +45,22 @@ export default function LoginPage() {
       }
     >
       <form onSubmit={handleSubmit} className="form-grid">
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            placeholder="you@example.com"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            placeholder="••••••••"
-          />
-        </div>
+        <TextField
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <TextField
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
 
         {error && (
           <div role="alert" className="form-error">

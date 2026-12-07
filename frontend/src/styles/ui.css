@@ -272,21 +272,92 @@
   gap: 14px;
 }
 
-.form-grid label {
-  font-size: 13px;
-  font-weight: 600;
+/* Form controls: one height, one border, and a red border plus message when invalid. */
+.control {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  /* 16px or more, or iOS zooms the page when the field gets focus. */
+  font-size: 16px;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.control::placeholder {
   color: var(--text-2);
 }
 
-.form-grid input,
-.form-grid select {
-  border: 1px solid var(--border-strong);
-  padding: 10px 12px;
-  border-radius: var(--r-md);
+.control:hover:not(:disabled) {
+  border-color: var(--text-2);
+}
+
+.control:focus-visible {
+  border-color: var(--primary-text);
+  outline-offset: 0;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.control[aria-invalid="true"]:focus-visible {
+  outline-color: var(--danger);
+}
+
+.control:disabled {
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: not-allowed;
+}
+
+.select {
+  position: relative;
+  display: block;
+}
+
+.select .control {
+  appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.select-chevron {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
   font-size: 14px;
-  width: 100%;
-  background: var(--surface);
-  color: var(--text);
+  font-weight: 600;
+}
+
+.field-label .muted {
+  font-weight: 400;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
 }
 
 /* One row that scrolls sideways when it doesn't fit, e.g. categories on a phone. */
@@ -360,6 +431,10 @@
   font-size: 14px;
 }
 
+.form-grid .form-error {
+  margin-top: 0;
+}
+
 @media (max-width: 900px) {
   .split,
     .split-even {
@@ -388,24 +463,4 @@
   .kpi-value {
       font-size: 26px;
     }
-}
-.field-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-2);
-  margin-bottom: 8px;
-}
-
-.field-label .muted {
-  font-weight: 400;
-}
-
-.form-grid .form-error {
-  margin-top: 0;
-}
-
-.field-hint {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--text-2);
 }

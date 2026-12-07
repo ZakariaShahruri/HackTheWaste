@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
 import { errorMessage, isApiError } from "../api/http";
@@ -7,6 +7,7 @@ import { api } from "../api/client";
 import { AuthCard } from "../components/AuthCard";
 import { ClanPills } from "../components/ClanPills";
 import { Button } from "../components/Button";
+import { TextField } from "../components/Field";
 
 export default function SignupPage() {
   const { register, loading } = useAuth();
@@ -16,6 +17,9 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
+  // The mismatch shows once they leave the field or submit, not on every keystroke while typing.
+  const [confirmChecked, setConfirmChecked] = useState(false);
+  const confirmRef = useRef<HTMLInputElement>(null);
   const [clan, setClan] = useState<string | undefined>(undefined);
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,7 +28,8 @@ export default function SignupPage() {
     e.preventDefault();
     setError(null);
     if (password !== confirm) {
-      setError("Passwords do not match");
+      setConfirmChecked(true);
+      confirmRef.current?.focus();
       return;
     }
     try {
@@ -34,6 +39,8 @@ export default function SignupPage() {
       setError(isApiError(err, 409) ? "Email is already registered" : errorMessage(err, "Sign up failed"));
     }
   }
+
+  const confirmError = confirmChecked && password !== confirm ? "This doesn't match the password above" : null;
 
   return (
     <AuthCard
@@ -47,46 +54,36 @@ export default function SignupPage() {
       }
     >
       <form onSubmit={handleSubmit} className="form-grid">
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            placeholder="you@example.com"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            minLength={8}
-            maxLength={72}
-            placeholder="At least 8 characters"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="confirm">Confirm password</label>
-          <input
-            id="confirm"
-            type="password"
-            autoComplete="new-password"
-            value={confirm}
-            onChange={(e) => setConfirm(e.target.value)}
-            required
-            placeholder="Repeat your password"
-          />
-        </div>
+        <TextField
+          label="Email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <TextField
+          label="Password"
+          hint="At least 8 characters."
+          type="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+          minLength={8}
+          maxLength={72}
+        />
+        <TextField
+          ref={confirmRef}
+          label="Confirm password"
+          error={confirmError}
+          type="password"
+          autoComplete="new-password"
+          value={confirm}
+          onChange={(e) => setConfirm(e.target.value)}
+          onBlur={() => setConfirmChecked(confirm !== "")}
+          required
+        />
 
         <div>
           <div className="field-label">
