@@ -8,6 +8,15 @@
   border: 1px solid var(--border);
 }
 
+/* The background shows while tiles load, so it matches the basemap's tone. */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+  background: var(--surface-2);
+  font-family: var(--font-sans);
+}
+
 /* The OpenStreetMap fallback is bright and busy: quieten it, and turn it dark in dark mode. */
 .map-shell-muted .leaflet-tile-pane {
   filter: saturate(0.25) contrast(0.9) brightness(1.06);
@@ -17,45 +26,288 @@
   filter: invert(1) hue-rotate(180deg) saturate(0.25) brightness(0.85) contrast(0.9);
 }
 
-.leaflet-container {
-  height: 100%;
-  width: 100%;
-  z-index: 1;
+/* Leaflet's controls, popups and tooltips on the theme (its own CSS is light only). */
+.map-shell .leaflet-bar {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: none;
+  overflow: hidden;
 }
 
-/* Top right, clear of the attribution and the floating WhatsApp button. */
-.legend {
-  font-variant-numeric: tabular-nums;
-  position: absolute;
-  top: 10px;
-  right: 10px;
+.map-shell .leaflet-bar a {
   background: var(--surface);
   color: var(--text);
+  border-bottom-color: var(--border);
+}
+
+.map-shell .leaflet-bar a:hover {
+  background: var(--surface-2);
+}
+
+.map-shell .leaflet-bar a.leaflet-disabled {
+  background: var(--surface);
+  color: var(--text-2);
+  opacity: 0.5;
+}
+
+.map-shell .leaflet-control-attribution,
+.map-shell .leaflet-control-scale-line {
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  color: var(--text-2);
+}
+
+.map-shell .leaflet-control-attribution a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.map-shell .leaflet-control-scale-line {
+  border-color: var(--text-2);
+}
+
+.map-shell .leaflet-popup-content-wrapper,
+.map-shell .leaflet-popup-tip,
+.map-shell .leaflet-tooltip {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-overlay);
+}
+
+.map-shell .leaflet-popup-content-wrapper {
   border: 1px solid var(--border);
-  padding: 10px 12px;
+  border-radius: var(--r-lg);
+}
+
+.map-shell .leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.map-shell a.leaflet-popup-close-button {
+  color: var(--text-2);
+}
+
+.map-shell .leaflet-tooltip {
+  border: 1px solid var(--border);
   border-radius: var(--r-md);
   font-size: 12px;
-  font-weight: 500;
-  line-height: 1.6;
-  z-index: 400;
 }
 
-.legend-title {
+.map-shell .leaflet-tooltip-top::before {
+  border-top-color: var(--surface);
+}
+
+.map-shell .leaflet-tooltip-bottom::before {
+  border-bottom-color: var(--surface);
+}
+
+.map-shell .leaflet-tooltip-left::before {
+  border-left-color: var(--surface);
+}
+
+.map-shell .leaflet-tooltip-right::before {
+  border-right-color: var(--surface);
+}
+
+.map-tooltip-clan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-popup {
+  min-width: 200px;
+}
+
+/* Room on the right for the close button. */
+.map-popup-title {
+  display: block;
+  margin-bottom: 8px;
+  padding-right: 16px;
+  font-size: 14px;
   font-weight: 600;
-  margin-bottom: 4px;
 }
 
-.legend-row {
-  display: flex;
+.map-popup dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.map-popup-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
   align-items: center;
   gap: 8px;
 }
 
-.legend-swatch {
-  width: 14px;
-  height: 14px;
+.map-popup dt {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.map-popup dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-popup-clan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Markers take their colours from the tokens: a CSS rule beats the attributes Leaflet sets. */
+.map-marker {
+  stroke: var(--map-ring);
+}
+
+.map-marker.band-clean {
+  fill: var(--score-clean);
+}
+
+.map-marker.band-mild {
+  fill: var(--score-mild);
+}
+
+.map-marker.band-moderate {
+  fill: var(--score-moderate);
+}
+
+.map-marker.band-critical {
+  fill: var(--score-critical);
+}
+
+.map-marker.band-unscored {
+  fill: var(--score-unscored);
+}
+
+/* Selection is one of the few places the pink accent appears. */
+.map-marker.is-selected {
+  stroke: var(--pink);
+  stroke-width: 3px;
+}
+
+.map-pick {
+  fill: var(--pink);
+  stroke: #fff;
+}
+
+/* Top right, clear of the attribution and the floating WhatsApp button. */
+.legend {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 400;
+  max-width: 240px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.legend-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.legend-title::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that points down when folded and up when open. */
+.legend-title::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--dur) var(--ease);
+}
+
+.legend[open] .legend-title::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.legend-body {
+  display: grid;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-symbol {
+  display: grid;
+  place-items: center;
+}
+
+/* Tabular figures only on the numbers: in this font they also widen commas and full stops. */
+.legend-detail,
+.legend-ticks {
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-detail {
+  color: var(--text-2);
+}
+
+.legend-dot {
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+}
+
+.legend-dot-street {
+  background: var(--dot-fill);
+  border: 1.5px solid var(--map-ring);
+}
+
+.legend-dot-hotspot {
+  background: color-mix(in srgb, var(--dot-fill, var(--text-2)) 55%, transparent);
+  border: 1.5px solid var(--map-ring);
+}
+
+.legend-dot-dispatched {
+  border: 1.5px dashed var(--map-ring);
+}
+
+.legend-scale {
+  height: 10px;
   border-radius: var(--r-sm);
   border: 1px solid var(--border);
+}
+
+.legend-ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-2);
+}
+
+.legend-note {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: 11px;
 }
 
 /* Predictive heatmap controls */
@@ -130,16 +382,4 @@
       width: 100%;
       text-align: left;
     }
-
-  .legend {
-      font-size: 11px;
-      padding: 6px 8px;
-      line-height: 1.45;
-    }
-}
-
-.map-tooltip-clan {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }

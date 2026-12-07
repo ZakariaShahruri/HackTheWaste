@@ -3,6 +3,7 @@ import { useMap } from "react-leaflet";
 import * as L from "leaflet";
 import type { PredictPoint } from "../../api/types";
 import { toHeatGrid, type HeatGrid } from "../../lib/heatmap";
+import type { Theme } from "../../lib/theme";
 
 /**
  * Draws the forecast grid as a tiny image (one pixel per grid point) stretched
@@ -61,7 +62,7 @@ class GridHeatLayer extends L.Layer {
   }
 }
 
-export function PredictiveHeatmapLayer({ points }: { points: PredictPoint[] }) {
+export function PredictiveHeatmapLayer({ points, theme }: { points: PredictPoint[]; theme: Theme }) {
   const map = useMap();
   const layerRef = useRef<GridHeatLayer | null>(null);
 
@@ -75,8 +76,8 @@ export function PredictiveHeatmapLayer({ points }: { points: PredictPoint[] }) {
   }, [map]);
 
   useEffect(() => {
-    layerRef.current?.setGrid(toHeatGrid(points));
-  }, [points]);
+    layerRef.current?.setGrid(toHeatGrid(points, theme));
+  }, [points, theme]);
 
   return null;
 }

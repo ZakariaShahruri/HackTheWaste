@@ -1,16 +1,28 @@
-/** Cleanliness bands on the 0–100 scale (100 = clean), cleanest first. */
-export const SCORE_BANDS = [
-  { min: 80, color: "#16a34a", label: "80–100 sparkling" },
-  { min: 60, color: "#f59e0b", label: "60–80 ok" },
-  { min: 40, color: "#f97316", label: "40–60 grimy" },
-  { min: 0, color: "#dc2626", label: "0–40 needs love" },
+/**
+ * The measured cleanliness bands on the 0–100 scale (100 = clean), cleanest
+ * first. Labels match the backend's CleanlinessScale.label(); colours are the
+ * --score-* tokens.
+ */
+export const CLEANLINESS_BANDS = [
+  { key: "clean", min: 80, range: "80–100", label: "Clean" },
+  { key: "mild", min: 60, range: "60–79", label: "Mild litter" },
+  { key: "moderate", min: 40, range: "40–59", label: "Moderate waste" },
+  { key: "critical", min: 0, range: "0–39", label: "Critical" },
 ] as const;
 
-export const UNSCORED_COLOR = "#94a3b8";
+export const UNSCORED = { key: "unscored", label: "Not scored yet" } as const;
 
-export function scoreColor(score: number | null | undefined): string {
-  if (score == null) return UNSCORED_COLOR;
-  return SCORE_BANDS.find((band) => score >= band.min)?.color ?? SCORE_BANDS[SCORE_BANDS.length - 1].color;
+export type CleanlinessBand = (typeof CLEANLINESS_BANDS)[number] | typeof UNSCORED;
+
+/** Bands the score as it is shown (rounded), so a 79.6 displayed as "80" is also coloured Clean. */
+export function cleanlinessBand(score: number | null | undefined): CleanlinessBand {
+  if (score == null) return UNSCORED;
+  const shown = Math.round(score);
+  return CLEANLINESS_BANDS.find((band) => shown >= band.min) ?? CLEANLINESS_BANDS[CLEANLINESS_BANDS.length - 1];
+}
+
+export function bandColor(band: CleanlinessBand): string {
+  return `var(--score-${band.key})`;
 }
 
 interface Scored {

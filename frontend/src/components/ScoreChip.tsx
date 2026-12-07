@@ -1,18 +1,22 @@
-import { filled } from "../lib/colors";
-import { scoreColor } from "../lib/scores";
+import { cleanlinessBand } from "../lib/scores";
 import { Badge } from "./Badge";
 
+/** A cleanliness score on its band's tint. The band's name is in the title and for screen readers. */
 export function ScoreChip({ score }: { score: number | null }) {
-  if (score === null) {
-    return (
-      <Badge className="badge-score" style={filled(scoreColor(null))} title="Not scored yet">
-        —
-      </Badge>
-    );
-  }
+  const band = cleanlinessBand(score);
   return (
-    <Badge className="badge-score" style={filled(scoreColor(score))}>
-      {score.toFixed(0)}
+    <Badge className={`badge-score badge-score-${band.key}`} title={band.label}>
+      {score === null ? (
+        <>
+          <span aria-hidden>—</span>
+          <span className="visually-hidden">{band.label}</span>
+        </>
+      ) : (
+        <>
+          {Math.round(score)}
+          <span className="visually-hidden">, {band.label}</span>
+        </>
+      )}
     </Badge>
   );
 }

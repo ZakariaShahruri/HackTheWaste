@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { UNSCORED_COLOR, byNeed, cleanest, scoreColor } from "./scores";
+import { UNSCORED, bandColor, byNeed, cleanest, cleanlinessBand } from "./scores";
 
 const street = (name: string, aiCleanlinessScore: number | null) => ({ name, aiCleanlinessScore });
 
@@ -21,18 +21,27 @@ describe("cleanest", () => {
   });
 });
 
-describe("scoreColor", () => {
+describe("cleanlinessBand", () => {
   it.each([
-    [100, "#16a34a"],
-    [80, "#16a34a"],
-    [79.9, "#f59e0b"],
-    [45, "#f97316"],
-    [0, "#dc2626"],
-  ])("colours %d as %s", (score, color) => {
-    expect(scoreColor(score)).toBe(color);
+    [100, "Clean"],
+    [80, "Clean"],
+    [79.6, "Clean"],
+    [79.4, "Mild litter"],
+    [60, "Mild litter"],
+    [45, "Moderate waste"],
+    [39.4, "Critical"],
+    [0, "Critical"],
+  ])("labels %d as %s, like the backend", (score, label) => {
+    expect(cleanlinessBand(score).label).toBe(label);
   });
 
-  it("greys out a street without a score", () => {
-    expect(scoreColor(null)).toBe(UNSCORED_COLOR);
+  it("has its own band for a street without a score", () => {
+    expect(cleanlinessBand(null)).toBe(UNSCORED);
+  });
+});
+
+describe("bandColor", () => {
+  it("points at the band's token", () => {
+    expect(bandColor(cleanlinessBand(45))).toBe("var(--score-moderate)");
   });
 });

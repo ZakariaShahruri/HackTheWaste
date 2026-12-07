@@ -8,7 +8,7 @@ import "./map.css";
 
 interface Props {
   children?: ReactNode;
-  /** Drawn over the bottom-right corner of the map. */
+  /** A `MapLegend`, drawn over the top-right corner of the map. */
   legend?: ReactNode;
 }
 
@@ -31,7 +31,7 @@ export function MapBase({ children, legend }: Props) {
         <WheelZoomOnceClicked />
         {children}
       </MapContainer>
-      {legend && <div className="legend">{legend}</div>}
+      {legend}
     </div>
   );
 }

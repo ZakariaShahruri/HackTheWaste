@@ -1,50 +1,60 @@
 import type { PredictPoint } from "../api/types";
+import type { Theme } from "./theme";
 
 type Rgb = readonly [number, number, number];
+type Rgba = [number, number, number, number];
 
-/** Forecast likelihood bands, highest first. The heatmap shades between their colours. */
-export const LIKELIHOOD_BANDS = [
-  { min: 0.65, rgb: [220, 38, 38], label: "Very high" },
-  { min: 0.4, rgb: [249, 115, 22], label: "High" },
-  { min: 0.25, rgb: [234, 179, 8], label: "Moderate" },
-  { min: 0.15, rgb: [132, 204, 22], label: "Low" },
-  { min: 0, rgb: [34, 197, 94], label: "Clean" },
-] as const satisfies readonly { min: number; rgb: Rgb; label: string }[];
+/**
+ * The forecast's sequential blues, weakest to strongest. Blue keeps predictions
+ * apart from the measured cleanliness colours. On the dark basemap the ramp
+ * ends light, so the likeliest spots are always the most visible.
+ */
+const FORECAST_BLUES: Record<Theme, readonly Rgb[]> = {
+  light: [
+    [156, 192, 234],
+    [63, 114, 191],
+    [27, 47, 107],
+  ],
+  dark: [
+    [27, 47, 107],
+    [63, 114, 191],
+    [156, 192, 234],
+  ],
+};
 
-export function cssColor(rgb: Rgb): string {
-  return `rgb(${rgb.join(", ")})`;
-}
+/** The model's baseline is about 0.10 everywhere; only what rises above this is drawn. */
+export const FORECAST_FLOOR = 0.12;
+/** Where the blue is at its strongest. */
+export const FORECAST_PEAK = 0.7;
+const FULLY_OPAQUE_AT = 0.4;
+const MAX_ALPHA = 0.8;
 
-export function likelihoodColor(likelihood: number): string {
-  return cssColor((LIKELIHOOD_BANDS.find((b) => likelihood >= b.min) ?? LIKELIHOOD_BANDS[4]).rgb);
-}
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
-// The model's baseline is about 0.10 everywhere; only what rises above it is drawn.
-const INVISIBLE_BELOW = 0.12;
-const FULLY_VISIBLE_AT = 0.4;
-const MAX_ALPHA = 0.75;
-
-/** RGBA for a likelihood: transparent at the baseline, a smooth band colour above it. */
-export function heatPixel(likelihood: number): [number, number, number, number] {
-  const [r, g, b] = shade(likelihood);
-  const visible = (likelihood - INVISIBLE_BELOW) / (FULLY_VISIBLE_AT - INVISIBLE_BELOW);
-  const alpha = Math.min(1, Math.max(0, visible)) * MAX_ALPHA;
+/** RGBA for a likelihood: transparent at the baseline, a deepening blue above it. */
+export function heatPixel(likelihood: number, theme: Theme): Rgba {
+  const [r, g, b] = blueAt(clamp01((likelihood - FORECAST_FLOOR) / (FORECAST_PEAK - FORECAST_FLOOR)), FORECAST_BLUES[theme]);
+  const alpha = clamp01((likelihood - FORECAST_FLOOR) / (FULLY_OPAQUE_AT - FORECAST_FLOOR)) * MAX_ALPHA;
   return [Math.round(r), Math.round(g), Math.round(b), Math.round(alpha * 255)];
 }
 
-/** The colour between the two bands the likelihood falls between. */
-function shade(likelihood: number): Rgb {
-  const ascending = [...LIKELIHOOD_BANDS].reverse();
-  for (let i = 0; i < ascending.length - 1; i++) {
-    const from = ascending[i];
-    const to = ascending[i + 1];
-    if (likelihood < to.min) {
-      const f = Math.max(0, (likelihood - from.min) / (to.min - from.min));
-      const mix = (c: number) => from.rgb[c] + f * (to.rgb[c] - from.rgb[c]);
-      return [mix(0), mix(1), mix(2)];
-    }
-  }
-  return LIKELIHOOD_BANDS[0].rgb;
+/** The colour at a point between the weakest (0) and strongest (1) blue. */
+function blueAt(t: number, stops: readonly Rgb[]): Rgb {
+  const scaled = t * (stops.length - 1);
+  const i = Math.min(Math.floor(scaled), stops.length - 2);
+  const f = scaled - i;
+  const mix = (c: number) => stops[i][c] + f * (stops[i + 1][c] - stops[i][c]);
+  return [mix(0), mix(1), mix(2)];
+}
+
+/** The legend's colour bar, sampled from the same scale as the map from the floor to the peak. */
+export function forecastGradient(theme: Theme): string {
+  const steps = 8;
+  const stops = Array.from({ length: steps + 1 }, (_, i) => {
+    const [r, g, b, a] = heatPixel(FORECAST_FLOOR + (i / steps) * (FORECAST_PEAK - FORECAST_FLOOR), theme);
+    return `rgb(${r} ${g} ${b} / ${(a / 255).toFixed(2)}) ${(i / steps) * 100}%`;
+  });
+  return `linear-gradient(to right, ${stops.join(", ")})`;
 }
 
 export interface HeatGrid {
@@ -57,7 +67,7 @@ export interface HeatGrid {
 }
 
 /** Turns a regular forecast grid into one RGBA pixel per grid point. */
-export function toHeatGrid(points: PredictPoint[]): HeatGrid | null {
+export function toHeatGrid(points: PredictPoint[], theme: Theme): HeatGrid | null {
   const lats = [...new Set(points.map((p) => p.lat))].sort((a, b) => b - a);
   const lngs = [...new Set(points.map((p) => p.lng))].sort((a, b) => a - b);
   if (lats.length < 2 || lngs.length < 2) return null;
@@ -66,7 +76,7 @@ export function toHeatGrid(points: PredictPoint[]): HeatGrid | null {
   const col = new Map(lngs.map((lng, i) => [lng, i]));
   const pixels = new Uint8ClampedArray(lats.length * lngs.length * 4);
   for (const p of points) {
-    pixels.set(heatPixel(p.likelihood), (row.get(p.lat)! * lngs.length + col.get(p.lng)!) * 4);
+    pixels.set(heatPixel(p.likelihood, theme), (row.get(p.lat)! * lngs.length + col.get(p.lng)!) * 4);
   }
 
   const halfLat = (lats[0] - lats[lats.length - 1]) / (lats.length - 1) / 2;

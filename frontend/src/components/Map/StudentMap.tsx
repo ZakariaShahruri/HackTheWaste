@@ -1,10 +1,15 @@
 import { useMemo } from "react";
-import { CircleMarker, Polygon, Popup, Tooltip } from "react-leaflet";
+import { CircleMarker, Polygon, Tooltip } from "react-leaflet";
 import type { LatLngTuple } from "leaflet";
 import type { FacultyDto, HotspotDto, StreetSegmentDto } from "../../api/types";
-import { SCORE_BANDS, UNSCORED_COLOR, scoreColor } from "../../lib/scores";
-import { MapBase } from "./MapBase";
+import { UNSCORED, cleanlinessBand } from "../../lib/scores";
 import { ClanLogo } from "../ClanLogo";
+import { ScoreChip } from "../ScoreChip";
+import { HotspotMarker } from "./HotspotMarker";
+import { MapBase } from "./MapBase";
+import { CleanlinessKey, LegendDot, LegendRow, MapLegend } from "./MapLegend";
+import { MapPopup, PopupRow } from "./MapPopup";
+import { SELECT_ON_POPUP, bandMarkerClass } from "./markers";
 
 interface Props {
   faculties: FacultyDto[];
@@ -36,19 +41,11 @@ export function StudentMap({ faculties, segments, hotspots, selectedFaculty }: P
   return (
     <MapBase
       legend={
-        <>
-          <div className="legend-title">Cleanliness</div>
-          {SCORE_BANDS.map((band) => (
-            <div key={band.min} className="legend-row">
-              <div className="legend-swatch" style={{ background: band.color }} />
-              {band.label}
-            </div>
-          ))}
-          <div className="legend-row">
-            <div className="legend-swatch" style={{ background: UNSCORED_COLOR }} />
-            not scored yet
-          </div>
-        </>
+        <MapLegend title="Street cleanliness" note="The AI's score for nearby reports, newest counting most: 0–100, 100 = clean. Hotspots are drawn bigger the dirtier they are.">
+          <CleanlinessKey />
+          <LegendRow symbol={<LegendDot band={UNSCORED} />} label={UNSCORED.label} />
+          <LegendRow symbol={<LegendDot size={16} shape="hotspot" />} label="Hotspot" />
+        </MapLegend>
       }
     >
       {territories.map(({ faculty, coords }) => {
@@ -76,43 +73,47 @@ export function StudentMap({ faculties, segments, hotspots, selectedFaculty }: P
         );
       })}
 
-      {segments.map((s) => (
-        <CircleMarker
-          key={s.id}
-          center={[s.lat, s.lng]}
-          radius={10}
-          pathOptions={{ color: "white", weight: 2, fillColor: scoreColor(s.aiCleanlinessScore), fillOpacity: 0.95 }}
-        >
-          <Popup>
-            <strong>{s.name}</strong>
-            <br />
-            Score: {s.aiCleanlinessScore === null ? "not scored yet" : `${s.aiCleanlinessScore.toFixed(1)} / 100`}
-            <br />
-            Held by: {s.facultyName ?? "—"}
-            <br />
-            Reports (recent): {s.recentReportCount}
-          </Popup>
-        </CircleMarker>
-      ))}
-
       {hotspots
         .filter((h) => h.status !== "RESOLVED")
         .map((h) => (
-          <CircleMarker
-            key={`h${h.id}`}
-            center={[h.lat, h.lng]}
-            radius={Math.min(20, 6 + h.reportCount * 2)}
-            pathOptions={{ color: "#7c2d12", weight: 1, dashArray: "4 3", fillColor: "#fb923c", fillOpacity: 0.5 }}
-          >
-            <Popup>
-              <strong>{h.label}</strong>
-              <br />
-              {h.reportCount} reports merged
-              <br />
-              Cleanliness {Math.round(h.cleanliness)} / 100
-            </Popup>
-          </CircleMarker>
+          <HotspotMarker key={`h${h.id}`} hotspot={h} />
         ))}
+
+      {/* After the hotspots, so a street's dot stays clickable on top of them. */}
+      {segments.map((s) => (
+        <StreetMarker key={s.id} street={s} />
+      ))}
     </MapBase>
+  );
+}
+
+function StreetMarker({ street }: { street: StreetSegmentDto }) {
+  const band = cleanlinessBand(street.aiCleanlinessScore);
+  return (
+    <CircleMarker
+      key={band.key}
+      center={[street.lat, street.lng]}
+      radius={7}
+      pathOptions={{ className: bandMarkerClass(band), weight: 2, fillOpacity: 1 }}
+      eventHandlers={SELECT_ON_POPUP}
+    >
+      <MapPopup title={street.name}>
+        <PopupRow label="Cleanliness">
+          <ScoreChip score={street.aiCleanlinessScore} />
+          <span aria-hidden>{band.label}</span>
+        </PopupRow>
+        <PopupRow label="Held by">
+          {street.facultyShortCode && street.facultyColor ? (
+            <span className="map-popup-clan">
+              <ClanLogo code={street.facultyShortCode} color={street.facultyColor} size={18} />
+              {street.facultyName}
+            </span>
+          ) : (
+            "No clan yet"
+          )}
+        </PopupRow>
+        <PopupRow label="Recent reports">{street.recentReportCount}</PopupRow>
+      </MapPopup>
+    </CircleMarker>
   );
 }

@@ -1,4 +1,6 @@
+/* relative anchors the visually hidden text inside, so it can't widen a scrolling table. */
 .badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -44,4 +46,29 @@
   font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+.badge-score-clean {
+  background: var(--score-clean-soft);
+  color: var(--score-clean-text);
+}
+
+.badge-score-mild {
+  background: var(--score-mild-soft);
+  color: var(--score-mild-text);
+}
+
+.badge-score-moderate {
+  background: var(--score-moderate-soft);
+  color: var(--score-moderate-text);
+}
+
+.badge-score-critical {
+  background: var(--score-critical-soft);
+  color: var(--score-critical-text);
+}
+
+.badge-score-unscored {
+  background: var(--surface-2);
+  color: var(--text-2);
 }

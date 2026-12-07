@@ -38,6 +38,27 @@
   --info: #1f5fa6;
   --info-soft: #e3edf8;
 
+  /*
+   * Measured cleanliness, the bands of the backend's CleanlinessScale. Map marks
+   * and charts use the solid colour; score badges the soft and text pair.
+   */
+  --score-clean: #2e7d4f;
+  --score-clean-soft: #e3f1e8;
+  --score-clean-text: #1f5e3a;
+  --score-mild: #c9a227;
+  --score-mild-soft: #f7efcf;
+  --score-mild-text: #6b5300;
+  --score-moderate: #dd6b20;
+  --score-moderate-soft: #fbe6d6;
+  --score-moderate-text: #94420f;
+  --score-critical: #c0392b;
+  --score-critical-soft: #f8e0dd;
+  --score-critical-text: #9e2b20;
+  --score-unscored: #9aa19c;
+
+  /* Outline on map markers, so the lighter score colours hold up on the pale basemap. */
+  --map-ring: rgb(27 31 28 / 0.6);
+
   /* WhatsApp's own green, only on WhatsApp buttons; too light for white text. */
   --whatsapp: #25d366;
   --on-whatsapp: #1b1f1c;
@@ -91,6 +112,17 @@
   --danger-soft: #3a1715;
   --info: #7db0ec;
   --info-soft: #14243a;
+
+  --score-clean-soft: #17301f;
+  --score-clean-text: #7cc99a;
+  --score-mild-soft: #33290a;
+  --score-mild-text: #e3c25a;
+  --score-moderate-soft: #3a2110;
+  --score-moderate-text: #f3a066;
+  --score-critical-soft: #3b1714;
+  --score-critical-text: #f2897d;
+
+  --map-ring: rgb(255 255 255 / 0.85);
 
   --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
 

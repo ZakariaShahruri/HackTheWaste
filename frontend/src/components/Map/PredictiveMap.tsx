@@ -2,10 +2,12 @@ import { useState } from "react";
 import { api } from "../../api/client";
 import { useApi } from "../../hooks/useApi";
 import { useDebounced } from "../../hooks/useDebounced";
+import { FORECAST_FLOOR, FORECAST_PEAK, forecastGradient } from "../../lib/heatmap";
+import { useTheme } from "../../lib/theme";
 import { SegmentedControl } from "../SegmentedControl";
 import { MapBase } from "./MapBase";
+import { MapLegend } from "./MapLegend";
 import { PredictiveHeatmapLayer } from "./PredictiveHeatmapLayer";
-import { LIKELIHOOD_BANDS, cssColor, likelihoodColor } from "../../lib/heatmap";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, value) => ({ value, label }));
 // ~110 m cells over the forecast area; the backend allows up to 60.
@@ -13,7 +15,10 @@ const GRID_STEPS = 50;
 // Dragging the hour slider shouldn't fire a forecast for every hour it passes.
 const SCRUB_DEBOUNCE_MS = 250;
 
+const percent = (likelihood: number) => `${Math.round(likelihood * 100)}%`;
+
 export function PredictiveMap() {
+  const theme = useTheme();
   const now = new Date();
   const [day, setDay] = useState((now.getDay() + 6) % 7);
   const [hour, setHour] = useState(now.getHours());
@@ -59,7 +64,7 @@ export function PredictiveMap() {
               <span className="predictive-loading">Predicting…</span>
             ) : (
               <span>
-                Peak: <strong style={{ color: likelihoodColor(peak) }}>{Math.round(peak * 100)}%</strong>
+                Peak likelihood: <strong>{percent(peak)}</strong>
               </span>
             )}
           </span>
@@ -68,18 +73,20 @@ export function PredictiveMap() {
 
       <MapBase
         legend={
-          <>
-            <div className="legend-title">Trash likelihood</div>
-            {LIKELIHOOD_BANDS.map(({ rgb, label }) => (
-              <div key={label} className="legend-row">
-                <div className="legend-swatch" style={{ background: cssColor(rgb) }} />
-                <span>{label}</span>
-              </div>
-            ))}
-          </>
+          <MapLegend
+            title="Forecast · synthetic model"
+            note={`Predicted litter likelihood for the chosen day and hour. The model learned from synthetic data, so this is an illustration, not a measurement. Below ${percent(FORECAST_FLOOR)} is left clear.`}
+          >
+            <div className="legend-scale" style={{ background: forecastGradient(theme) }} />
+            <div className="legend-ticks">
+              <span>{percent(FORECAST_FLOOR)}</span>
+              <span>{percent((FORECAST_FLOOR + FORECAST_PEAK) / 2)}</span>
+              <span>{percent(FORECAST_PEAK)}+</span>
+            </div>
+          </MapLegend>
         }
       >
-        {!offline && <PredictiveHeatmapLayer points={points} />}
+        {!offline && <PredictiveHeatmapLayer points={points} theme={theme} />}
       </MapBase>
     </div>
   );

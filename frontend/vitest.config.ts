@@ -6,6 +6,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
-    css: false,
+    // Styles are skipped, except the tokens, which a test reads to check contrast.
+    css: { include: [/tokens\.css/] },
   },
 });
