@@ -1,5 +1,7 @@
+/* isolation keeps the legend's z-index inside the map, so it scrolls under the sticky top bar. */
 .map-shell {
   position: relative;
+  isolation: isolate;
   height: clamp(320px, 60vh, 560px);
   border-radius: var(--r-lg);
   overflow: hidden;
