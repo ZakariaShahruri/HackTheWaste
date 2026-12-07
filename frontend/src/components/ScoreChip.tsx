@@ -1,18 +1,18 @@
 import { filled } from "../lib/colors";
 import { scoreColor } from "../lib/scores";
-import "./ScoreChip.css";
+import { Badge } from "./Badge";
 
 export function ScoreChip({ score }: { score: number | null }) {
   if (score === null) {
     return (
-      <span className="score-chip" style={filled(scoreColor(null))} title="Not scored yet">
+      <Badge className="badge-score" style={filled(scoreColor(null))} title="Not scored yet">
         —
-      </span>
+      </Badge>
     );
   }
   return (
-    <span className="score-chip" style={filled(scoreColor(score))}>
+    <Badge className="badge-score" style={filled(scoreColor(score))}>
       {score.toFixed(0)}
-    </span>
+    </Badge>
   );
 }

@@ -5,7 +5,7 @@ import { errorMessage } from "../api/http";
 import type { WorkOrderDto } from "../api/types";
 import { useToast } from "../context/toast";
 import { useApi } from "../hooks/useApi";
-import { StatusTag } from "../components/StatusTag";
+import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { HotspotMap } from "../components/Map/HotspotMap";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
@@ -95,8 +95,8 @@ function WorkOrderCard({ order: w, busy, onComplete }: { order: WorkOrderDto; bu
           <div className="muted work-order-time">{new Date(w.createdAt).toLocaleString("nl-BE")}</div>
         </div>
         <div className="row work-order-tags">
-          <StatusTag value={w.priority} />
-          <StatusTag value={w.status} />
+          <PriorityBadge priority={w.priority} />
+          <StatusBadge status={w.status} />
         </div>
       </div>
       <div className="work-order-summary">{w.summary}</div>

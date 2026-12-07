@@ -7,7 +7,7 @@ import { PredictiveMap } from "../components/Map/PredictiveMap";
 import { Sparkbar } from "../components/Sparkbar";
 import { ScoreChip } from "../components/ScoreChip";
 import { byNeed } from "../lib/scores";
-import { StatusTag } from "../components/StatusTag";
+import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
 import { FacultySwatch } from "../components/FacultySwatch";
@@ -103,7 +103,7 @@ export default function ProfessionalDashboard() {
                           {h.reportCount} reports · cleanliness {Math.round(h.cleanliness)}/100
                         </div>
                       </div>
-                      <StatusTag value={h.status} />
+                      <StatusBadge status={h.status} />
                     </div>
                   ))}
                 </div>
@@ -192,8 +192,8 @@ export default function ProfessionalDashboard() {
                       <td className="mono">{w.planonRef ?? "PENDING"}</td>
                       <td>{w.summary}</td>
                       <td>{w.crew ?? "—"}</td>
-                      <td><StatusTag value={w.priority} /></td>
-                      <td><StatusTag value={w.status} /></td>
+                      <td><PriorityBadge priority={w.priority} /></td>
+                      <td><StatusBadge status={w.status} /></td>
                     </tr>
                   ))}
                 </tbody>

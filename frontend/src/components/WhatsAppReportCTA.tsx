@@ -5,6 +5,7 @@ import {
   buildWhatsAppLink,
   isWhatsAppConfigured,
 } from "../lib/whatsapp";
+import "./WhatsAppReportCTA.css";
 
 interface Props {
   variant: "full" | "compact" | "inline";
@@ -45,9 +46,9 @@ export function WhatsAppReportCTA({ variant, message, className }: Props) {
         <QRCodeSVG value={href} size={qrSize} title="QR code that opens our WhatsApp chat" />
       </div>
       {variant === "full" && WHATSAPP_JOIN_CODE && (
-        <span className="tag tag-info" style={{ textAlign: "center" }}>
+        <p className="wa-join-note">
           Not connected yet? Text "join {WHATSAPP_JOIN_CODE}" to our WhatsApp number first.
-        </span>
+        </p>
       )}
     </div>
   );

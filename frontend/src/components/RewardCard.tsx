@@ -1,6 +1,7 @@
 import { Beer, Bike, BookOpen, Gift, Landmark, Shirt, Ticket, Utensils, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import type { RewardItemDto } from "../api/types";
+import { Badge } from "./Badge";
 import { Button } from "./Button";
 import "./RewardCard.css";
 
@@ -33,7 +34,7 @@ export function RewardCard({ reward, blocker, busy, onRedeem }: Props) {
         <CategoryIcon size={48} strokeWidth={1.5} />
       </div>
       <div className="spread" style={{ marginTop: 14 }}>
-        <span className="tag">{reward.category}</span>
+        <Badge>{reward.category}</Badge>
         <span className="reward-stock">{reward.stock > 0 ? `${reward.stock} left` : "sold out"}</span>
       </div>
       <h2 style={{ fontSize: 18, marginTop: 8 }}>{reward.title}</h2>
