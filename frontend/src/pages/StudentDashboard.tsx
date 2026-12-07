@@ -8,6 +8,7 @@ import { StudentMap } from "../components/Map/StudentMap";
 import { ScoreChip } from "../components/ScoreChip";
 import { byNeed, cleanest } from "../lib/scores";
 import { AsyncContent } from "../components/AsyncContent";
+import { ClanLogo } from "../components/ClanLogo";
 import { EmptyState } from "../components/States";
 import { Panel } from "../components/Panel";
 import { FacultySwatch } from "../components/FacultySwatch";
@@ -37,7 +38,10 @@ export default function StudentDashboard() {
       <section className="panel student-hero">
         <div className="student-hero-title">
           <span className="student-eyebrow">Leuven Go · student crew</span>
-          <h1>{myFaculty ? `${myFaculty.emoji} ${myFaculty.name}` : "Pick your clan, claim your streets"}</h1>
+          <h1 className="student-hero-heading">
+            {myFaculty && <ClanLogo code={myFaculty.shortCode} color={myFaculty.color} size={40} />}
+            {myFaculty ? myFaculty.name : "Pick your clan, claim your streets"}
+          </h1>
           {myFaculty && myRank && (
             <div className="student-hero-rank">
               Rank #{myRank} · {myFaculty.points} pts
@@ -58,7 +62,7 @@ export default function StudentDashboard() {
                 onClick={() => toggle(f.shortCode)}
                 style={{ ["--clan" as string]: f.color }}
               >
-                <span className="clan-chip-emoji" aria-hidden>{f.emoji}</span>
+                <ClanLogo code={f.shortCode} color={f.color} size={28} />
                 <span className="clan-chip-code">{f.shortCode}</span>
               </button>
             );
@@ -85,7 +89,7 @@ export default function StudentDashboard() {
         <Panel
           as="div"
           eyebrow="Faculty territories"
-          title={myFaculty ? `${myFaculty.emoji} ${myFaculty.name}'s patch` : "Tap a clan to highlight their patch"}
+          title={myFaculty ? `${myFaculty.name}'s patch` : "Tap a clan to highlight their patch"}
           action={
             <Link to="/student/leaderboard" className="btn btn-secondary btn-sm">
               Full leaderboard
@@ -179,7 +183,7 @@ function RankingRow({ entry: e, selected, onToggle }: { entry: LeaderboardEntry;
       style={{ borderColor: selected ? e.color : undefined }}
     >
       <span className={`lb-rank${e.rank <= 3 ? " top" : ""}`}>{e.rank}</span>
-      <span className="lb-emoji" aria-hidden>{e.emoji}</span>
+      <ClanLogo code={e.shortCode} color={e.color} size={32} />
       <span className="lb-name">
         <strong>{e.name}</strong>
         <span className="muted">Clan {e.shortCode}</span>

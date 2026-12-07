@@ -195,3 +195,9 @@
       grid-template-columns: 1fr;
     }
 }
+
+.landing-top-clan {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}

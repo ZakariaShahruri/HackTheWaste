@@ -133,3 +133,9 @@
       line-height: 1.45;
     }
 }
+
+.map-tooltip-clan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

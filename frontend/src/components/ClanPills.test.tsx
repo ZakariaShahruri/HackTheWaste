@@ -14,12 +14,12 @@ describe("ClanPills", () => {
     const onSelect = vi.fn();
     const { rerender } = render(<ClanPills label="Clan" faculties={faculties} onSelect={onSelect} />);
 
-    await userEvent.click(screen.getByRole("button", { name: "📊 EKO" }));
+    await userEvent.click(screen.getByRole("button", { name: "EKO" }));
     expect(onSelect).toHaveBeenLastCalledWith("EKO");
 
     rerender(<ClanPills label="Clan" faculties={faculties} selected="EKO" onSelect={onSelect} />);
-    expect(screen.getByRole("button", { name: "📊 EKO" })).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(screen.getByRole("button", { name: "📊 EKO" }));
+    expect(screen.getByRole("button", { name: "EKO" })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: "EKO" }));
     expect(onSelect).toHaveBeenLastCalledWith(undefined);
   });
 

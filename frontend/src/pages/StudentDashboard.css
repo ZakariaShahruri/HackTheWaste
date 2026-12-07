@@ -14,6 +14,12 @@
   font-size: 28px;
 }
 
+.student-hero-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .student-eyebrow {
   font-size: 11px;
   font-weight: 600;
@@ -55,11 +61,6 @@
 .clan-chip.active {
   border-color: var(--clan);
   background: color-mix(in srgb, var(--clan) 12%, var(--surface));
-}
-
-.clan-chip-emoji {
-  font-size: 20px;
-  line-height: 1;
 }
 
 .clan-chip-code {
@@ -139,11 +140,6 @@
 .lb-rank.top {
   color: var(--amber-text);
   font-size: 18px;
-}
-
-.lb-emoji {
-  font-size: 24px;
-  text-align: center;
 }
 
 .lb-name {

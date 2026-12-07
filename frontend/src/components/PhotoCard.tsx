@@ -2,8 +2,8 @@ import { ImageOff, MapPin } from "lucide-react";
 import { useState } from "react";
 import { assetUrl } from "../api/http";
 import type { FeedItemDto } from "../api/types";
-import { filled } from "../lib/colors";
 import { timeAgo } from "../lib/time";
+import { ClanLogo } from "./ClanLogo";
 import { ScoreChip } from "./ScoreChip";
 import "./PhotoCard.css";
 
@@ -29,9 +29,10 @@ export function PhotoCard({ photo: p }: { photo: FeedItemDto }) {
       <div className="feed-meta">
         <div className="spread feed-heading">
           <div className="feed-who">
-            {p.facultyShortCode && (
-              <span className="feed-clan" style={filled(p.facultyColor ?? "var(--fg-soft)")}>
-                {p.facultyEmoji} {p.facultyShortCode}
+            {p.facultyShortCode && p.facultyColor && (
+              <span className="feed-clan">
+                <ClanLogo code={p.facultyShortCode} color={p.facultyColor} size={18} />
+                {p.facultyShortCode}
               </span>
             )}
             <div className="feed-username">{p.username}</div>

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { useApi } from "../hooks/useApi";
 import { api } from "../api/client";
 import { AsyncContent } from "../components/AsyncContent";
+import { ClanLogo } from "../components/ClanLogo";
 import { PhotoCard } from "../components/PhotoCard";
 import { EmptyState, Skeleton } from "../components/States";
 import { WhatsAppReportCTA } from "../components/WhatsAppReportCTA";
@@ -49,8 +50,9 @@ export default function LandingPage() {
           label="Top clan"
           value={
             top ? (
-              <span>
-                {top.emoji} {top.shortCode}
+              <span className="landing-top-clan">
+                <ClanLogo code={top.shortCode} color={top.color} size={32} />
+                {top.shortCode}
               </span>
             ) : (
               "—"

@@ -1,0 +1,20 @@
+/* Logos sit on a white plate in both themes: several are dark line art that would vanish on a dark surface. */
+.clan-logo {
+  flex-shrink: 0;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: var(--r-sm);
+  background: #fff;
+  padding: calc(var(--logo-size) * 0.06);
+  object-fit: contain;
+}
+
+.clan-monogram {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  font-size: calc(var(--logo-size) * 0.34);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}

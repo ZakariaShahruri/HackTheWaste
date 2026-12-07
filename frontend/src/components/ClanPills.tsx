@@ -1,5 +1,6 @@
 import type { FacultyDto } from "../api/types";
 import { readableText } from "../lib/colors";
+import { ClanLogo } from "./ClanLogo";
 import { Skeleton } from "./States";
 import "./ClanPills.css";
 
@@ -44,7 +45,8 @@ export function ClanPills({ faculties, selected, onSelect, noneLabel, label }: P
             style={{ ["--clan" as string]: f.color, ["--clan-ink" as string]: readableText(f.color) }}
             onClick={() => onSelect(active ? undefined : f.shortCode)}
           >
-            {f.emoji} {f.shortCode}
+            <ClanLogo code={f.shortCode} color={f.color} size={18} />
+            {f.shortCode}
           </button>
         );
       })}

@@ -108,7 +108,7 @@ export function BrowserReport() {
             <option value="">No clan</option>
             {(faculties.data ?? []).map((f) => (
               <option key={f.id} value={f.shortCode}>
-                {f.emoji} {f.name === f.shortCode ? f.name : `${f.name} (${f.shortCode})`}
+                {f.name === f.shortCode ? f.name : `${f.name} (${f.shortCode})`}
               </option>
             ))}
           </Select>

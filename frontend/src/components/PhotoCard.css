@@ -47,11 +47,9 @@
 .feed-clan {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
+  gap: 6px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 2px 6px;
-  border-radius: var(--r-sm);
   letter-spacing: 0.04em;
 }
 

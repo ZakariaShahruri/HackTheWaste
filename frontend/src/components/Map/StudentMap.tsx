@@ -4,6 +4,7 @@ import type { LatLngTuple } from "leaflet";
 import type { FacultyDto, HotspotDto, StreetSegmentDto } from "../../api/types";
 import { SCORE_BANDS, UNSCORED_COLOR, scoreColor } from "../../lib/scores";
 import { MapBase } from "./MapBase";
+import { ClanLogo } from "../ClanLogo";
 
 interface Props {
   faculties: FacultyDto[];
@@ -64,8 +65,9 @@ export function StudentMap({ faculties, segments, hotspots, selectedFaculty }: P
             }}
           >
             <Tooltip sticky>
-              <strong>
-                {faculty.emoji} {faculty.name}
+              <strong className="map-tooltip-clan">
+                <ClanLogo code={faculty.shortCode} color={faculty.color} size={20} />
+                {faculty.name}
               </strong>
               <br />
               {faculty.points} pts · {faculty.members} students
