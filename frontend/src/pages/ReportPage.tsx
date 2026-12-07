@@ -1,5 +1,6 @@
 import { Camera, Globe, MapPin, MessageCircle, Sparkles, Trophy } from "lucide-react";
 import { useSearchParams } from "react-router";
+import { SegmentedControl, type Segment } from "../components/SegmentedControl";
 import { WhatsAppReportCTA } from "../components/WhatsAppReportCTA";
 import { BrowserReport } from "../components/report/BrowserReport";
 import { isWhatsAppConfigured } from "../lib/whatsapp";
@@ -13,6 +14,11 @@ const STEPS = [
 ];
 
 type Channel = "whatsapp" | "browser";
+
+const CHANNELS: Segment<Channel>[] = [
+  { value: "whatsapp", label: "WhatsApp", icon: MessageCircle },
+  { value: "browser", label: "In your browser", icon: Globe },
+];
 
 export default function ReportPage() {
   const [params, setParams] = useSearchParams();
@@ -31,48 +37,17 @@ export default function ReportPage() {
       </section>
 
       {whatsApp && (
-        <div className="tabbar report-tabs" role="tablist" aria-label="How to report">
-          <ChannelTab channel="whatsapp" current={channel} onSelect={() => setParams({}, { replace: true })}>
-            <MessageCircle size={16} aria-hidden />
-            WhatsApp
-          </ChannelTab>
-          <ChannelTab channel="browser" current={channel} onSelect={() => setParams({ via: "browser" }, { replace: true })}>
-            <Globe size={16} aria-hidden />
-            In your browser
-          </ChannelTab>
-        </div>
+        <SegmentedControl
+          label="How to report"
+          options={CHANNELS}
+          value={channel}
+          onChange={(via) => setParams(via === "browser" ? { via } : {}, { replace: true })}
+          className="report-tabs"
+        />
       )}
 
-      <div role={whatsApp ? "tabpanel" : undefined} id={`report-${channel}`}>
-        {channel === "whatsapp" ? <WhatsAppSteps /> : <section className="card"><BrowserReport /></section>}
-      </div>
+      {channel === "whatsapp" ? <WhatsAppSteps /> : <section className="card"><BrowserReport /></section>}
     </div>
-  );
-}
-
-function ChannelTab({
-  channel,
-  current,
-  onSelect,
-  children,
-}: {
-  channel: Channel;
-  current: Channel;
-  onSelect: () => void;
-  children: React.ReactNode;
-}) {
-  const active = channel === current;
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={active}
-      aria-controls={`report-${channel}`}
-      className={active ? "active" : ""}
-      onClick={onSelect}
-    >
-      {children}
-    </button>
   );
 }
 

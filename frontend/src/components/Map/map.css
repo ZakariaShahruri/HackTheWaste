@@ -62,28 +62,12 @@
   gap: 8px;
 }
 
-.predictive-day-row {
+.predictive-days {
   display: flex;
-  gap: 4px;
 }
 
-.predictive-day-btn {
+.predictive-days button {
   flex: 1;
-  padding: 4px 0;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: var(--r-sm);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  color: var(--text-2);
-  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-
-.predictive-day-btn.active {
-  background: var(--primary);
-  color: var(--on-primary);
-  border-color: var(--primary);
 }
 
 .predictive-hour-row {

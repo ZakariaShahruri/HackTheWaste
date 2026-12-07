@@ -2,11 +2,12 @@ import { useState } from "react";
 import { api } from "../../api/client";
 import { useApi } from "../../hooks/useApi";
 import { useDebounced } from "../../hooks/useDebounced";
+import { SegmentedControl } from "../SegmentedControl";
 import { MapBase } from "./MapBase";
 import { PredictiveHeatmapLayer } from "./PredictiveHeatmapLayer";
 import { LIKELIHOOD_BANDS, cssColor, likelihoodColor } from "../../lib/heatmap";
 
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, value) => ({ value, label }));
 // ~110 m cells over the forecast area; the backend allows up to 60.
 const GRID_STEPS = 50;
 // Dragging the hour slider shouldn't fire a forecast for every hour it passes.
@@ -34,19 +35,7 @@ export function PredictiveMap() {
   return (
     <div>
       <div className="predictive-controls">
-        <div className="predictive-day-row" role="group" aria-label="Day of the week">
-          {DAYS.map((d, i) => (
-            <button
-              key={d}
-              type="button"
-              className={`predictive-day-btn${day === i ? " active" : ""}`}
-              aria-pressed={day === i}
-              onClick={() => setDay(i)}
-            >
-              {d}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl label="Day of the week" options={DAYS} value={day} onChange={setDay} className="predictive-days" />
 
         <div className="predictive-hour-row">
           <label htmlFor="forecast-hour" className="predictive-hour-label">

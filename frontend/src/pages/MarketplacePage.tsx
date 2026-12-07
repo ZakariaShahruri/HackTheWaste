@@ -6,6 +6,7 @@ import { errorMessage } from "../api/http";
 import type { RedemptionDto, RewardItemDto } from "../api/types";
 import { AsyncContent } from "../components/AsyncContent";
 import { RewardCard } from "../components/RewardCard";
+import { SegmentedControl } from "../components/SegmentedControl";
 import { EmptyState, Skeleton } from "../components/States";
 import { VoucherList } from "../components/VoucherList";
 import { useAuth } from "../context/auth";
@@ -28,7 +29,12 @@ export default function MarketplacePage() {
   const categories = useMemo(() => {
     const set = new Set<string>();
     rewards.data?.forEach((r) => set.add(r.category));
-    return ["ALL", ...Array.from(set).sort()];
+    return [
+      { value: "ALL", label: "Everything" },
+      ...Array.from(set)
+        .sort()
+        .map((c) => ({ value: c, label: c })),
+    ];
   }, [rewards.data]);
 
   const visible = (rewards.data ?? []).filter(
@@ -76,17 +82,7 @@ export default function MarketplacePage() {
         </Link>
       </div>
 
-      <div className="tabbar">
-        {categories.map((c) => (
-          <button
-            key={c}
-            className={c === category ? "active" : ""}
-            onClick={() => setCategory(c)}
-          >
-            {c === "ALL" ? "Everything" : c}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl label="Category" options={categories} value={category} onChange={setCategory} />
 
       <AsyncContent
         state={rewards}

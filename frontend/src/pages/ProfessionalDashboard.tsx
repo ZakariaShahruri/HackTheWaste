@@ -11,8 +11,16 @@ import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
 import { FacultySwatch } from "../components/FacultySwatch";
+import { SegmentedControl, type Segment } from "../components/SegmentedControl";
 
 const POLL = { pollMs: 5000 };
+
+type MapMode = "live" | "predictive";
+
+const MAP_MODES: Segment<MapMode>[] = [
+  { value: "predictive", label: "Predictive" },
+  { value: "live", label: "Live hotspots" },
+];
 
 export default function ProfessionalDashboard() {
   const stats = useApi((signal) => api.stats(signal), POLL);
@@ -20,12 +28,12 @@ export default function ProfessionalDashboard() {
   const segments = useApi((signal) => api.segments(signal), POLL);
   const orders = useApi((signal) => api.workOrders(signal), POLL);
   const [district, setDistrict] = useState<string>("ALL");
-  const [mapMode, setMapMode] = useState<"live" | "predictive">("predictive");
+  const [mapMode, setMapMode] = useState<MapMode>("predictive");
 
   const districts = useMemo(() => {
     const set = new Set<string>();
     segments.data?.forEach((s) => s.district && set.add(s.district));
-    return ["ALL", ...Array.from(set)];
+    return [{ value: "ALL", label: "All districts" }, ...Array.from(set, (d) => ({ value: d, label: d }))];
   }, [segments.data]);
 
   return (
@@ -64,14 +72,7 @@ export default function ProfessionalDashboard() {
               {mapMode === "live" ? "Where to send crews now" : "Where trash will accumulate — pick a day & time"}
             </h2>
           </div>
-          <div className="tabbar">
-            <button className={mapMode === "predictive" ? "active" : ""} onClick={() => setMapMode("predictive")}>
-              Predictive
-            </button>
-            <button className={mapMode === "live" ? "active" : ""} onClick={() => setMapMode("live")}>
-              Live hotspots
-            </button>
-          </div>
+          <SegmentedControl label="Map layer" options={MAP_MODES} value={mapMode} onChange={setMapMode} />
         </div>
         {mapMode === "live" ? <HotspotMap hotspots={hotspots.data ?? []} /> : <PredictiveMap />}
       </section>
@@ -119,13 +120,7 @@ export default function ProfessionalDashboard() {
             <div className="card-title">AI cleanliness scores by segment</div>
             <h2 className="card-heading">Streets ranked by current need</h2>
           </div>
-          <div className="tabbar">
-            {districts.map((d) => (
-              <button key={d} className={d === district ? "active" : ""} onClick={() => setDistrict(d)}>
-                {d === "ALL" ? "All districts" : d}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl label="District" options={districts} value={district} onChange={setDistrict} />
         </div>
         <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />}>
           {(list) => (
