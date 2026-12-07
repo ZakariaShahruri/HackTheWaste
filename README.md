@@ -119,7 +119,7 @@ the response instead.
 | Part        | Tech                                                                       |
 | ----------- | -------------------------------------------------------------------------- |
 | `backend/`  | Java 21, Spring Boot 4.1, Hibernate 7, Flyway; H2 in dev, Postgres in prod |
-| `frontend/` | React 19, TypeScript, Vite 8, react-router, React-Leaflet, OSM tiles       |
+| `frontend/` | React 19, TypeScript, Vite 8, react-router, React-Leaflet, CARTO basemaps  |
 | `ml/`       | Python 3.13, FastAPI, scikit-learn                                         |
 | AI          | Google Gemini (`gemini-2.5-flash-lite` by default)                         |
 | Messaging   | Twilio WhatsApp                                                            |
@@ -200,10 +200,11 @@ The backend reads environment variables (see `backend/.env.example`):
 | `LEUVENGO_DEMO_ENABLED`           | optional     | Default `true`: seed a week of demo reports and the crew login |
 | `LEUVENGO_DEMO_RESET_CRON`        | optional     | When the demo resets, default `0 0 4 * * *`; `-` disables it  |
 
-The frontend reads `VITE_API_BASE_URL`, `VITE_WHATSAPP_NUMBER` and
-`VITE_WHATSAPP_JOIN_CODE`, plus `SITE_URL` at build time for the absolute
-social preview image URL; Vercel builds use the production URL instead (see
-`frontend/.env.example`).
+The frontend reads `VITE_API_BASE_URL`, `VITE_WHATSAPP_NUMBER`,
+`VITE_WHATSAPP_JOIN_CODE` and `VITE_CARTO_KEY` (the maps' basemap; without it
+they use OpenStreetMap's own tiles), plus `SITE_URL` at build time for the
+absolute social preview image URL; Vercel builds use the production URL instead
+(see `frontend/.env.example`).
 
 ## Deployment
 

@@ -1,6 +1,8 @@
 import "leaflet/dist/leaflet.css";
 import type { ReactNode } from "react";
 import { MapContainer, ScaleControl, TileLayer, useMapEvents } from "react-leaflet";
+import { useTheme } from "../../lib/theme";
+import { basemap } from "./basemap";
 import { LEUVEN_BOUNDS, LEUVEN_CENTER, LEUVEN_MAX_ZOOM, LEUVEN_MIN_ZOOM } from "./leuvenMap";
 import "./map.css";
 
@@ -10,13 +12,11 @@ interface Props {
   legend?: ReactNode;
 }
 
-/**
- * The Leuven street map every Leuven Go map is drawn on. OpenStreetMap's
- * standard tiles need no API key, only the attribution.
- */
+/** The Leuven street map every Leuven Go map is drawn on, in the current theme. */
 export function MapBase({ children, legend }: Props) {
+  const tiles = basemap(useTheme(), import.meta.env.VITE_CARTO_KEY ?? "");
   return (
-    <div className="map-shell">
+    <div className={tiles.muted ? "map-shell map-shell-muted" : "map-shell"}>
       <MapContainer
         center={LEUVEN_CENTER}
         zoom={14}
@@ -26,11 +26,7 @@ export function MapBase({ children, legend }: Props) {
         maxBoundsViscosity={0.9}
         scrollWheelZoom={false}
       >
-        <TileLayer
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          maxZoom={LEUVEN_MAX_ZOOM}
-        />
+        <TileLayer url={tiles.url} subdomains="abcd" attribution={tiles.attribution} maxZoom={LEUVEN_MAX_ZOOM} />
         <ScaleControl position="bottomleft" imperial={false} />
         <WheelZoomOnceClicked />
         {children}

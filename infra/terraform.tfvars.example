@@ -10,3 +10,6 @@ twilio_account_sid = ""
 twilio_auth_token  = ""
 whatsapp_number    = ""
 whatsapp_join_code = ""
+
+# Optional: the CARTO basemap key (free for non-commercial use). Empty uses OpenStreetMap tiles.
+carto_key = ""

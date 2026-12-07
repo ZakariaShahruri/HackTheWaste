@@ -85,3 +85,9 @@ variable "whatsapp_join_code" {
   type        = string
   default     = ""
 }
+
+variable "carto_key" {
+  description = "CARTO basemap key for the maps, locked to the site's domain in CARTO's dashboard. Empty falls back to OpenStreetMap tiles."
+  type        = string
+  default     = ""
+}

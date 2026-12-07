@@ -8,9 +8,13 @@
   border: 1px solid var(--border);
 }
 
-/* Muted streets, so clan territories and hotspots stand out. */
-.map-shell .leaflet-tile-pane {
-  filter: saturate(0.55) brightness(1.04);
+/* The OpenStreetMap fallback is bright and busy: quieten it, and turn it dark in dark mode. */
+.map-shell-muted .leaflet-tile-pane {
+  filter: saturate(0.25) contrast(0.9) brightness(1.06);
+}
+
+:root[data-theme="dark"] .map-shell-muted .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.25) brightness(0.85) contrast(0.9);
 }
 
 .leaflet-container {
