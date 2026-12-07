@@ -144,6 +144,10 @@ recomputed at every start. Accounts, their points and redeemed vouchers are
 kept. `LEUVENGO_DEMO_ENABLED=false`
 turns all of this off and keeps only the clans, streets and rewards.
 
+The clans are the teams of KU Leuven's 24 urenloop relay. Clan logos belong to
+their organisations; used for this non-commercial student project. Where each
+one comes from is listed in `frontend/src/assets/clans/SOURCES.md`.
+
 ```bash
 # backend → http://localhost:8080
 cd backend && mvn spring-boot:run
