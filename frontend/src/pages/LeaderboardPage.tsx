@@ -19,7 +19,7 @@ export default function LeaderboardPage() {
             Every report scores points for your faculty. Cleaner streets win.
           </div>
         </div>
-        <Link to="/report" className="btn btn-accent btn-sm">
+        <Link to="/report" className="btn btn-primary btn-sm">
           <Camera size={16} aria-hidden />
           Report litter
         </Link>

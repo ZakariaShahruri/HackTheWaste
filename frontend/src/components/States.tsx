@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { Button } from "./Button";
 import "./States.css";
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
@@ -8,9 +9,9 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
       <div className="state-title">Couldn't load this</div>
       <div className="state-detail">{message}</div>
       {onRetry && (
-        <button type="button" className="btn btn-ghost btn-sm" onClick={onRetry}>
+        <Button variant="secondary" size="sm" onClick={onRetry}>
           Try again
-        </button>
+        </Button>
       )}
     </div>
   );

@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { assetUrl } from "../../api/http";
 import type { DemoReportResult } from "../../api/types";
 import { ScoreChip } from "../ScoreChip";
+import { Button } from "../Button";
 import "./VerdictCard.css";
 
 interface Props {
@@ -42,8 +43,8 @@ export function VerdictCard({ result, earnedPoints, onAnother }: Props) {
         )}
         <div className="row verdict-actions">
           <Link to="/student" className="btn btn-primary btn-sm">See it on the map</Link>
-          <Link to="/feed" className="btn btn-ghost btn-sm">Open the feed</Link>
-          <button type="button" className="link-btn" onClick={onAnother}>Report another</button>
+          <Link to="/feed" className="btn btn-secondary btn-sm">Open the feed</Link>
+          <Button variant="tertiary" size="sm" onClick={onAnother}>Report another</Button>
         </div>
       </div>
     </section>

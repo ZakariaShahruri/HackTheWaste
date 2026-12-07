@@ -1,6 +1,7 @@
 import { Beer, Bike, BookOpen, Gift, Landmark, Shirt, Ticket, Utensils, type LucideIcon } from "lucide-react";
 import { useState } from "react";
 import type { RewardItemDto } from "../api/types";
+import { Button } from "./Button";
 import "./RewardCard.css";
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -43,29 +44,31 @@ export function RewardCard({ reward, blocker, busy, onRedeem }: Props) {
         <span className="reward-sponsor">by {reward.sponsor}</span>
         {confirming ? (
           <div className="row" style={{ gap: 6 }}>
-            <button className="btn btn-ghost btn-sm" onClick={() => setConfirming(false)} disabled={busy}>
+            <Button variant="secondary" size="sm" onClick={() => setConfirming(false)}>
               Cancel
-            </button>
-            <button
-              className="btn btn-accent btn-sm"
-              disabled={busy}
+            </Button>
+            <Button
+              variant="reward"
+              size="sm"
               onClick={() => {
                 setConfirming(false);
                 onRedeem(reward);
               }}
             >
               Spend {reward.costPoints} pts
-            </button>
+            </Button>
           </div>
         ) : (
-          <button
-            className={`btn btn-sm reward-action ${blocker ? "btn-ghost" : "btn-accent"}`}
-            disabled={blocker !== null || busy}
-            title={blocker ?? undefined}
+          <Button
+            variant="reward"
+            size="sm"
+            className="reward-action"
+            loading={busy}
+            disabled={blocker !== null}
             onClick={() => setConfirming(true)}
           >
             {busy ? "Redeeming…" : blocker ?? `Redeem · ${reward.costPoints} pts`}
-          </button>
+          </Button>
         )}
       </div>
     </article>

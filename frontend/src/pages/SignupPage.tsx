@@ -6,6 +6,7 @@ import { useApi } from "../hooks/useApi";
 import { api } from "../api/client";
 import { AuthCard } from "../components/AuthCard";
 import { ClanPills } from "../components/ClanPills";
+import { Button } from "../components/Button";
 
 export default function SignupPage() {
   const { register, loading } = useAuth();
@@ -120,9 +121,9 @@ export default function SignupPage() {
           </div>
         )}
 
-        <button type="submit" className="btn btn-primary btn-block" disabled={loading || !consent}>
+        <Button type="submit" block loading={loading} disabled={!consent}>
           {loading ? "Creating account…" : "Create account"}
-        </button>
+        </Button>
       </form>
     </AuthCard>
   );

@@ -4,6 +4,7 @@ import { CircleMarker, useMap, useMapEvents } from "react-leaflet";
 import type { LatLngTuple } from "leaflet";
 import { MapBase } from "../Map/MapBase";
 import { isInLeuven } from "../Map/leuvenMap";
+import { Button } from "../Button";
 import "./LocationPicker.css";
 
 interface Props {
@@ -42,10 +43,10 @@ export function LocationPicker({ value, onChange }: Props) {
   return (
     <div className="location-picker">
       <div className="row location-actions">
-        <button type="button" className="btn btn-ghost btn-sm" onClick={locate}>
+        <Button variant="secondary" size="sm" onClick={locate}>
           <LocateFixed size={16} aria-hidden />
           Use my location
-        </button>
+        </Button>
         <span className="muted">or tap the map where the litter is</span>
       </div>
       {note && (

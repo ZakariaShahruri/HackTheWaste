@@ -38,7 +38,7 @@ export default function ProfessionalDashboard() {
             {stats.lastUpdated && ` · updated ${stats.lastUpdated.toLocaleTimeString("nl-BE")}`}
           </div>
         </div>
-        <Link to="/pro/operations" className="btn btn-ghost btn-sm">
+        <Link to="/pro/operations" className="btn btn-secondary btn-sm">
           Operations queue
         </Link>
       </div>
@@ -166,7 +166,7 @@ export default function ProfessionalDashboard() {
             <div className="card-title">Recent Planon work orders</div>
             <h2 className="card-heading">Auto-dispatched from clustered reports</h2>
           </div>
-          <Link to="/pro/operations" className="btn btn-ghost btn-sm">
+          <Link to="/pro/operations" className="btn btn-secondary btn-sm">
             See all
           </Link>
         </div>

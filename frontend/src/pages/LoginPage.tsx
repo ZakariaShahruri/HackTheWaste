@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
 import { errorMessage, isApiError } from "../api/http";
 import { AuthCard } from "../components/AuthCard";
+import { Button } from "../components/Button";
 
 /** Public demo account seeded by the backend (leuvengo.demo.*). */
 const DEMO_CREW = { email: "crew@leuvengo.demo", password: "cleanleuven" };
@@ -75,9 +76,9 @@ export default function LoginPage() {
           </div>
         )}
 
-        <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
+        <Button type="submit" block loading={loading}>
           {loading ? "Logging in…" : "Log in"}
-        </button>
+        </Button>
       </form>
 
       <div className="demo-login-hint">

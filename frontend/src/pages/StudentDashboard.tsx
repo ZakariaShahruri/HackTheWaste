@@ -89,7 +89,7 @@ export default function StudentDashboard() {
                 {myFaculty ? `${myFaculty.emoji} ${myFaculty.name}'s patch` : "Tap a clan to highlight their patch"}
               </h2>
             </div>
-            <Link to="/student/leaderboard" className="btn btn-ghost btn-sm">
+            <Link to="/student/leaderboard" className="btn btn-secondary btn-sm">
               Full leaderboard
               <ArrowRight size={16} aria-hidden />
             </Link>
@@ -131,7 +131,7 @@ export default function StudentDashboard() {
             <div className="card-title">Streets to clean up</div>
             <h2 className="card-heading">Lowest scoring spots near you</h2>
           </div>
-          <Link to="/market" className="btn btn-accent btn-sm">
+          <Link to="/market" className="btn btn-reward btn-sm">
             <Gift size={16} aria-hidden />
             Spend points
           </Link>

@@ -78,7 +78,7 @@
 
 .nav .btn-primary { background: var(--primary); }
 
-.nav .btn-ghost { color: var(--text); }
+.nav .btn-secondary { color: var(--text); }
 
 /* topbar auth area */
 .topbar-auth {

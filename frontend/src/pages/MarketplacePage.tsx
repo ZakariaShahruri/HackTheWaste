@@ -64,7 +64,7 @@ export default function MarketplacePage() {
               : "Log in and report litter to earn points, then spend them on Leuven perks."}
           </div>
         </div>
-        <Link to="/student" className="btn btn-ghost btn-sm">
+        <Link to="/student" className="btn btn-secondary btn-sm">
           Back to map
         </Link>
       </div>

@@ -11,6 +11,7 @@ import { shrinkPhoto } from "../../lib/photos";
 import { reportErrorMessage } from "../../lib/reportErrors";
 import { LocationPicker } from "./LocationPicker";
 import { VerdictCard } from "./VerdictCard";
+import { Button } from "../Button";
 import "./BrowserReport.css";
 
 interface Filed {
@@ -125,9 +126,9 @@ export function BrowserReport() {
         </div>
       )}
 
-      <button type="submit" className="btn btn-primary report-submit" disabled={!spot || !photo || sending}>
+      <Button type="submit" className="report-submit" loading={sending} disabled={!spot || !photo}>
         {sending ? "Checking your photo…" : "Send report"}
-      </button>
+      </Button>
       {(!spot || !photo) && (
         <p className="muted report-hint">{!spot ? "Pick a spot on the map first." : "Add a photo to send the report."}</p>
       )}

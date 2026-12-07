@@ -27,7 +27,7 @@ export default function LandingPage() {
         <p>Cleanliness signals from the street, dispatched to the right Planon crew.</p>
         <div className="landing-hero-cta">
           <WhatsAppReportCTA variant="inline" />
-          <Link to="/report?via=browser" className="btn btn-ghost">
+          <Link to="/report?via=browser" className="btn btn-secondary">
             <Globe size={18} aria-hidden />
             Try it in your browser
           </Link>

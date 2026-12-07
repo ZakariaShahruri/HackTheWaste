@@ -5,6 +5,7 @@ import { useAuth } from "../context/auth";
 import { ThemeToggle } from "./ThemeToggle";
 import mark from "../assets/brand/mark-72.webp?no-inline";
 import markDark from "../assets/brand/mark-dark-72.webp?no-inline";
+import { Button } from "./Button";
 import "./TopBar.css";
 
 type Mode = "landing" | "pro" | "student";
@@ -58,7 +59,7 @@ export function TopBar() {
             <>
               <NavLink to="/pro" end>Overview</NavLink>
               <NavLink to="/pro/operations">Operations</NavLink>
-              <NavLink to="/student" className="btn btn-ghost btn-sm">Student view</NavLink>
+              <NavLink to="/student" className="btn btn-secondary btn-sm">Student view</NavLink>
             </>
           )}
           {mode === "student" && (
@@ -68,7 +69,7 @@ export function TopBar() {
               <NavLink to="/market">Rewards</NavLink>
               <NavLink to="/feed">Feed</NavLink>
               <NavLink to="/report">Report</NavLink>
-              <NavLink to="/pro" className="btn btn-ghost btn-sm">City view</NavLink>
+              <NavLink to="/pro" className="btn btn-secondary btn-sm">City view</NavLink>
             </>
           )}
         </nav>
@@ -86,7 +87,7 @@ function AuthArea() {
   if (!user) {
     return (
       <div className="topbar-auth">
-        <NavLink to="/login" className="btn btn-ghost btn-sm">Log in</NavLink>
+        <NavLink to="/login" className="btn btn-secondary btn-sm">Log in</NavLink>
         <NavLink to="/signup" className="btn btn-primary btn-sm">Sign up</NavLink>
       </div>
     );
@@ -99,9 +100,9 @@ function AuthArea() {
         {user.email.split("@")[0]}
       </span>
       <span className="topbar-points">{user.points} pts</span>
-      <button className="btn btn-ghost btn-sm" onClick={() => void logout().then(() => navigate("/"))}>
+      <Button variant="secondary" size="sm" onClick={() => void logout().then(() => navigate("/"))}>
         Log out
-      </button>
+      </Button>
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { StatusTag } from "../components/StatusTag";
 import { HotspotMap } from "../components/Map/HotspotMap";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
+import { Button } from "../components/Button";
 import "./OperationsPage.css";
 
 export default function OperationsPage() {
@@ -100,9 +101,9 @@ function WorkOrderCard({ order: w, busy, onComplete }: { order: WorkOrderDto; bu
       <div className="work-order-summary">{w.summary}</div>
       <div className="muted work-order-time">Crew: {w.crew ?? "unassigned"}</div>
       {w.status !== "COMPLETED" && (
-        <button className="btn btn-primary btn-sm work-order-action" disabled={busy} onClick={onComplete}>
+        <Button size="sm" className="work-order-action" loading={busy} onClick={onComplete}>
           {busy ? "Marking…" : "Mark completed"}
-        </button>
+        </Button>
       )}
     </article>
   );

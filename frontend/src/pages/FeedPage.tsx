@@ -7,6 +7,7 @@ import { ClanPills } from "../components/ClanPills";
 import { PhotoCard } from "../components/PhotoCard";
 import { EmptyState, ErrorState, Skeleton } from "../components/States";
 import type { FeedItemDto } from "../api/types";
+import { Button } from "../components/Button";
 import "./FeedPage.css";
 
 const PAGE_SIZE = 12;
@@ -107,9 +108,9 @@ function FeedResults({ clan, onTotal }: { clan?: string; onTotal: (n: number) =>
       ) : (
         hasMore && !loading && (
           <div className="feed-more">
-            <button className="btn btn-ghost" onClick={loadMore}>
+            <Button variant="secondary" onClick={loadMore}>
               Load more
-            </button>
+            </Button>
           </div>
         )
       )}
