@@ -20,7 +20,7 @@ export function ProtectedRoute({ children, role }: Props) {
   if (role && user.role !== role) {
     return (
       <div className="container" style={{ maxWidth: 520, marginTop: 60 }}>
-        <div className="card" style={{ padding: 32, textAlign: "center" }}>
+        <div className="panel" style={{ padding: 32, textAlign: "center" }}>
           <h2 style={{ marginBottom: 8 }}>Crew only</h2>
           <p className="muted">
             The operations queue is for city cleaning crews. Log in with the demo crew account

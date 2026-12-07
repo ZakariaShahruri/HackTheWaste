@@ -46,7 +46,7 @@ export default function ReportPage() {
         />
       )}
 
-      {channel === "whatsapp" ? <WhatsAppSteps /> : <section className="card"><BrowserReport /></section>}
+      {channel === "whatsapp" ? <WhatsAppSteps /> : <section className="panel"><BrowserReport /></section>}
     </div>
   );
 }
@@ -54,7 +54,7 @@ export default function ReportPage() {
 function WhatsAppSteps() {
   return (
     <>
-      <section className="card report-whatsapp">
+      <section className="panel report-whatsapp">
         <WhatsAppReportCTA variant="full" />
       </section>
 
@@ -62,7 +62,7 @@ function WhatsAppSteps() {
         <h2 className="report-how">How it works</h2>
         <ol className="stack report-how-steps">
           {STEPS.map((s) => (
-            <li key={s.title} className="card report-how-step">
+            <li key={s.title} className="panel report-how-step">
               <s.Icon className="report-how-icon" size={24} aria-hidden />
               <div>
                 <div className="report-how-title">{s.title}</div>

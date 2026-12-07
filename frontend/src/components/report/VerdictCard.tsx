@@ -18,7 +18,7 @@ export function VerdictCard({ result, earnedPoints, onAnother }: Props) {
     <section className="verdict" aria-live="polite">
       <img className="verdict-photo" src={assetUrl(result.photoUrl)} alt="The photo you sent" />
       <div className="verdict-body">
-        <div className="card-title">Report filed</div>
+        <div className="panel-eyebrow">Report filed</div>
         <div className="row verdict-score">
           <ScoreChip score={result.aiAvailable ? result.score : null} />
           <strong>{result.label}</strong>

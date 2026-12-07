@@ -25,7 +25,7 @@ export default function LeaderboardPage() {
         </Link>
       </div>
 
-      <section className="card">
+      <section className="panel">
         <AsyncContent state={board} empty={<EmptyState icon={Trophy} title="No clans yet" />}>
           {(entries) => {
             const max = Math.max(1, ...entries.map((e) => e.points));

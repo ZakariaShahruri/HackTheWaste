@@ -11,6 +11,7 @@ import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
 import { FacultySwatch } from "../components/FacultySwatch";
+import { Panel } from "../components/Panel";
 import { SegmentedControl, type Segment } from "../components/SegmentedControl";
 
 const POLL = { pollMs: 5000 };
@@ -62,66 +63,51 @@ export default function ProfessionalDashboard() {
         <Kpi label="City AI cleanliness" value={stats.data?.avgCleanliness?.toFixed(1) ?? "—"} sub="0–100 weighted score" />
       </section>
 
-      <section className="card section">
-        <div className="card-header">
-          <div>
-            <div className="card-title">
-              {mapMode === "live" ? "Live hotspot map" : "Predictive heatmap · ML forecast"}
-            </div>
-            <h2 className="card-heading">
-              {mapMode === "live" ? "Where to send crews now" : "Where trash will accumulate — pick a day & time"}
-            </h2>
-          </div>
-          <SegmentedControl label="Map layer" options={MAP_MODES} value={mapMode} onChange={setMapMode} />
-        </div>
+      <Panel
+        className="section"
+        eyebrow={mapMode === "live" ? "Live hotspot map" : "Predictive heatmap · ML forecast"}
+        title={mapMode === "live" ? "Where to send crews now" : "Where trash will accumulate — pick a day & time"}
+        action={<SegmentedControl label="Map layer" options={MAP_MODES} value={mapMode} onChange={setMapMode} />}
+      >
         {mapMode === "live" ? <HotspotMap hotspots={hotspots.data ?? []} /> : <PredictiveMap />}
-      </section>
+      </Panel>
 
       <section className="split">
-        <div className="card">
-          <div className="card-header">
-            <div className="card-title">Reports trend (7d)</div>
-            <span className="muted table-sub">ingested signals</span>
-          </div>
+        <Panel as="div" eyebrow="Reports trend (7d)" action={<span className="muted table-sub">ingested signals</span>}>
           <Sparkbar data={stats.data?.reportsLast7Days ?? []} />
-        </div>
+        </Panel>
 
-        <div className="card">
-          <div className="card-title">Top clusters</div>
-          <div style={{ marginTop: 8 }}>
-            <AsyncContent
-              state={stats}
-              isEmpty={(s) => s.topHotspots.length === 0}
-              empty={<EmptyState title="All clear" />}
-            >
-              {(s) => (
-                <div className="stack">
-                  {s.topHotspots.slice(0, 5).map((h) => (
-                    <div key={h.id} className="spread">
-                      <div>
-                        <div style={{ fontWeight: 600 }}>{h.label ?? "Hotspot"}</div>
-                        <div className="muted table-sub">
-                          {h.reportCount} reports · cleanliness {Math.round(h.cleanliness)}/100
-                        </div>
+        <Panel as="div" eyebrow="Top clusters">
+          <AsyncContent
+            state={stats}
+            isEmpty={(s) => s.topHotspots.length === 0}
+            empty={<EmptyState title="All clear" />}
+          >
+            {(s) => (
+              <div className="stack">
+                {s.topHotspots.slice(0, 5).map((h) => (
+                  <div key={h.id} className="spread">
+                    <div>
+                      <div style={{ fontWeight: 600 }}>{h.label ?? "Hotspot"}</div>
+                      <div className="muted table-sub">
+                        {h.reportCount} reports · cleanliness {Math.round(h.cleanliness)}/100
                       </div>
-                      <StatusBadge status={h.status} />
                     </div>
-                  ))}
-                </div>
-              )}
-            </AsyncContent>
-          </div>
-        </div>
+                    <StatusBadge status={h.status} />
+                  </div>
+                ))}
+              </div>
+            )}
+          </AsyncContent>
+        </Panel>
       </section>
 
-      <section className="card section">
-        <div className="card-header">
-          <div>
-            <div className="card-title">AI cleanliness scores by segment</div>
-            <h2 className="card-heading">Streets ranked by current need</h2>
-          </div>
-          <SegmentedControl label="District" options={districts} value={district} onChange={setDistrict} />
-        </div>
+      <Panel
+        className="section"
+        eyebrow="AI cleanliness scores by segment"
+        title="Streets ranked by current need"
+        action={<SegmentedControl label="District" options={districts} value={district} onChange={setDistrict} />}
+      >
         <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />}>
           {(list) => (
             <div className="table-wrap">
@@ -153,18 +139,18 @@ export default function ProfessionalDashboard() {
             </div>
           )}
         </AsyncContent>
-      </section>
+      </Panel>
 
-      <section className="card section">
-        <div className="card-header">
-          <div>
-            <div className="card-title">Recent Planon work orders</div>
-            <h2 className="card-heading">Auto-dispatched from clustered reports</h2>
-          </div>
+      <Panel
+        className="section"
+        eyebrow="Recent Planon work orders"
+        title="Auto-dispatched from clustered reports"
+        action={
           <Link to="/pro/operations" className="btn btn-secondary btn-sm">
             See all
           </Link>
-        </div>
+        }
+      >
         <AsyncContent
           state={orders}
           empty={<EmptyState title="No work orders yet">Three reports at one spot dispatch a crew.</EmptyState>}
@@ -196,15 +182,15 @@ export default function ProfessionalDashboard() {
             </div>
           )}
         </AsyncContent>
-      </section>
+      </Panel>
     </div>
   );
 }
 
 function Kpi({ label, value, sub }: { label: string; value: string | number; sub: string }) {
   return (
-    <div className="card">
-      <div className="card-title">{label}</div>
+    <div className="panel">
+      <div className="panel-eyebrow">{label}</div>
       <div className="kpi-value">{value}</div>
       <div className="kpi-sub">{sub}</div>
     </div>

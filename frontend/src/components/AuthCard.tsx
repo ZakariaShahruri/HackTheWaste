@@ -13,7 +13,7 @@ interface Props {
 export function AuthCard({ title, subtitle, footer, wide, children }: Props) {
   return (
     <div className={`container auth-page${wide ? " auth-page-wide" : ""}`}>
-      <div className="card auth-card">
+      <div className="panel auth-card">
         <h1 className="auth-title">{title}</h1>
         <p className="muted auth-subtitle">{subtitle}</p>
         {children}

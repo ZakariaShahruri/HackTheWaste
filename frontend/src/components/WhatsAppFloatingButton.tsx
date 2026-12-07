@@ -24,7 +24,7 @@ export function WhatsAppFloatingButton() {
   return (
     <div ref={rootRef}>
       {open && (
-        <div className="wa-float-popover card">
+        <div className="wa-float-popover panel">
           <div style={{ fontWeight: 700, marginBottom: 10, textAlign: "center" }}>
             Report litter on WhatsApp
           </div>

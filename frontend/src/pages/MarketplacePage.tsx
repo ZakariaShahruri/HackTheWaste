@@ -87,7 +87,7 @@ export default function MarketplacePage() {
       <AsyncContent
         state={rewards}
         loading={<div className="reward-grid"><Skeleton count={3} className="reward-skeleton" /></div>}
-        empty={<div className="card"><EmptyState icon={Gift} title="No rewards on offer right now" /></div>}
+        empty={<div className="panel"><EmptyState icon={Gift} title="No rewards on offer right now" /></div>}
       >
         {() => (
           <section className="reward-grid">

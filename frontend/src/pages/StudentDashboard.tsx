@@ -9,6 +9,7 @@ import { ScoreChip } from "../components/ScoreChip";
 import { byNeed, cleanest } from "../lib/scores";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
+import { Panel } from "../components/Panel";
 import { FacultySwatch } from "../components/FacultySwatch";
 import "./StudentDashboard.css";
 
@@ -33,7 +34,7 @@ export default function StudentDashboard() {
 
   return (
     <div className="container">
-      <section className="card student-hero">
+      <section className="panel student-hero">
         <div className="student-hero-title">
           <span className="student-eyebrow">Leuven Go · student crew</span>
           <h1>{myFaculty ? `${myFaculty.emoji} ${myFaculty.name}` : "Pick your clan, claim your streets"}</h1>
@@ -81,31 +82,26 @@ export default function StudentDashboard() {
       </section>
 
       <section className="split">
-        <div className="card">
-          <div className="card-header">
-            <div>
-              <div className="card-title">Faculty territories</div>
-              <h2 className="card-heading">
-                {myFaculty ? `${myFaculty.emoji} ${myFaculty.name}'s patch` : "Tap a clan to highlight their patch"}
-              </h2>
-            </div>
+        <Panel
+          as="div"
+          eyebrow="Faculty territories"
+          title={myFaculty ? `${myFaculty.emoji} ${myFaculty.name}'s patch` : "Tap a clan to highlight their patch"}
+          action={
             <Link to="/student/leaderboard" className="btn btn-secondary btn-sm">
               Full leaderboard
               <ArrowRight size={16} aria-hidden />
             </Link>
-          </div>
+          }
+        >
           <StudentMap
             faculties={faculties.data ?? []}
             segments={segments.data ?? []}
             hotspots={hotspots.data ?? []}
             selectedFaculty={selected}
           />
-        </div>
+        </Panel>
 
-        <div className="card">
-          <div className="card-header">
-            <div className="card-title">Clan rankings</div>
-          </div>
+        <Panel as="div" eyebrow="Clan rankings">
           <AsyncContent state={leaderboard} empty={<EmptyState title="No clans yet" />}>
             {(entries) => (
               <div className="stack">
@@ -122,20 +118,20 @@ export default function StudentDashboard() {
               </div>
             )}
           </AsyncContent>
-        </div>
+        </Panel>
       </section>
 
-      <section className="card section">
-        <div className="card-header">
-          <div>
-            <div className="card-title">Streets to clean up</div>
-            <h2 className="card-heading">Lowest scoring spots near you</h2>
-          </div>
+      <Panel
+        className="section"
+        eyebrow="Streets to clean up"
+        title="Lowest scoring spots near you"
+        action={
           <Link to="/market" className="btn btn-reward btn-sm">
             <Gift size={16} aria-hidden />
             Spend points
           </Link>
-        </div>
+        }
+      >
         <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />}>
           {(list) => (
             <div className="table-wrap">
@@ -168,7 +164,7 @@ export default function StudentDashboard() {
             </div>
           )}
         </AsyncContent>
-      </section>
+      </Panel>
     </div>
   );
 }
@@ -196,7 +192,7 @@ function RankingRow({ entry: e, selected, onToggle }: { entry: LeaderboardEntry;
 function Stat({ label, value, sub }: { label: string; value: string | number; sub: string }) {
   return (
     <div className="stat">
-      <div className="card-title">{label}</div>
+      <div className="panel-eyebrow">{label}</div>
       <div className="stat-value">{value}</div>
       <div className="muted stat-sub">{sub}</div>
     </div>

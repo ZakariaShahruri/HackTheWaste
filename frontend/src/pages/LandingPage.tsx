@@ -34,7 +34,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="landing-stats card">
+      <section className="landing-stats panel">
         <Stat label="Reports" value={stats?.totalReports ?? "—"} />
         <Sep />
         <Stat label="Live hotspots" value={stats?.openHotspots ?? "—"} />
@@ -101,7 +101,7 @@ export default function LandingPage() {
           state={feed}
           isEmpty={(page) => page.content.length === 0}
           empty={
-            <div className="card">
+            <div className="panel">
               <EmptyState icon={Camera} title="No reports yet">
                 Send one on WhatsApp or from your browser to see it here.
               </EmptyState>

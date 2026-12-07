@@ -161,9 +161,9 @@
   gap: 16px;
 }
 
-.card-heading {
+.panel-title {
+  margin: 4px 0 0;
   font-size: 20px;
-  margin-top: 4px;
 }
 
 .table-sub {
@@ -174,14 +174,14 @@
   font-family: ui-monospace, Menlo, monospace;
 }
 
-.card {
+.panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   padding: 20px;
 }
 
-.card-header {
+.panel-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -190,7 +190,10 @@
   margin-bottom: 14px;
 }
 
-.card-title {
+/* Also used as an h2 when a panel has no title, so it resets the heading font. */
+.panel-eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
   color: var(--text-2);
@@ -417,7 +420,7 @@
       font-size: 24px;
     }
 
-  .card {
+  .panel {
       padding: 16px;
     }
 

@@ -9,6 +9,7 @@ import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { HotspotMap } from "../components/Map/HotspotMap";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
+import { Panel } from "../components/Panel";
 import { Button } from "../components/Button";
 import "./OperationsPage.css";
 
@@ -45,38 +46,24 @@ export default function OperationsPage() {
       </div>
 
       <section className="split split-even">
-        <div className="card">
-          <div className="card-header">
-            <div>
-              <div className="card-title">Active hotspots</div>
-              <h2 className="card-heading">Targeted routing for cleaning crews & machinery</h2>
-            </div>
-          </div>
+        <Panel as="div" eyebrow="Active hotspots" title="Targeted routing for cleaning crews & machinery">
           <HotspotMap hotspots={hotspots.data ?? []} />
-        </div>
+        </Panel>
 
-        <div className="card">
-          <div className="card-title">Work order queue</div>
-          <div style={{ marginTop: 12 }}>
-            <AsyncContent
-              state={orders}
-              empty={<EmptyState icon={CircleCheck} title="No work orders">Hotspots that reach three reports show up here.</EmptyState>}
-            >
-              {(list) => (
-                <div className="stack">
-                  {list.map((w) => (
-                    <WorkOrderCard
-                      key={w.id}
-                      order={w}
-                      busy={busyId === w.id}
-                      onComplete={() => void complete(w)}
-                    />
-                  ))}
-                </div>
-              )}
-            </AsyncContent>
-          </div>
-        </div>
+        <Panel as="div" eyebrow="Work order queue">
+          <AsyncContent
+            state={orders}
+            empty={<EmptyState icon={CircleCheck} title="No work orders">Hotspots that reach three reports show up here.</EmptyState>}
+          >
+            {(list) => (
+              <div className="stack">
+                {list.map((w) => (
+                  <WorkOrderCard key={w.id} order={w} busy={busyId === w.id} onComplete={() => void complete(w)} />
+                ))}
+              </div>
+            )}
+          </AsyncContent>
+        </Panel>
       </section>
     </div>
   );

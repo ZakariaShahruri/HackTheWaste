@@ -29,7 +29,7 @@ export function RewardCard({ reward, blocker, busy, onRedeem }: Props) {
   const CategoryIcon = CATEGORY_ICONS[reward.category] ?? Gift;
 
   return (
-    <article className="card">
+    <article className="panel">
       <div className="reward-art" aria-hidden>
         <CategoryIcon size={48} strokeWidth={1.5} />
       </div>

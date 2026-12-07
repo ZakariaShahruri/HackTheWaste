@@ -81,12 +81,12 @@ function FeedResults({ clan, onTotal }: { clan?: string; onTotal: (n: number) =>
   }
 
   if (error && photos.length === 0) {
-    return <div className="card"><ErrorState message={error} onRetry={retry} /></div>;
+    return <div className="panel"><ErrorState message={error} onRetry={retry} /></div>;
   }
 
   if (photos.length === 0 && !loading) {
     return (
-      <div className="card">
+      <div className="panel">
         <EmptyState icon={Camera} title={clan ? `No reports for ${clan} yet` : "No reports yet"}>
           Send one on WhatsApp or from your browser to see it here.
         </EmptyState>
