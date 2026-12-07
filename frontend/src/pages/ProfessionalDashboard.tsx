@@ -16,20 +16,21 @@ import { SegmentedControl, type Segment } from "../components/SegmentedControl";
 
 const POLL = { pollMs: 5000 };
 
-type MapMode = "live" | "predictive";
+type MapLayer = "live" | "forecast";
 
-const MAP_MODES: Segment<MapMode>[] = [
-  { value: "predictive", label: "Predictive" },
+const MAP_LAYERS: Segment<MapLayer>[] = [
   { value: "live", label: "Live hotspots" },
+  { value: "forecast", label: "Forecast" },
 ];
 
 export default function ProfessionalDashboard() {
   const stats = useApi((signal) => api.stats(signal), POLL);
-  const hotspots = useApi((signal) => api.hotspots(signal), POLL);
+  // Resolved hotspots need no crew, so the live map leaves them out.
+  const hotspots = useApi((signal) => api.activeHotspots(signal), POLL);
   const segments = useApi((signal) => api.segments(signal), POLL);
   const orders = useApi((signal) => api.workOrders(signal), POLL);
   const [district, setDistrict] = useState<string>("ALL");
-  const [mapMode, setMapMode] = useState<MapMode>("predictive");
+  const [mapLayer, setMapLayer] = useState<MapLayer>("live");
 
   const districts = useMemo(() => {
     const set = new Set<string>();
@@ -65,11 +66,11 @@ export default function ProfessionalDashboard() {
 
       <Panel
         className="section"
-        eyebrow={mapMode === "live" ? "Live hotspot map" : "Predictive heatmap · ML forecast"}
-        title={mapMode === "live" ? "Where to send crews now" : "Where trash will accumulate — pick a day & time"}
-        action={<SegmentedControl label="Map layer" options={MAP_MODES} value={mapMode} onChange={setMapMode} />}
+        eyebrow={mapLayer === "live" ? "Live hotspots" : "Forecast · synthetic model"}
+        title={mapLayer === "live" ? "Where to send crews now" : "Where litter is likely to build up"}
+        action={<SegmentedControl label="Map layer" options={MAP_LAYERS} value={mapLayer} onChange={setMapLayer} />}
       >
-        {mapMode === "live" ? <HotspotMap hotspots={hotspots.data ?? []} /> : <PredictiveMap />}
+        {mapLayer === "live" ? <HotspotMap hotspots={hotspots.data ?? []} /> : <PredictiveMap />}
       </Panel>
 
       <section className="split">
