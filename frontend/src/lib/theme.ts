@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 export type ThemePreference = "system" | "light" | "dark";
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
 /** Also read by the inline script in index.html, which applies the theme before first paint. */
 export const THEME_STORAGE_KEY = "leuven-go-theme";
@@ -34,8 +34,12 @@ export function resolveTheme(preference: ThemePreference, systemDark: boolean): 
   return preference;
 }
 
+function currentTheme(): Theme {
+  return resolveTheme(current, matchMedia(DARK_QUERY).matches);
+}
+
 function applyTheme() {
-  const theme = resolveTheme(current, matchMedia(DARK_QUERY).matches);
+  const theme = currentTheme();
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", CHROME[theme]);
 }
@@ -69,4 +73,9 @@ function subscribe(notify: () => void) {
 
 export function useThemePreference(): ThemePreference {
   return useSyncExternalStore(subscribe, getPreference, () => "system");
+}
+
+/** The theme on screen, for what CSS can't reach: map tiles and canvas colours. */
+export function useTheme(): Theme {
+  return useSyncExternalStore(subscribe, currentTheme, () => "light");
 }

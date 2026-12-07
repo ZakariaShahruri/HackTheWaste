@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import indexHtml from "../../index.html?raw";
-import { getPreference, resolveTheme, setPreference, THEME_STORAGE_KEY } from "./theme";
+import { act, renderHook } from "@testing-library/react";
+import { getPreference, resolveTheme, setPreference, THEME_STORAGE_KEY, useTheme } from "./theme";
 
 function stubSystemTheme(dark: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
@@ -44,6 +45,17 @@ describe("theme", () => {
 
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
     expect(document.documentElement.dataset.theme).toBe("dark");
+  });
+
+  it("tells components which theme is on screen as it changes", () => {
+    stubSystemTheme(true);
+    setPreference("system");
+    const { result } = renderHook(() => useTheme());
+    expect(result.current).toBe("dark");
+
+    act(() => setPreference("light"));
+
+    expect(result.current).toBe("light");
   });
 
   it("still switches for this visit when storage is blocked", () => {
