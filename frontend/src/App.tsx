@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router";
 import LandingPage from "./pages/LandingPage";
 import { TopBar } from "./components/TopBar";
 import { AuthProvider } from "./context/AuthContext";
+import { ToastProvider } from "./context/ToastContext";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { Skeleton } from "./components/States";
 import { WhatsAppFloatingButton } from "./components/WhatsAppFloatingButton";
@@ -35,31 +36,33 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <div className="app-shell">
-        <TopBar />
-        {!HIDE_FLOATING_WHATSAPP.includes(path) && <WhatsAppFloatingButton />}
-        <ServerWakeNotice />
-        <main style={{ flex: 1 }}>
-          <Suspense fallback={pageLoading}>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/pro" element={<ProfessionalDashboard />} />
-              <Route path="/pro/operations" element={<ProtectedRoute role="CREW"><OperationsPage /></ProtectedRoute>} />
-              <Route path="/student" element={<StudentDashboard />} />
-              <Route path="/student/leaderboard" element={<LeaderboardPage />} />
-              <Route path="/market" element={<MarketplacePage />} />
-              <Route path="/feed" element={<FeedPage />} />
-              <Route path="/report" element={<ReportPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/signup" element={<SignupPage />} />
-              <Route path="*" element={<Navigate to="/" />} />
-            </Routes>
-          </Suspense>
-        </main>
-        <footer className="app-footer">
-          © 2026 ReCode
-        </footer>
-      </div>
+      <ToastProvider>
+        <div className="app-shell">
+          <TopBar />
+          {!HIDE_FLOATING_WHATSAPP.includes(path) && <WhatsAppFloatingButton />}
+          <ServerWakeNotice />
+          <main style={{ flex: 1 }}>
+            <Suspense fallback={pageLoading}>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/pro" element={<ProfessionalDashboard />} />
+                <Route path="/pro/operations" element={<ProtectedRoute role="CREW"><OperationsPage /></ProtectedRoute>} />
+                <Route path="/student" element={<StudentDashboard />} />
+                <Route path="/student/leaderboard" element={<LeaderboardPage />} />
+                <Route path="/market" element={<MarketplacePage />} />
+                <Route path="/feed" element={<FeedPage />} />
+                <Route path="/report" element={<ReportPage />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="/signup" element={<SignupPage />} />
+                <Route path="*" element={<Navigate to="/" />} />
+              </Routes>
+            </Suspense>
+          </main>
+          <footer className="app-footer">
+            © 2026 ReCode
+          </footer>
+        </div>
+      </ToastProvider>
     </AuthProvider>
   );
 }

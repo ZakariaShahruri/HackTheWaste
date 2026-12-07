@@ -3,6 +3,7 @@ import { useState } from "react";
 import { api } from "../api/client";
 import { errorMessage } from "../api/http";
 import type { WorkOrderDto } from "../api/types";
+import { useToast } from "../context/toast";
 import { useApi } from "../hooks/useApi";
 import { StatusTag } from "../components/StatusTag";
 import { HotspotMap } from "../components/Map/HotspotMap";
@@ -15,17 +16,18 @@ export default function OperationsPage() {
   const orders = useApi((signal) => api.workOrders(signal));
   const hotspots = useApi((signal) => api.activeHotspots(signal));
   const [busyId, setBusyId] = useState<number | null>(null);
-  const [actionError, setActionError] = useState<string | null>(null);
+  const toast = useToast();
 
-  const complete = async (id: number) => {
-    setBusyId(id);
-    setActionError(null);
+  const complete = async (order: WorkOrderDto) => {
+    const ref = workOrderRef(order);
+    setBusyId(order.id);
     try {
-      await api.completeWorkOrder(id);
+      await api.completeWorkOrder(order.id);
+      toast({ tone: "success", title: `${ref} completed`, body: "Its hotspot is resolved and leaves the map." });
       orders.refetch();
       hotspots.refetch();
     } catch (e) {
-      setActionError(errorMessage(e, "Could not complete the work order"));
+      toast({ tone: "error", title: `Couldn't complete ${ref}`, body: errorMessage(e) });
     } finally {
       setBusyId(null);
     }
@@ -55,11 +57,6 @@ export default function OperationsPage() {
 
         <div className="card">
           <div className="card-title">Work order queue</div>
-          {actionError && (
-            <div role="alert" className="tag tag-danger" style={{ marginTop: 10 }}>
-              {actionError}
-            </div>
-          )}
           <div style={{ marginTop: 12 }}>
             <AsyncContent
               state={orders}
@@ -72,7 +69,7 @@ export default function OperationsPage() {
                       key={w.id}
                       order={w}
                       busy={busyId === w.id}
-                      onComplete={() => void complete(w.id)}
+                      onComplete={() => void complete(w)}
                     />
                   ))}
                 </div>
@@ -85,12 +82,16 @@ export default function OperationsPage() {
   );
 }
 
+function workOrderRef(order: WorkOrderDto): string {
+  return order.planonRef ?? `WO-${order.id}`;
+}
+
 function WorkOrderCard({ order: w, busy, onComplete }: { order: WorkOrderDto; busy: boolean; onComplete: () => void }) {
   return (
     <article className="work-order">
       <div className="spread work-order-head">
         <div>
-          <div className="mono work-order-ref">{w.planonRef ?? `WO-${w.id}`}</div>
+          <div className="mono work-order-ref">{workOrderRef(w)}</div>
           <div className="muted work-order-time">{new Date(w.createdAt).toLocaleString("nl-BE")}</div>
         </div>
         <div className="row work-order-tags">

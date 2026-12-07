@@ -9,6 +9,7 @@ import { RewardCard } from "../components/RewardCard";
 import { EmptyState, Skeleton } from "../components/States";
 import { VoucherList } from "../components/VoucherList";
 import { useAuth } from "../context/auth";
+import { useToast } from "../context/toast";
 import { useApi } from "../hooks/useApi";
 import { redeemBlocker } from "../lib/rewards";
 import "./MarketplacePage.css";
@@ -22,8 +23,7 @@ export default function MarketplacePage() {
   );
   const [category, setCategory] = useState("ALL");
   const [busyId, setBusyId] = useState<number | null>(null);
-  const [justRedeemed, setJustRedeemed] = useState<RedemptionDto | null>(null);
-  const [redeemError, setRedeemError] = useState<string | null>(null);
+  const toast = useToast();
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -37,16 +37,23 @@ export default function MarketplacePage() {
 
   const redeem = async (reward: RewardItemDto) => {
     setBusyId(reward.id);
-    setRedeemError(null);
-    setJustRedeemed(null);
     try {
-      const result = await api.redeemReward(reward.id);
-      setPoints(result.pointsLeft);
-      setJustRedeemed(result.redemption);
+      const { redemption, pointsLeft } = await api.redeemReward(reward.id);
+      setPoints(pointsLeft);
+      toast({
+        tone: "success",
+        title: `${redemption.title} is yours`,
+        body: (
+          <>
+            Show <code className="voucher-code">{redemption.voucherCode}</code> at {redemption.sponsor}. It's saved
+            under My rewards.
+          </>
+        ),
+      });
       rewards.refetch();
       mine.refetch();
     } catch (e) {
-      setRedeemError(errorMessage(e));
+      toast({ tone: "error", title: `Couldn't redeem ${reward.title}`, body: errorMessage(e) });
       rewards.refetch();
     } finally {
       setBusyId(null);
@@ -68,21 +75,6 @@ export default function MarketplacePage() {
           Back to map
         </Link>
       </div>
-
-      {justRedeemed && (
-        <div role="status" className="card redeem-success">
-          <div>
-            <div style={{ fontWeight: 700 }}>{justRedeemed.title} is yours</div>
-            <div className="muted" style={{ fontSize: 13 }}>Show this code at {justRedeemed.sponsor}.</div>
-          </div>
-          <code className="voucher-code">{justRedeemed.voucherCode}</code>
-        </div>
-      )}
-      {redeemError && (
-        <div role="alert" className="tag tag-danger" style={{ marginTop: 16 }}>
-          {redeemError}
-        </div>
-      )}
 
       <div className="tabbar">
         {categories.map((c) => (

@@ -1,0 +1,93 @@
+/* Bottom right, stacked above the floating WhatsApp button; above Leaflet's controls (z-index 1000). */
+.toast-region {
+  position: fixed;
+  right: 20px;
+  bottom: 92px;
+  z-index: 1100;
+  width: min(380px, calc(100% - 32px));
+  pointer-events: none;
+}
+
+.toast-region > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toast-region > div:not(:empty) + div:not(:empty) {
+  margin-top: 8px;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 12px 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-overlay);
+  pointer-events: auto;
+  animation: toast-in var(--dur) var(--ease);
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.toast-success .toast-icon {
+  color: var(--success);
+}
+
+.toast-error .toast-icon {
+  color: var(--danger);
+}
+
+.toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.toast-body {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.toast-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px 0 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.toast-close:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 760px) {
+  .toast-region {
+    right: 16px;
+    bottom: 76px;
+  }
+}
