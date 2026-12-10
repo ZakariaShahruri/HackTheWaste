@@ -94,7 +94,8 @@ function StreetMarker({ street }: { street: StreetSegmentDto }) {
       key={band.key}
       center={[street.lat, street.lng]}
       radius={7}
-      pathOptions={{ className: bandMarkerClass(band), weight: 2, fillOpacity: 1 }}
+      className={bandMarkerClass(band)}
+      pathOptions={{ weight: 2, fillOpacity: 1 }}
       eventHandlers={SELECT_ON_POPUP}
     >
       <MapPopup title={street.name}>

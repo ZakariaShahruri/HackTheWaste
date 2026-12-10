@@ -62,7 +62,8 @@ export function LocationPicker({ value, onChange }: Props) {
             <CircleMarker
               center={value}
               radius={11}
-              pathOptions={{ className: "map-pick", weight: 3, fillOpacity: 1 }}
+              className="map-pick"
+              pathOptions={{ weight: 3, fillOpacity: 1 }}
             />
           </>
         )}

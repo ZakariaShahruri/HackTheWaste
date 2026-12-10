@@ -14,8 +14,8 @@ export function HotspotMarker({ hotspot }: { hotspot: HotspotDto }) {
       key={band.key}
       center={[hotspot.lat, hotspot.lng]}
       radius={hotspotRadius(band)}
+      className={bandMarkerClass(band)}
       pathOptions={{
-        className: bandMarkerClass(band),
         weight: 1.5,
         fillOpacity: 0.55,
         dashArray: hotspot.status === "DISPATCHED" ? "5 4" : undefined,
