@@ -1,0 +1,91 @@
+import { useContext, useLayoutEffect, useRef, type CSSProperties } from "react";
+import type { LeaderboardEntry } from "../../api/types";
+import { prefersReducedMotion } from "../../lib/motion";
+import { ClanLogo } from "../ClanLogo";
+import { CountUp } from "./CountUp";
+import { Entrance } from "./Entrance";
+import { EnteredContext } from "./entered";
+import "./ClanRace.css";
+
+/** Every clan as a bar of its points. When a poll brings new points, bars grow and overtaken clans slide past each other. */
+export function ClanRace({ entries }: { entries: LeaderboardEntry[] }) {
+  return (
+    <Entrance>
+      <RaceList entries={entries} />
+    </Entrance>
+  );
+}
+
+function RaceList({ entries }: { entries: LeaderboardEntry[] }) {
+  const list = useRace(entries);
+  const max = Math.max(1, ...entries.map((e) => e.points));
+  return (
+    <ol className="race" ref={list}>
+      {entries.map((e, i) => (
+        <li key={e.id} className="race-row">
+          <span className={`race-rank num${e.rank <= 3 ? " top" : ""}`}>{e.rank}</span>
+          <ClanLogo code={e.shortCode} color={e.color} size={32} />
+          <span className="race-name">{e.name}</span>
+          <span className="race-lane">
+            <span className="race-bar" style={{ "--share": e.points / max, background: e.color } as CSSProperties} />
+            <strong className="race-points">
+              <CountUp value={e.points} duration={800} delay={i * 60} />
+              <span className="visually-hidden"> points</span>
+            </strong>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+interface Place {
+  index: number;
+  top: number;
+  points: number;
+  barWidth: number;
+}
+
+const EASE = "cubic-bezier(0.2, 0, 0, 1)";
+
+/**
+ * Animates the list between renders by script instead of CSS, because React
+ * moves a row's element when it changes rank, and a moved element would start
+ * its CSS animations over.
+ */
+function useRace(entries: LeaderboardEntry[]) {
+  const list = useRef<HTMLOListElement>(null);
+  const entered = useContext(EnteredContext);
+  const places = useRef(new Map<number, Place>());
+
+  useLayoutEffect(() => {
+    if (!entered) return;
+    const before = places.current;
+    const now = new Map<number, Place>();
+    const animated = !prefersReducedMotion();
+
+    entries.forEach(({ id, points }, index) => {
+      const row = list.current!.children[index] as HTMLElement;
+      const bar = row.querySelector<HTMLElement>(".race-bar")!;
+      const place: Place = { index, top: row.offsetTop, points, barWidth: bar.offsetWidth };
+      now.set(id, place);
+      if (!animated) return;
+
+      const old = before.get(id);
+      if (!old) {
+        bar.animate({ width: ["0px", `${place.barWidth}px`] }, { duration: 800, delay: index * 60, easing: EASE, fill: "backwards" });
+        return;
+      }
+      if (old.index !== index) {
+        row.animate({ transform: [`translateY(${old.top - place.top}px)`, "none"] }, { duration: 420, easing: EASE });
+      }
+      if (old.points !== points) {
+        bar.animate({ width: [`${old.barWidth}px`, `${place.barWidth}px`] }, { duration: 420, easing: EASE });
+        bar.animate({ outlineColor: ["var(--pink)", "var(--pink)", "transparent"] }, { duration: 900 });
+      }
+    });
+    places.current = now;
+  }, [entries, entered]);
+
+  return list;
+}

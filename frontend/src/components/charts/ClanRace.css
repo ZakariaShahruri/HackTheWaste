@@ -1,0 +1,82 @@
+.race {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.race-row {
+  display: grid;
+  grid-template-columns: 28px 32px minmax(0, 180px) minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  background: var(--surface);
+}
+
+.race-rank {
+  font-weight: 700;
+  text-align: right;
+  color: var(--text-2);
+}
+
+.race-rank.top {
+  color: var(--amber-text);
+}
+
+.race-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.race-lane {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Clan colours come from the database, so a thin edge keeps very dark or light ones visible on the panel. */
+.race-bar {
+  width: calc(var(--share) * (100% - 56px));
+  height: 22px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent);
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+}
+
+/* The bars wait at zero until the race scrolls into view. */
+.entrance:not([data-entered]) .race-bar {
+  width: 0;
+}
+
+.race-points {
+  font-size: 15px;
+}
+
+@media (max-width: 760px) {
+  .race {
+    gap: 12px;
+  }
+
+  .race-row {
+    grid-template-columns: 22px 32px minmax(0, 1fr);
+  }
+
+  .race-rank,
+  .race-row .clan-logo {
+    grid-row: span 2;
+  }
+
+  .race-name {
+    font-size: 14px;
+  }
+
+  .race-bar {
+    height: 14px;
+  }
+
+  .race-points {
+    font-size: 14px;
+  }
+}
