@@ -8,12 +8,14 @@ interface Props {
   title: string;
   /** What the scale means, under the key. */
   note?: string;
+  /** Start folded on every screen, for maps whose markers fill the corner under the legend. */
+  folded?: boolean;
   children: ReactNode;
 }
 
 /** A map's key, in the top-right corner. Its title folds and unfolds it. */
-export function MapLegend({ title, note, children }: Props) {
-  const [startOpen] = useState(() => !matchMedia(SMALL_SCREEN).matches);
+export function MapLegend({ title, note, folded = false, children }: Props) {
+  const [startOpen] = useState(() => !folded && !matchMedia(SMALL_SCREEN).matches);
   return (
     <details className="legend" open={startOpen}>
       <summary className="legend-title">{title}</summary>

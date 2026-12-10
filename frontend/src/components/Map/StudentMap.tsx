@@ -41,7 +41,11 @@ export function StudentMap({ faculties, segments, hotspots, selectedFaculty }: P
   return (
     <MapBase
       legend={
-        <MapLegend title="Street cleanliness" note="The AI's score for nearby reports, newest counting most: 0–100, 100 = clean. Hotspots are drawn bigger the dirtier they are.">
+        <MapLegend
+          title="Street cleanliness"
+          folded
+          note="The AI's score for nearby reports, newest counting most: 0–100, 100 = clean. Hotspots are drawn bigger the dirtier they are."
+        >
           <CleanlinessKey />
           <LegendRow symbol={<LegendDot band={UNSCORED} />} label={UNSCORED.label} />
           <LegendRow symbol={<LegendDot size={16} shape="hotspot" />} label="Hotspot" />
