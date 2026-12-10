@@ -7,24 +7,26 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class DemoActivityTest {
 
     private static final Instant NOW = Instant.parse("2026-11-18T12:00:00Z");
-    private static final List<DemoActivity.Event> WEEK = DemoActivity.plan(NOW, new Random(DemoActivitySeeder.SEED));
+    private static final List<DemoActivity.Event> HISTORY = DemoActivity.plan(NOW, new Random(DemoActivitySeeder.SEED));
 
     @Test
-    void theSameSeedGivesTheSameWeek() {
-        assertThat(DemoActivity.plan(NOW, new Random(DemoActivitySeeder.SEED))).isEqualTo(WEEK);
+    void theSameSeedGivesTheSameHistory() {
+        assertThat(DemoActivity.plan(NOW, new Random(DemoActivitySeeder.SEED))).isEqualTo(HISTORY);
     }
 
     @Test
-    void everythingHappensInThePastWeekOldestFirst() {
-        assertThat(WEEK).isSortedAccordingTo(Comparator.comparing(DemoActivity.Event::at));
-        assertThat(WEEK).allSatisfy(e -> assertThat(e.at())
+    void everythingHappensInThePastTwoWeeksOldestFirst() {
+        assertThat(HISTORY).isSortedAccordingTo(Comparator.comparing(DemoActivity.Event::at));
+        assertThat(HISTORY).allSatisfy(e -> assertThat(e.at())
                 .isBefore(NOW)
                 .isAfter(NOW.minus(DemoActivity.SPAN)));
     }
@@ -42,13 +44,24 @@ class DemoActivityTest {
 
     @Test
     void spotsAreOnlyCleanedUpAfterTheirLastReport() {
-        List<DemoActivity.Cleanup> cleanups = WEEK.stream()
-                .filter(DemoActivity.Cleanup.class::isInstance).map(DemoActivity.Cleanup.class::cast).toList();
+        assertThat(DemoActivity.SPOTS).filteredOn(s -> s.cleanedHoursAgo() != null).isNotEmpty().allSatisfy(spot -> {
+            assertThat(spot.reports()).as("enough to dispatch a crew").isGreaterThanOrEqualTo(3);
+            // Report times vary by up to 20 minutes.
+            assertThat(spot.cleanedHoursAgo()).isLessThan(spot.lastHoursAgo());
+        });
+    }
 
-        assertThat(cleanups).isNotEmpty().allSatisfy(cleanup -> assertThat(reports())
-                .filteredOn(r -> cleanup.spot().equals(r.spot()))
-                .hasSizeGreaterThanOrEqualTo(3)
-                .allSatisfy(r -> assertThat(r.at()).isBefore(cleanup.at())));
+    @Test
+    void aStreetOnlyGetsDirtyAgainAfterItsCleanup() {
+        Map<String, List<DemoActivity.Spot>> byStreet = DemoActivity.SPOTS.stream()
+                .sorted(Comparator.comparingInt(DemoActivity.Spot::firstHoursAgo).reversed())
+                .collect(Collectors.groupingBy(DemoActivity.Spot::street));
+
+        assertThat(byStreet.values()).filteredOn(spots -> spots.size() > 1).isNotEmpty().allSatisfy(spots -> {
+            for (int i = 1; i < spots.size(); i++) {
+                assertThat(spots.get(i - 1).cleanedHoursAgo()).isGreaterThan(spots.get(i).firstHoursAgo());
+            }
+        });
     }
 
     @Test
@@ -66,7 +79,7 @@ class DemoActivityTest {
     }
 
     private static List<DemoActivity.Report> reports() {
-        return WEEK.stream()
+        return HISTORY.stream()
                 .filter(DemoActivity.Report.class::isInstance).map(DemoActivity.Report.class::cast).toList();
     }
 }

@@ -23,9 +23,9 @@ import java.util.Map;
 
 /**
  * Fills an empty database with the {@link DemoCity} (always: the app needs
- * clans and streets to work) and, on demo instances, a crew login and a week
- * of {@link DemoActivity}. Each part is only added when it's missing, so
- * restarts don't duplicate anything; a week that has gone stale is replayed.
+ * clans and streets to work) and, on demo instances, a crew login and two
+ * weeks of {@link DemoActivity}. Each part is only added when it's missing, so
+ * restarts don't duplicate anything; a history that has gone stale is replayed.
  */
 @Component
 class DemoDataSeeder implements SmartInitializingSingleton {
@@ -80,7 +80,7 @@ class DemoDataSeeder implements SmartInitializingSingleton {
         auth.ensureCrewAccount(props.demo().crewEmail(), props.demo().crewPassword());
         if (reports.count() == 0) {
             activity.seed();
-            log.info("Seeded a week of demo activity: {} reports, {} work orders",
+            log.info("Seeded two weeks of demo activity: {} reports, {} work orders",
                     reports.count(), workOrders.count());
         } else if (reset.isStale()) {
             reset.reset();

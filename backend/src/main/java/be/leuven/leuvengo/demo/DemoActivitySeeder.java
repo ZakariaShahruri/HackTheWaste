@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * Plays a {@link DemoActivity} week through the real report pipeline, so the
+ * Plays {@link DemoActivity} through the real report pipeline, so the
  * hotspots, work orders, street scores and clan points all follow from it
  * exactly as they would from real reports.
  */

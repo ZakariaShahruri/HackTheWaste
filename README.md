@@ -131,14 +131,14 @@ You need Java 21, Maven, Node 22 and Python 3.13. Nothing else: dev uses an
 in-memory H2 database and seeds itself with a demo Leuven, including a crew
 account (`crew@leuvengo.demo` / `cleanleuven`) for the operations page.
 
-The demo data is a week of reports played through the real pipeline: a few
+The demo data is two weeks of reports played through the real pipeline: a few
 spots people keep reporting (Oude Markt after a night out, the station), some
 of them already cleaned up, a couple of clean streets and scattered one-offs.
 So the dashboards open with work orders in every state, a spread of street
 scores and a feed with photos. Every night at 04:00 (Leuven time) a demo
 instance throws away all reports, hotspots, work orders and photos, uploads
-included, and replays a fresh week, so the history never goes stale. A host
-that sleeps when idle misses that run, so an instance that starts on a week
+included, and replays the two weeks afresh, so the history never goes stale. A host
+that sleeps when idle misses that run, so an instance that starts on a history
 more than a day old replays it before serving requests, and street scores are
 recomputed at every start. Accounts, their points and redeemed vouchers are
 kept. `LEUVENGO_DEMO_ENABLED=false`
@@ -197,7 +197,7 @@ The backend reads environment variables (see `backend/.env.example`):
 | `TWILIO_WEBHOOK_URL`              | WhatsApp     | The exact webhook URL configured in Twilio                    |
 | `SITE_URL`                        | optional     | The website's URL, for the feed link in WhatsApp replies      |
 | `AZURE_STORAGE_CONNECTION_STRING`, `AZURE_STORAGE_CONTAINER` | optional | Store photos in Azure Blob instead of the database |
-| `LEUVENGO_DEMO_ENABLED`           | optional     | Default `true`: seed a week of demo reports and the crew login |
+| `LEUVENGO_DEMO_ENABLED`           | optional     | Default `true`: seed two weeks of demo reports and the crew login |
 | `LEUVENGO_DEMO_RESET_CRON`        | optional     | When the demo resets, default `0 0 4 * * *`; `-` disables it  |
 
 The frontend reads `VITE_API_BASE_URL`, `VITE_WHATSAPP_NUMBER`,

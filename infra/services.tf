@@ -145,7 +145,7 @@ resource "google_cloud_run_v2_service" "api" {
         }
       }
 
-      # Flyway, and a demo replay when the week has gone stale, run before
+      # Flyway, and a demo replay when the history has gone stale, run before
       # the app reports healthy.
       startup_probe {
         http_get {

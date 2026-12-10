@@ -11,21 +11,21 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * A week of believable reports around the demo city: dirty spots people keep
- * reporting (two of them already cleaned up), a few clean streets, and
+ * Two weeks of believable reports around the demo city: dirty spots people keep
+ * reporting (some of them already cleaned up), a few clean streets, and
  * one-off reports scattered around the centre. Times are relative to
- * {@code now}, and the same seed always gives the same week.
+ * {@code now}, and the same seed always gives the same history.
  */
 final class DemoActivity {
 
     private DemoActivity() {}
 
-    static final Duration SPAN = Duration.ofDays(7);
+    static final Duration SPAN = Duration.ofDays(14);
 
     /** How far reports at one spot stray from it (one standard deviation). */
     private static final double SPREAD_M = 12;
     private static final double SCORE_SPREAD = 8;
-    private static final int SCATTERED_REPORTS = 10;
+    private static final int SCATTERED_REPORTS = 18;
     static final int PHOTO_REPORTS = 14;
     private static final GeoBox CENTRE = new GeoBox(50.872, 50.886, 4.692, 4.716);
     private static final List<String> SCATTERED_TAGS =
@@ -35,7 +35,10 @@ final class DemoActivity {
     private static final int REPORTERS = 25;
     private static final double METERS_PER_DEGREE_LAT = 111_320;
 
-    /** A spot reported {@code reports} times between {@code firstHoursAgo} and {@code lastHoursAgo}. */
+    /**
+     * A spot reported {@code reports} times between {@code firstHoursAgo} and {@code lastHoursAgo}.
+     * A street can appear twice: cleaned up, then dirty again.
+     */
     record Spot(String street, int reports, int meanScore, int firstHoursAgo, int lastHoursAgo,
                 Integer cleanedHoursAgo, List<String> tags, List<String> descriptions) {}
 
@@ -78,6 +81,12 @@ final class DemoActivity {
                     "Food scraps and wrappers left behind after the market.")),
             new Spot("Tiensestraat", 4, 25, 150, 130, 120, List.of("glass", "metal"), List.of(
                     "Cans and broken glass in the gutter outside the bars.")),
+            new Spot("Brusselsestraat", 3, 48, 215, 190, 180, List.of("paper", "plastic"), List.of(
+                    "Coffee cups and flyers blown against the shop fronts.")),
+            new Spot("Oude Markt", 5, 28, 285, 255, 245, List.of("glass", "plastic"), List.of(
+                    "Bottles and plastic cups all over the terraces.")),
+            new Spot("Gasthuisberg", 3, 52, 325, 290, 270, List.of("cigarettes", "paper"), List.of(
+                    "Cigarette butts and receipts around the hospital entrance.")),
             new Spot("Diestsestraat", 2, 60, 26, 10, null, List.of("cigarettes", "paper"), List.of(
                     "Cigarette butts and flyers along the shop fronts.")),
             new Spot("Kessel-Lo Station", 2, 55, 50, 14, null, List.of("paper", "plastic"), List.of(
@@ -89,7 +98,7 @@ final class DemoActivity {
             new Spot("Parkstraat", 1, 92, 8, 8, null, List.of(), List.of(
                     "A tidy street with no litter in sight.")));
 
-    /** Every report and cleanup of the week, oldest first. */
+    /** Every report and cleanup, oldest first. */
     static List<Event> plan(Instant now, Random rnd) {
         List<Event> events = new ArrayList<>();
         for (Spot spot : SPOTS) {

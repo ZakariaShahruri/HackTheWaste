@@ -19,11 +19,11 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * Winds a demo instance back to a fresh week every night: public test uploads
+ * Winds a demo instance back to a fresh history every night: public test uploads
  * don't pile up, and the seeded history never ages past the 72-hour scoring
  * window. Accounts, their points and redeemed vouchers are kept. Hosts that
  * sleep when idle (Cloud Run) miss the nightly run, so a start catches up
- * when the week is more than {@link #MAX_AGE} old.
+ * when the history is more than {@link #MAX_AGE} old.
  */
 @Component
 class DemoReset {
@@ -76,6 +76,6 @@ class DemoReset {
             faculties.findAll().forEach(f -> f.setPoints(0));
             activity.seed();
         });
-        log.info("Reset the demo to a fresh week: {} reports, {} work orders", reports.count(), workOrders.count());
+        log.info("Reset the demo to a fresh history: {} reports, {} work orders", reports.count(), workOrders.count());
     }
 }

@@ -71,7 +71,7 @@ class DemoDataIT {
     @Test
     void cleanupCrewsHaveWorkOrdersInEveryState() {
         assertThat(workOrders.findAll())
-                .hasSizeBetween(6, 8)
+                .hasSizeBetween(9, 11)
                 .extracting(WorkOrder::getStatus)
                 .contains(WorkOrder.Status.DISPATCHED, WorkOrder.Status.COMPLETED);
     }
@@ -124,7 +124,7 @@ class DemoDataIT {
     }
 
     @Test
-    void theNightlyResetClearsUploadsAndStartsAFreshWeek() throws Exception {
+    void theNightlyResetClearsUploadsAndStartsAFreshHistory() throws Exception {
         List<Long> fresh = counts();
         String upload = photoStorage.store(images.normalize(TestImages.jpeg(64, 48)), "web-test");
         reportService.submit(new ReportService.Submission(50.8775, 4.6735, 10, Report.Source.WEB,
@@ -141,7 +141,7 @@ class DemoDataIT {
     }
 
     @Test
-    void aStartAfterADayAsleepReplaysAFreshWeek() {
+    void aStartAfterADayAsleepReplaysAFreshHistory() {
         assertThat(reset.isStale()).isFalse();
         ageEveryReport(DemoReset.MAX_AGE.plusHours(1));
         assertThat(reset.isStale()).isTrue();
