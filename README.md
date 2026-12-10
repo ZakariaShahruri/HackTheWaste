@@ -73,8 +73,9 @@ flowchart LR
 6. **Predict.** A small scikit-learn model (gradient-boosted trees) estimates how
    likely litter is across Leuven for any weekday and hour: the Oude Markt on a
    Thursday night and the morning after, the station during the day, the campus
-   during term. The backend proxies it; browsers never call the ML service
-   directly.
+   during term. Next to the map, a 24-hour clock shows the day's likeliest spot
+   for each hour. The backend proxies the model; browsers never call the ML
+   service directly.
 
 ## WhatsApp commands
 

@@ -346,7 +346,7 @@
 
 .predictive-status {
   font-size: 12px;
-  min-width: 140px;
+  min-width: 230px;
   text-align: right;
 }
 
@@ -357,6 +357,25 @@
 
 .predictive-offline {
   color: var(--warning);
+}
+
+.predictive-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+}
+
+.predictive-day h3 {
+  font-size: 15px;
+}
+
+.predictive-day p {
+  margin: 4px 0 8px;
+  font-size: 13px;
+}
+
+.predictive-day-skeleton {
+  height: 256px;
 }
 
 .heat-canvas {
@@ -371,7 +390,22 @@
   cursor: crosshair;
 }
 
+@media (max-width: 900px) {
+  .predictive-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 760px) {
+  .predictive-controls {
+    padding-inline: 0;
+  }
+
+  /* All seven days fit on a phone, so none hides behind a sideways scroll. */
+  .predictive-days button {
+    padding-inline: 0;
+  }
+
   .predictive-hour-row {
       flex-wrap: wrap;
     }

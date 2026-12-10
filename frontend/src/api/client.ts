@@ -8,6 +8,7 @@ import type {
   HotspotDto,
   LeaderboardEntry,
   PredictionGrid,
+  PredictionProfile,
   RedeemResponse,
   RedemptionDto,
   RewardItemDto,
@@ -60,5 +61,10 @@ export const api = {
   predictGrid: (day: number, hour: number, steps: number, signal?: Signal) => {
     const params = new URLSearchParams({ day: String(day), hour: String(hour), steps: String(steps) });
     return request<PredictionGrid>(`/predictions/grid?${params}`, { signal });
+  },
+  /** The grid's peak for each hour of that day. Same `steps`, same peaks as the grid. */
+  predictProfile: (day: number, steps: number, signal?: Signal) => {
+    const params = new URLSearchParams({ day: String(day), steps: String(steps) });
+    return request<PredictionProfile>(`/predictions/profile?${params}`, { signal });
   },
 };

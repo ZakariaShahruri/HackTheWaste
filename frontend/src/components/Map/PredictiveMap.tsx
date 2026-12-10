@@ -4,7 +4,10 @@ import { useApi } from "../../hooks/useApi";
 import { useDebounced } from "../../hooks/useDebounced";
 import { FORECAST_FLOOR, FORECAST_PEAK, forecastGradient } from "../../lib/heatmap";
 import { useTheme } from "../../lib/theme";
+import { AsyncContent } from "../AsyncContent";
+import { ClockRose } from "../charts/ClockRose";
 import { SegmentedControl } from "../SegmentedControl";
+import { EmptyState, Skeleton } from "../States";
 import { MapBase } from "./MapBase";
 import { MapLegend } from "./MapLegend";
 import { PredictiveHeatmapLayer } from "./PredictiveHeatmapLayer";
@@ -32,10 +35,13 @@ export function PredictiveMap() {
     },
     { key: query },
   );
+  const profile = useApi((signal) => api.predictProfile(day, GRID_STEPS, signal), { key: day });
   const points = prediction.data?.points ?? [];
   const offline = prediction.error !== null || prediction.data?.available === false;
   const pending = prediction.loading || query !== selected;
   const peak = points.length ? Math.max(...points.map((p) => p.likelihood)) : 0;
+
+  const near = profile.loading ? undefined : profile.data?.hours[hour]?.near;
 
   return (
     <div>
@@ -65,29 +71,46 @@ export function PredictiveMap() {
             ) : (
               <span>
                 Peak likelihood: <strong>{percent(peak)}</strong>
+                {near && ` near ${near}`}
               </span>
             )}
           </span>
         </div>
       </div>
 
-      <MapBase
-        legend={
-          <MapLegend
-            title="Forecast · synthetic model"
-            note={`Predicted litter likelihood for the chosen day and hour. The model learned from synthetic data, so this is an illustration, not a measurement. Below ${percent(FORECAST_FLOOR)} is left clear.`}
+      <div className="predictive-body">
+        <MapBase
+          legend={
+            <MapLegend
+              title="Forecast · synthetic model"
+              note={`Predicted litter likelihood for the chosen day and hour. The model learned from synthetic data, so this is an illustration, not a measurement. Below ${percent(FORECAST_FLOOR)} is left clear.`}
+            >
+              <div className="legend-scale" style={{ background: forecastGradient(theme) }} />
+              <div className="legend-ticks">
+                <span>{percent(FORECAST_FLOOR)}</span>
+                <span>{percent((FORECAST_FLOOR + FORECAST_PEAK) / 2)}</span>
+                <span>{percent(FORECAST_PEAK)}+</span>
+              </div>
+            </MapLegend>
+          }
+        >
+          {!offline && <PredictiveHeatmapLayer points={points} theme={theme} />}
+        </MapBase>
+
+        <div className="predictive-day">
+          <h3>{DAYS[day].label}, hour by hour</h3>
+          <p className="muted">Each petal is the likeliest spot in the city at that hour. Pick one to see it on the map.</p>
+          <AsyncContent
+            state={profile}
+            isEmpty={(p) => !p.available}
+            empty={<EmptyState title="Forecast unavailable right now" />}
+            loading={<Skeleton count={1} className="predictive-day-skeleton" />}
           >
-            <div className="legend-scale" style={{ background: forecastGradient(theme) }} />
-            <div className="legend-ticks">
-              <span>{percent(FORECAST_FLOOR)}</span>
-              <span>{percent((FORECAST_FLOOR + FORECAST_PEAK) / 2)}</span>
-              <span>{percent(FORECAST_PEAK)}+</span>
-            </div>
-          </MapLegend>
-        }
-      >
-        {!offline && <PredictiveHeatmapLayer points={points} theme={theme} />}
-      </MapBase>
+            {/* Keyed by date, so the petals unfold again for another day. */}
+            {(p) => <ClockRose key={p.date} hours={p.hours} selected={hour} onSelect={setHour} />}
+          </AsyncContent>
+        </div>
+      </div>
     </div>
   );
 }

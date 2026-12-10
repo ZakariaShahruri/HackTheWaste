@@ -56,6 +56,9 @@
   --score-critical-text: #9e2b20;
   --score-unscored: #9aa19c;
 
+  /* The forecast in charts: the middle of the map's blue scale, apart from the measured colours. */
+  --forecast: #3f72bf;
+
   /* Outline on map markers, so the lighter score colours hold up on the pale basemap. */
   --map-ring: rgb(27 31 28 / 0.6);
 
@@ -121,6 +124,8 @@
   --score-moderate-text: #f3a066;
   --score-critical-soft: #3b1714;
   --score-critical-text: #f2897d;
+
+  --forecast: #5c8fda;
 
   --map-ring: rgb(255 255 255 / 0.85);
 

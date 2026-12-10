@@ -162,6 +162,28 @@
   fill: var(--pink);
 }
 
+/* Measured charts are green; the forecast keeps the map's blue, so a prediction never passes for a report. */
+.rose-petal {
+  fill: var(--forecast);
+  animation: chart-pop 420ms var(--ease-settle) calc(var(--i) * 45ms) backwards;
+}
+
+.rose-active {
+  fill: color-mix(in srgb, var(--forecast) 70%, var(--text));
+}
+
+.rose-selected {
+  fill: var(--pink);
+}
+
+/* Over the petals, so it needs an outline in the panel's colour. */
+.rose-scale {
+  font-size: 11px;
+  stroke: var(--surface);
+  stroke-width: 3;
+  paint-order: stroke;
+}
+
 .chart-tip {
   position: absolute;
   z-index: 1;

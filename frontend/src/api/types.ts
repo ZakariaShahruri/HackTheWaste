@@ -172,6 +172,21 @@ export interface PredictionGrid {
   points: PredictPoint[];
 }
 
+export interface HourPeak {
+  hour: number;
+  /** The highest likelihood anywhere in the city at that hour. */
+  likelihood: number;
+  /** The known spot closest to that peak, e.g. "Oude Markt". */
+  near: string;
+}
+
+export interface PredictionProfile {
+  date: string;
+  /** False when the ML service is down; `hours` is then empty. */
+  available: boolean;
+  hours: HourPeak[];
+}
+
 /** The AI's verdict on a photo sent from the browser. */
 export interface DemoReportResult {
   reportId: number;
