@@ -283,7 +283,7 @@ holds the broad permissions infrastructure changes need.
 | GET    | `/api/segments`                     | Street segments with their scores                |
 | GET    | `/api/faculties`                    | Clans with their territories                     |
 | GET    | `/api/leaderboard`                  | Clans ranked by points                           |
-| GET    | `/api/stats`                        | Dashboard figures and the 7-day trend            |
+| GET    | `/api/stats`                        | Dashboard figures; reports per day, weekday and hour, and the litter types of the last 14 days |
 | GET    | `/api/predictions/grid`             | Litter likelihood grid, `?day=0..6&hour=0..23`   |
 | GET    | `/api/rewards`                      | Rewards marketplace                              |
 | POST   | `/api/rewards/{id}/redeem`          | Spend points on a reward, returns a voucher      |

@@ -1,6 +1,7 @@
 package be.leuven.leuvengo.web.dto;
 
 import be.leuven.leuvengo.domain.*;
+import be.leuven.leuvengo.service.ReportTrends;
 
 import java.time.Instant;
 import java.util.List;
@@ -41,13 +42,17 @@ public final class Dtos {
     public record RedemptionDto(Long id, Long rewardId, String title, String sponsor,
                                 String voucherCode, int costPoints, Instant redeemedAt) {}
 
-    public record StatsDto(long totalReports, long openHotspots, long dispatchedOrders,
-                           long completedOrders, double avgCleanliness,
-                           List<TimeBucket> reportsLast7Days,
+    /**
+     * {@code days}, {@code topTags} and {@code reportsByWeekdayHour} cover the same
+     * last 14 calendar days in Leuven; {@code reportsByWeekdayHour[0]} is Monday.
+     */
+    public record StatsDto(long totalReports, long totalHotspots, long openHotspots,
+                           long totalOrders, long dispatchedOrders, long completedOrders,
+                           double avgCleanliness,
+                           List<ReportTrends.Day> days,
+                           List<ReportTrends.TagCount> topTags,
+                           long[][] reportsByWeekdayHour,
                            List<HotspotDto> topHotspots) {}
-
-    /** One calendar day (Europe/Brussels): ISO date plus a short label. */
-    public record TimeBucket(String date, String label, long count) {}
 
     /**
      * One photo report in the public feed: no personal data, and coordinates

@@ -16,6 +16,7 @@ import be.leuven.leuvengo.repository.StreetSegmentRepository;
 import be.leuven.leuvengo.repository.WorkOrderRepository;
 import be.leuven.leuvengo.service.PointsPolicy;
 import be.leuven.leuvengo.service.ReportService;
+import be.leuven.leuvengo.service.ReportTrends;
 import be.leuven.leuvengo.service.Reporter;
 import be.leuven.leuvengo.service.SegmentScorer;
 import be.leuven.leuvengo.service.StatsService;
@@ -34,6 +35,8 @@ import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Duration;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.StreamSupport;
 
@@ -85,11 +88,23 @@ class DemoDataIT {
     }
 
     @Test
-    void theWeeklyTrendHasUpsAndDowns() {
-        List<Long> counts = stats.snapshot().reportsLast7Days().stream().map(Dtos.TimeBucket::count).toList();
+    void theDashboardChartsHaveTwoWeeksOfData() {
+        Dtos.StatsDto snapshot = stats.snapshot();
+        List<Long> perDay = snapshot.days().stream().map(ReportTrends.Day::reports).toList();
 
-        assertThat(counts).filteredOn(c -> c > 0).hasSizeGreaterThanOrEqualTo(5);
-        assertThat(counts.stream().distinct()).hasSizeGreaterThan(2);
+        assertThat(perDay).hasSize(14).filteredOn(n -> n > 0).hasSizeGreaterThanOrEqualTo(11);
+        assertThat(perDay.stream().distinct()).hasSizeGreaterThan(2);
+        assertThat(snapshot.topTags()).hasSizeGreaterThanOrEqualTo(5);
+        assertThat(Arrays.stream(snapshot.reportsByWeekdayHour()).flatMapToLong(Arrays::stream).sum())
+                .isEqualTo(perDay.stream().mapToLong(Long::longValue).sum());
+    }
+
+    @Test
+    void thePipelineNarrowsFromReportsToFinishedOrders() {
+        Dtos.StatsDto snapshot = stats.snapshot();
+
+        assertThat(List.of(snapshot.totalReports(), snapshot.totalHotspots(), snapshot.totalOrders(),
+                snapshot.completedOrders())).isSortedAccordingTo(Comparator.reverseOrder()).allMatch(n -> n > 0);
     }
 
     @Test

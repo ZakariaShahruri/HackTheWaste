@@ -15,6 +15,12 @@ public interface ReportRepository extends JpaRepository<Report, Long> {
 
     List<Report> findByReportedAtGreaterThanEqual(Instant since);
 
+    @Query("""
+            select new be.leuven.leuvengo.repository.ReportSignal(r.reportedAt, r.cleanlinessScore, r.signalTags)
+            from Report r where r.reportedAt >= :since
+            """)
+    List<ReportSignal> findSignalsSince(Instant since);
+
     @Query("select max(r.reportedAt) from Report r where r.source = :source")
     Optional<Instant> findLatestReportedAt(Report.Source source);
 

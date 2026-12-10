@@ -1,11 +1,11 @@
 package be.leuven.leuvengo.service;
 
 import be.leuven.leuvengo.domain.Hotspot;
-import be.leuven.leuvengo.domain.Report;
 import be.leuven.leuvengo.domain.StreetSegment;
 import be.leuven.leuvengo.domain.WorkOrder;
 import be.leuven.leuvengo.repository.HotspotRepository;
 import be.leuven.leuvengo.repository.ReportRepository;
+import be.leuven.leuvengo.repository.ReportSignal;
 import be.leuven.leuvengo.repository.StreetSegmentRepository;
 import be.leuven.leuvengo.repository.WorkOrderRepository;
 import be.leuven.leuvengo.web.dto.Dtos;
@@ -13,16 +13,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
-/** Headline numbers for the dashboards. */
+/** Headline numbers and chart data for the dashboards. */
 @Service
 public class StatsService {
 
-    static final int TREND_DAYS = 7;
+    static final int TREND_DAYS = 14;
+    private static final int TOP_TAGS = 7;
 
     private final ReportRepository reports;
     private final HotspotRepository hotspots;
@@ -42,13 +42,21 @@ public class StatsService {
 
     @Transactional(readOnly = true)
     public Dtos.StatsDto snapshot() {
+        LocalDate today = LocalDate.now(clock.withZone(LeuvenTime.ZONE));
+        List<ReportSignal> recent = reports.findSignalsSince(
+                ReportTrends.windowStart(TREND_DAYS, today, LeuvenTime.ZONE));
+
         return new Dtos.StatsDto(
                 reports.count(),
+                hotspots.count(),
                 hotspots.countByStatusIn(List.of(Hotspot.Status.OPEN, Hotspot.Status.ESCALATED)),
+                workOrders.count(),
                 workOrders.countByStatus(WorkOrder.Status.DISPATCHED),
                 workOrders.countByStatus(WorkOrder.Status.COMPLETED),
                 averageCleanliness(),
-                trend(),
+                ReportTrends.lastDays(TREND_DAYS, recent, today, LeuvenTime.ZONE),
+                ReportTrends.topTags(TOP_TAGS, recent),
+                ReportTrends.byWeekdayAndHour(recent, LeuvenTime.ZONE),
                 hotspots.findTop5ByStatusNotOrderByReportCountDesc(Hotspot.Status.RESOLVED)
                         .stream().map(Dtos::of).toList());
     }
@@ -60,15 +68,5 @@ public class StatsService {
                 .mapToDouble(Double::doubleValue)
                 .average().orElse(SegmentScorer.PRIOR_SCORE);
         return Math.round(avg * 10.0) / 10.0;
-    }
-
-    private List<Dtos.TimeBucket> trend() {
-        LocalDate today = LocalDate.now(clock.withZone(LeuvenTime.ZONE));
-        Instant since = DailyTrend.windowStart(TREND_DAYS, today, LeuvenTime.ZONE);
-        List<Instant> times = reports.findByReportedAtGreaterThanEqual(since).stream()
-                .map(Report::getReportedAt).toList();
-        return DailyTrend.lastDays(TREND_DAYS, times, today, LeuvenTime.ZONE).stream()
-                .map(b -> new Dtos.TimeBucket(b.date().toString(), b.label(), b.count()))
-                .toList();
     }
 }
