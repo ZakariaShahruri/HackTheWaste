@@ -1,0 +1,39 @@
+.litter {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.litter li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.litter-name {
+  flex: 0 0 92px;
+  animation: litter-slide 300ms var(--ease) calc(var(--i) * 90ms) backwards;
+}
+
+@keyframes litter-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+/* The rest of the row is the longest bar, its value and room for the overshoot. */
+.litter-bar {
+  width: calc(var(--share) * (100% - 152px));
+  height: 18px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--primary);
+  animation: chart-grow 650ms var(--ease-settle) calc(var(--i) * 90ms) backwards;
+}
+
+.litter li:first-child .litter-bar {
+  background: var(--pink);
+}

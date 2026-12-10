@@ -18,7 +18,7 @@ It has two views over the same data:
 
 | View             | For                | What it shows                                                                                       |
 | ---------------- | ------------------ | --------------------------------------------------------------------------------------------------- |
-| **Professional** | City teams         | Hotspots, street cleanliness scores, a predictive litter heatmap, the work-order queue for crews    |
+| **Professional** | City teams         | Hotspots, street scores, charts of the last two weeks, a litter forecast, the crews' work-order queue |
 | **Student**      | KU Leuven students | Clan territories on the map, the clan leaderboard, a photo feed, the rewards marketplace            |
 
 ## How it works

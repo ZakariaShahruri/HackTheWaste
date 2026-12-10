@@ -89,23 +89,35 @@ export interface RewardItemDto {
   stock: number;
 }
 
-export interface TimeBucket {
+export interface DayStats {
   /** ISO date (Europe/Brussels calendar day). */
   date: string;
-  label: string;
-  count: number;
+  reports: number;
+  /** The day's mean score, or null without reports. */
+  cleanliness: number | null;
+}
+
+export interface TagCount {
+  /** As the AI wrote it: lower case, words joined by underscores. */
+  tag: string;
+  reports: number;
 }
 
 export interface StatsDto {
   totalReports: number;
+  totalHotspots: number;
   openHotspots: number;
+  totalOrders: number;
   dispatchedOrders: number;
   completedOrders: number;
   avgCleanliness: number;
-  reportsLast7Days: TimeBucket[];
+  /** The last 14 days, today last. `topTags` and `reportsByWeekdayHour` cover the same days. */
+  days: DayStats[];
+  topTags: TagCount[];
+  /** `[weekday][hour]` in Leuven time, weekday 0 = Monday. */
+  reportsByWeekdayHour: number[][];
   topHotspots: HotspotDto[];
 }
-
 
 export interface FeedItemDto {
   id: number;

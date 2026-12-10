@@ -29,6 +29,16 @@ interface Scored {
   aiCleanlinessScore: number | null;
 }
 
+/** How many streets are in each band, cleanest first. Unscored streets only get a row when there are any. */
+export function countByBand(streets: Scored[]): { band: CleanlinessBand; count: number }[] {
+  const inBand = (band: CleanlinessBand) => streets.filter((s) => cleanlinessBand(s.aiCleanlinessScore).key === band.key).length;
+  const unscored = inBand(UNSCORED);
+  return [
+    ...CLEANLINESS_BANDS.map((band) => ({ band, count: inBand(band) })),
+    ...(unscored > 0 ? [{ band: UNSCORED, count: unscored }] : []),
+  ];
+}
+
 /** Dirtiest first, so the streets that need a crew lead; unscored streets go last. */
 export function byNeed(a: Scored, b: Scored): number {
   if (a.aiCleanlinessScore === null) return b.aiCleanlinessScore === null ? 0 : 1;

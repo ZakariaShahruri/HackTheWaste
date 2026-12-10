@@ -1,0 +1,97 @@
+.ring {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.ring-plot {
+  position: relative;
+}
+
+.ring-plot svg {
+  display: block;
+  width: 100%;
+}
+
+.ring-track,
+.ring-segment {
+  fill: none;
+  stroke-width: 18;
+}
+
+.ring-track {
+  stroke: var(--surface-2);
+}
+
+.ring-segment {
+  animation: ring-sweep 520ms var(--ease-settle) calc(var(--i) * 230ms) backwards;
+}
+
+@keyframes ring-sweep {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+.ring-total {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.ring-total strong {
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.ring-legend {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.ring-legend li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  animation: chart-fade 300ms var(--ease) calc(200ms + var(--i) * 230ms) backwards;
+}
+
+.ring-legend li + li {
+  border-top: 1px solid var(--border);
+}
+
+.ring-legend .muted {
+  text-align: right;
+}
+
+.ring-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+@media (max-width: 480px) {
+  .ring {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 12px;
+  }
+
+  .ring-plot {
+    width: 160px;
+  }
+
+  .ring-legend {
+    width: 100%;
+  }
+}

@@ -155,6 +155,17 @@
   margin-top: 0;
 }
 
+.chart-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.chart-grid-wide {
+  grid-column: 1 / -1;
+}
+
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -409,6 +420,10 @@
     .split-even {
       grid-template-columns: minmax(0, 1fr);
     }
+
+  .chart-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 760px) {
   .container {

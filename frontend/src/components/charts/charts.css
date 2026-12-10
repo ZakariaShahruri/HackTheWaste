@@ -1,0 +1,213 @@
+/*
+ * Shared by the charts in this folder. Entrance animations use fill-mode
+ * "backwards": they hold their first frame until Entrance lets them play, and
+ * let go of the mark once done, so later data changes apply as usual.
+ */
+.entrance:not([data-entered]),
+.entrance:not([data-entered]) * {
+  animation-play-state: paused !important;
+}
+
+@keyframes chart-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes chart-grow {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes chart-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes chart-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes chart-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes chart-pulse {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.8);
+  }
+}
+
+.chart {
+  position: relative;
+}
+
+.chart-plot {
+  border-radius: var(--r-sm);
+  /* Up and down still scroll the page; sideways moves the tooltip. */
+  touch-action: pan-y;
+}
+
+.chart-plot[data-pickable] {
+  cursor: pointer;
+}
+
+.chart-plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.chart-grid {
+  fill: none;
+  stroke: var(--border);
+}
+
+.chart-axis {
+  fill: var(--text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-crosshair {
+  stroke: var(--border-strong);
+}
+
+.chart-line {
+  --from: 0;
+  --share: 1;
+  fill: none;
+  stroke: var(--primary-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  animation: chart-draw calc(var(--share) * 1200ms) var(--ease) calc(var(--from) * 1200ms) backwards;
+}
+
+.chart-line-neutral {
+  stroke: var(--text);
+  animation-timing-function: linear;
+}
+
+.chart-area {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: chart-rise 800ms var(--ease) 450ms backwards;
+}
+
+.chart-area-top {
+  stop-color: var(--primary-text);
+  stop-opacity: 0.22;
+}
+
+.chart-area-bottom {
+  stop-color: var(--primary-text);
+  stop-opacity: 0;
+}
+
+.chart-band {
+  opacity: 0.13;
+  animation: chart-fade 400ms var(--ease) calc(var(--i) * 80ms) backwards;
+}
+
+.chart-dot,
+.chart-highlight,
+.punch {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chart-dot,
+.chart-highlight {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.chart-dot {
+  animation: chart-pop 220ms var(--ease-settle) calc(250ms + var(--i) * 70ms) backwards;
+}
+
+.chart-highlight {
+  fill: var(--pink);
+  animation: chart-pop 200ms var(--ease-settle) 1200ms backwards;
+}
+
+.chart-pulse {
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  vector-effect: non-scaling-stroke;
+  animation: chart-pulse 900ms ease-out 1350ms;
+}
+
+.punch {
+  fill: var(--primary-text);
+  animation: chart-pop 380ms var(--ease-settle) calc(var(--wave) * 26ms) backwards;
+}
+
+.punch-active {
+  fill: var(--pink);
+}
+
+.chart-tip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: max-content;
+  max-width: 180px;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: var(--text);
+  color: var(--surface);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.chart-tip[hidden] {
+  display: none;
+}
+
+.chart-tip-below {
+  transform: translate(-50%, 12px);
+}
+
+.chart-tip strong {
+  font-size: 13px;
+}
+
+.chart-data {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.chart-data summary {
+  width: max-content;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.chart-data summary:hover {
+  color: var(--text);
+}
+
+.chart-data-scroll {
+  max-height: 240px;
+  margin-top: 8px;
+  overflow: auto;
+}

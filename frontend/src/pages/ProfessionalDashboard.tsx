@@ -4,8 +4,14 @@ import { api } from "../api/client";
 import { useApi } from "../hooks/useApi";
 import { HotspotMap } from "../components/Map/HotspotMap";
 import { PredictiveMap } from "../components/Map/PredictiveMap";
-import { Sparkbar } from "../components/Sparkbar";
+import { DailyCleanlinessChart } from "../components/charts/DailyCleanlinessChart";
+import { DailyReportsChart } from "../components/charts/DailyReportsChart";
+import { LitterTypesChart } from "../components/charts/LitterTypesChart";
+import { PipelineFunnel } from "../components/charts/PipelineFunnel";
+import { PunchCard } from "../components/charts/PunchCard";
+import { StreetBandsRing } from "../components/charts/StreetBandsRing";
 import { ScoreChip } from "../components/ScoreChip";
+import { totalReports } from "../lib/days";
 import { byNeed } from "../lib/scores";
 import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { AsyncContent } from "../components/AsyncContent";
@@ -15,6 +21,10 @@ import { Panel } from "../components/Panel";
 import { SegmentedControl, type Segment } from "../components/SegmentedControl";
 
 const POLL = { pollMs: 5000 };
+
+const noRecentReports = (
+  <EmptyState title="No reports in the last 14 days">New reports will show up here.</EmptyState>
+);
 
 type MapLayer = "live" | "forecast";
 
@@ -73,9 +83,35 @@ export default function ProfessionalDashboard() {
         {mapLayer === "live" ? <HotspotMap hotspots={hotspots.data ?? []} /> : <PredictiveMap />}
       </Panel>
 
-      <section className="split">
-        <Panel as="div" eyebrow="Reports trend (7d)" action={<span className="muted table-sub">ingested signals</span>}>
-          <Sparkbar data={stats.data?.reportsLast7Days ?? []} />
+      <section className="chart-grid-2">
+        <Panel as="div" eyebrow="Last 14 days" title="Reports per day">
+          <AsyncContent state={stats} isEmpty={(s) => totalReports(s.days) === 0} empty={noRecentReports}>
+            {(s) => <DailyReportsChart days={s.days} />}
+          </AsyncContent>
+        </Panel>
+
+        <Panel as="div" eyebrow="Last 14 days" title="How clean reported spots were">
+          <AsyncContent state={stats} isEmpty={(s) => totalReports(s.days) === 0} empty={noRecentReports}>
+            {(s) => <DailyCleanlinessChart days={s.days} />}
+          </AsyncContent>
+        </Panel>
+
+        <Panel as="div" eyebrow="Right now" title="Streets by cleanliness">
+          <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />}>
+            {(list) => <StreetBandsRing streets={list} />}
+          </AsyncContent>
+        </Panel>
+
+        <Panel as="div" eyebrow="All reports so far" title="From report to clean street">
+          <AsyncContent state={stats} isEmpty={(s) => s.totalReports === 0} empty={<EmptyState title="No reports yet" />}>
+            {(s) => <PipelineFunnel stats={s} />}
+          </AsyncContent>
+        </Panel>
+
+        <Panel as="div" eyebrow="Last 14 days" title="What people report">
+          <AsyncContent state={stats} isEmpty={(s) => s.topTags.length === 0} empty={<EmptyState title="No litter types spotted yet" />}>
+            {(s) => <LitterTypesChart tags={s.topTags} />}
+          </AsyncContent>
         </Panel>
 
         <Panel as="div" eyebrow="Top clusters">
@@ -99,6 +135,12 @@ export default function ProfessionalDashboard() {
                 ))}
               </div>
             )}
+          </AsyncContent>
+        </Panel>
+
+        <Panel as="div" className="chart-grid-wide" eyebrow="Last 14 days · bigger bubbles mean more reports" title="When reports come in">
+          <AsyncContent state={stats} isEmpty={(s) => totalReports(s.days) === 0} empty={noRecentReports}>
+            {(s) => <PunchCard counts={s.reportsByWeekdayHour} />}
           </AsyncContent>
         </Panel>
       </section>
