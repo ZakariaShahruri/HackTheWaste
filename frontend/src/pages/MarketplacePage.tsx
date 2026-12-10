@@ -5,6 +5,7 @@ import { api } from "../api/client";
 import { errorMessage } from "../api/http";
 import type { RedemptionDto, RewardItemDto } from "../api/types";
 import { AsyncContent } from "../components/AsyncContent";
+import { NextReward } from "../components/NextReward";
 import { RewardCard } from "../components/RewardCard";
 import { SegmentedControl } from "../components/SegmentedControl";
 import { EmptyState, Skeleton } from "../components/States";
@@ -81,6 +82,8 @@ export default function MarketplacePage() {
           Back to map
         </Link>
       </div>
+
+      {user && rewards.data && <NextReward rewards={rewards.data} points={user.points} />}
 
       <SegmentedControl label="Category" options={categories} value={category} onChange={setCategory} />
 
