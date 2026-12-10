@@ -35,10 +35,11 @@ button {
   cursor: pointer;
 }
 
-/* Checkboxes and sliders in the brand green instead of the browser's blue. */
+/* Checkboxes and sliders in the brand green instead of the browser's blue. The text green,
+   because Chrome draws a white track in dark mode when the accent is as dark as --primary. */
 input[type="checkbox"],
 input[type="range"] {
-  accent-color: var(--primary);
+  accent-color: var(--primary-text);
 }
 
 h1,

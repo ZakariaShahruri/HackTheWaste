@@ -341,7 +341,6 @@
 
 .predictive-slider {
   flex: 1;
-  accent-color: var(--primary);
   cursor: pointer;
 }
 
