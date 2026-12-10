@@ -33,7 +33,7 @@ const verdict: DemoReportResult = {
   photoUrl: "/api/photos/abc",
   aiAvailable: true,
   score: 28,
-  label: "Dirty",
+  label: "Critical",
   description: "Cans and cups around the benches.",
   tags: ["cans", "cups"],
 };
@@ -84,7 +84,7 @@ describe("BrowserReport", () => {
     await userEvent.click(screen.getByRole("button", { name: "Send report" }));
 
     expect(api.submitDemoReport).toHaveBeenCalledWith({ photo, lat: 50.8785, lng: 4.7, clan: "EKO" });
-    expect(await screen.findByText("Dirty")).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: "Cleanliness score 28 out of 100: Critical" })).toBeInTheDocument();
     expect(screen.getByText("Cans and cups around the benches.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "See it on the map" })).toHaveAttribute("href", "/student");
   });

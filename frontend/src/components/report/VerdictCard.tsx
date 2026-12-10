@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { assetUrl } from "../../api/http";
 import type { DemoReportResult } from "../../api/types";
 import { ScoreChip } from "../ScoreChip";
+import { ScoreGauge } from "../charts/ScoreGauge";
 import { Button } from "../Button";
 import "./VerdictCard.css";
 
@@ -19,17 +20,22 @@ export function VerdictCard({ result, earnedPoints, onAnother }: Props) {
       <img className="verdict-photo" src={assetUrl(result.photoUrl)} alt="The photo you sent" />
       <div className="verdict-body">
         <div className="panel-eyebrow">Report filed</div>
-        <div className="row verdict-score">
-          <ScoreChip score={result.aiAvailable ? result.score : null} />
-          <strong>{result.label}</strong>
-        </div>
         {result.aiAvailable ? (
-          result.description && <p className="verdict-description">{result.description}</p>
+          <>
+            <ScoreGauge score={result.score} />
+            {result.description && <p className="verdict-description">{result.description}</p>}
+          </>
         ) : (
-          <p className="muted verdict-description">
-            The AI inspector couldn't be reached, so the photo hasn't been scored. The report still
-            counts towards the hotspot.
-          </p>
+          <>
+            <div className="row verdict-score">
+              <ScoreChip score={null} />
+              <strong>{result.label}</strong>
+            </div>
+            <p className="muted verdict-description">
+              The AI inspector couldn't be reached, so the photo hasn't been scored. The report still
+              counts towards the hotspot.
+            </p>
+          </>
         )}
         {result.tags.length > 0 && (
           <div className="feed-tags">
