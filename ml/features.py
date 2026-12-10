@@ -25,6 +25,17 @@ HOTSPOTS = {
     "ladeuzeplein":    (50.8777, 4.7040),
 }
 
+HOTSPOT_LABELS = {
+    "oude_markt":      "Oude Markt",
+    "station":         "the station",
+    "bondgenotenlaan": "Bondgenotenlaan",
+    "ku_leuven":       "Hogeschoolplein",
+    "stadspark":       "Sint-Donatuspark",
+    "naamsestraat":    "Naamsestraat",
+    "diestsestraat":   "Diestsestraat",
+    "ladeuzeplein":    "Ladeuzeplein",
+}
+
 FEATURE_NAMES = (
     ["latitude", "longitude", "hour", "dow", "month",
      "is_weekend", "is_night", "is_rush", "dist_center"]
@@ -38,6 +49,10 @@ def haversine_km(lat1, lng1, lat2, lng2):
     a = (np.sin(dlat / 2) ** 2
          + np.cos(np.radians(lat1)) * np.cos(np.radians(lat2)) * np.sin(dlng / 2) ** 2)
     return 6371.0 * 2 * np.arcsin(np.sqrt(np.clip(a, 0, 1)))
+
+
+def nearest_hotspot(lat, lng) -> str:
+    return min(HOTSPOTS, key=lambda name: haversine_km(lat, lng, *HOTSPOTS[name]))
 
 
 def leuven_times(times) -> pd.DatetimeIndex:

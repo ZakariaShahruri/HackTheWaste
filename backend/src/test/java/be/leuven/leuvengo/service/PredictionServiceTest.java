@@ -2,6 +2,7 @@ package be.leuven.leuvengo.service;
 
 import be.leuven.leuvengo.net.GoogleIdTokens;
 import be.leuven.leuvengo.support.TestProperties;
+import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,6 +16,7 @@ import java.net.InetSocketAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
@@ -38,26 +40,29 @@ class PredictionServiceTest {
             upgradeHeader.set(exchange.getRequestHeaders().getFirst("Upgrade"));
             authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
             requestBody.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
-            byte[] body = """
+            respond(exchange, """
                     {"time": "2026-11-18T12:00:00", "count": 1, "model": "rf",
                      "points": [{"lat": 50.87, "lng": 4.7, "likelihood": 0.42, "extra": 1}]}
-                    """.getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().add("Content-Type", "application/json");
-            exchange.sendResponseHeaders(200, body.length);
-            try (OutputStream out = exchange.getResponseBody()) {
-                out.write(body);
-            }
+                    """);
         });
-        server.createContext("/identity", exchange -> {
-            byte[] body = "id-token-for-ml".getBytes(StandardCharsets.UTF_8);
-            exchange.sendResponseHeaders(200, body.length);
-            try (OutputStream out = exchange.getResponseBody()) {
-                out.write(body);
-            }
+        server.createContext("/predict/profile", exchange -> {
+            requestBody.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            respond(exchange, """
+                    {"date": "2026-11-19", "hours": [{"hour": 23, "likelihood": 0.86, "near": "Oude Markt"}]}
+                    """);
         });
+        server.createContext("/identity", exchange -> respond(exchange, "id-token-for-ml"));
         server.start();
         url = "http://localhost:" + server.getAddress().getPort();
         predictions = service(Map.of("ml.api-url", url));
+    }
+
+    private static void respond(HttpExchange exchange, String text) throws IOException {
+        byte[] body = text.getBytes(StandardCharsets.UTF_8);
+        exchange.sendResponseHeaders(200, body.length);
+        try (OutputStream out = exchange.getResponseBody()) {
+            out.write(body);
+        }
     }
 
     private PredictionService service(Map<String, String> properties) {
@@ -77,6 +82,14 @@ class PredictionServiceTest {
         assertThat(upgradeHeader.get()).as("uvicorn drops the body of h2c upgrade requests").isNull();
         assertThat(requestBody.get()).contains("\"lat_steps\":5", "\"time\":\"2026-11-18T12:00:00\"");
         assertThat(points).containsExactly(new PredictionService.PredictPoint(50.87, 4.7, 0.42));
+    }
+
+    @Test
+    void asksForTheProfileOfThatDay() {
+        var hours = predictions.predictProfile(LocalDate.of(2026, 11, 19), 5).orElseThrow();
+
+        assertThat(requestBody.get()).contains("\"lat_steps\":5", "\"time\":\"2026-11-19T00:00:00\"");
+        assertThat(hours).containsExactly(new PredictionService.HourPeak(23, 0.86, "Oude Markt"));
     }
 
     @Test

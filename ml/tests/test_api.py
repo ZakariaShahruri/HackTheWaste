@@ -97,3 +97,19 @@ def test_too_many_grid_steps_are_rejected():
 def test_points_just_outside_the_training_area_are_rejected():
     resp = client.post("/predict", json={"latitude": 50.80, "longitude": 4.70, "time": NOON})
     assert resp.status_code == 422
+
+
+def test_the_profile_has_the_grid_peak_of_every_hour():
+    grid = {"lat_steps": 20, "lng_steps": 20}
+    profile = client.post("/predict/profile", json={"time": "2026-11-19T09:30:00", **grid}).json()
+    at_23 = client.post("/predict/grid", json={"time": "2026-11-19T23:30:00", **grid}).json()
+
+    assert profile["date"] == "2026-11-19"
+    assert [h["hour"] for h in profile["hours"]] == list(range(24))
+    assert profile["hours"][23]["likelihood"] == max(p["likelihood"] for p in at_23["points"])
+
+
+def test_the_profile_names_the_place_that_peaks():
+    thursday = client.post("/predict/profile", json={"time": "2026-11-19T00:00:00"}).json()["hours"]
+    assert thursday[23]["near"] == "Oude Markt"
+    assert thursday[14]["near"] != "Oude Markt"

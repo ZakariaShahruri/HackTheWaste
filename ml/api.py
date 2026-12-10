@@ -6,6 +6,7 @@ Endpoints:
   POST /predict             → single prediction
   POST /predict/batch       → many points in one call
   POST /predict/grid        → a regular grid over Leuven at one time, for the heatmap
+  POST /predict/profile     → the grid's peak for each hour of one day
 
 Run:
   uvicorn api:app --host 0.0.0.0 --port 8000 --reload
@@ -18,7 +19,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, model_validator
 
 import model_io
-from features import LAT_RANGE, LNG_RANGE, build_features
+from features import HOTSPOT_LABELS, LAT_RANGE, LNG_RANGE, build_features, nearest_hotspot
 
 model, MODEL_METRICS = model_io.load()
 
@@ -83,6 +84,15 @@ class GridRequest(BaseModel):
             raise ValueError("lat_min and lng_min must be below lat_max and lng_max")
         return self
 
+    def cells(self) -> tuple[np.ndarray, np.ndarray]:
+        """Latitudes and longitudes of every cell, row by row from lat_min."""
+        lats, lngs = np.meshgrid(
+            np.linspace(self.lat_min, self.lat_max, self.lat_steps),
+            np.linspace(self.lng_min, self.lng_max, self.lng_steps),
+            indexing="ij",
+        )
+        return lats.ravel(), lngs.ravel()
+
 
 @app.get("/health")
 def health():
@@ -115,15 +125,28 @@ def predict_batch(req: BatchRequest):
 def predict_grid(req: GridRequest):
     """A flat list of {lat, lng, likelihood}, row by row from lat_min."""
     ts = parse_time(req.time)
-    lats, lngs = np.meshgrid(
-        np.linspace(req.lat_min, req.lat_max, req.lat_steps),
-        np.linspace(req.lng_min, req.lng_max, req.lng_steps),
-        indexing="ij",
-    )
-    lats, lngs = lats.ravel(), lngs.ravel()
+    lats, lngs = req.cells()
     scores = predict(lats, lngs, [ts] * len(lats))
     points = [
         {"lat": round(float(lat), 6), "lng": round(float(lng), 6), "likelihood": score}
         for lat, lng, score in zip(lats, lngs, scores)
     ]
     return {"time": req.time, "count": len(points), "points": points}
+
+
+@app.post("/predict/profile")
+def predict_profile(req: GridRequest):
+    """
+    The grid's peak likelihood and where it is, for each hour of req.time's day.
+    The peak and not the mean: most cells are quiet outskirts, which flatten the
+    mean to the same 10% at any hour.
+    """
+    day = parse_time(req.time)
+    lats, lngs = req.cells()
+    hours = []
+    for hour in range(24):
+        scores = predict(lats, lngs, [day.replace(hour=hour)] * len(lats))
+        peak = int(np.argmax(scores))
+        place = HOTSPOT_LABELS[nearest_hotspot(lats[peak], lngs[peak])]
+        hours.append({"hour": hour, "likelihood": scores[peak], "near": place})
+    return {"date": day.date().isoformat(), "hours": hours}

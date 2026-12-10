@@ -3,7 +3,7 @@ from datetime import datetime
 import pandas as pd
 import pytest
 
-from features import FEATURE_NAMES, HOTSPOTS, build_features, haversine_km, leuven_times
+from features import FEATURE_NAMES, HOTSPOT_LABELS, HOTSPOTS, build_features, haversine_km, leuven_times, nearest_hotspot
 
 
 def column(rows, name):
@@ -57,3 +57,8 @@ def test_a_late_utc_evening_is_already_saturday_night_in_leuven():
     rows = build_features([50.88], [4.70], ["2026-11-20T23:30:00Z"])
     assert column(rows, "dow")[0] == 5
     assert column(rows, "hour")[0] == 0
+
+
+def test_every_hotspot_has_a_label_and_is_nearest_to_itself():
+    assert HOTSPOT_LABELS.keys() == HOTSPOTS.keys()
+    assert all(nearest_hotspot(*place) == name for name, place in HOTSPOTS.items())

@@ -9,6 +9,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -65,7 +66,33 @@ class PredictionControllerIT {
     }
 
     @Test
+    void profilesTheComingOccurrenceOfThatWeekday() throws Exception {
+        when(predictions.predictProfile(any(), anyInt())).thenReturn(Optional.of(
+                List.of(new PredictionService.HourPeak(23, 0.8, "Oude Markt"))));
+
+        mvc.perform(get("/api/predictions/profile").param("day", "3").param("steps", "5000"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available").value(true))
+                .andExpect(jsonPath("$.hours[0].hour").value(23))
+                .andExpect(jsonPath("$.hours[0].near").value("Oude Markt"));
+
+        verify(predictions).predictProfile(
+                argThat((LocalDate date) -> date.getDayOfWeek() == DayOfWeek.THURSDAY), eq(60));
+    }
+
+    @Test
+    void theProfileSaysSoWhenTheModelIsOffline() throws Exception {
+        when(predictions.predictProfile(any(), anyInt())).thenReturn(Optional.empty());
+
+        mvc.perform(get("/api/predictions/profile"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available").value(false))
+                .andExpect(jsonPath("$.hours").isEmpty());
+    }
+
+    @Test
     void rejectsImpossibleDaysAndHours() throws Exception {
+        mvc.perform(get("/api/predictions/profile").param("day", "7")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/predictions/grid").param("day", "7")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/predictions/grid").param("hour", "24")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/predictions/grid").param("hour", "-1")).andExpect(status().isBadRequest());

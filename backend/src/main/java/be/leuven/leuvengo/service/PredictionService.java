@@ -15,6 +15,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -55,11 +56,27 @@ public class PredictionService {
     @JsonIgnoreProperties(ignoreUnknown = true)
     private record GridResponse(List<PredictPoint> points) {}
 
+    /** The highest likelihood in the city at {@code hour}, and the known spot closest to it. */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record HourPeak(int hour, double likelihood, String near) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    private record ProfileResponse(List<HourPeak> hours) {}
+
     /**
      * A {@code steps} x {@code steps} grid of likelihoods for Leuven local time {@code at},
      * or empty when the ML service can't be reached.
      */
     public Optional<List<PredictPoint>> predictGrid(LocalDateTime at, int steps) {
+        return ask("/predict/grid", at, steps, GridResponse.class).map(GridResponse::points);
+    }
+
+    /** That same grid's peak for each hour of {@code date}, or empty when the ML service can't be reached. */
+    public Optional<List<HourPeak>> predictProfile(LocalDate date, int steps) {
+        return ask("/predict/profile", date.atStartOfDay(), steps, ProfileResponse.class).map(ProfileResponse::hours);
+    }
+
+    private <T> Optional<T> ask(String path, LocalDateTime at, int steps, Class<T> type) {
         try {
             String body = mapper.writeValueAsString(Map.of(
                     "time", at.format(ISO),
@@ -70,7 +87,7 @@ public class PredictionService {
                     "lat_steps", steps,
                     "lng_steps", steps));
             HttpRequest.Builder request = HttpRequest.newBuilder()
-                    .uri(URI.create(mlApiUrl + "/predict/grid"))
+                    .uri(URI.create(mlApiUrl + path))
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(body))
                     .timeout(Duration.ofSeconds(10));
@@ -83,7 +100,7 @@ public class PredictionService {
                 log.warn("ML service returned HTTP {}", response.statusCode());
                 return Optional.empty();
             }
-            return Optional.of(mapper.readValue(response.body(), GridResponse.class).points());
+            return Optional.of(mapper.readValue(response.body(), type));
         } catch (IOException | JacksonException e) {
             log.warn("ML service unavailable: {}", e.getMessage());
             return Optional.empty();
