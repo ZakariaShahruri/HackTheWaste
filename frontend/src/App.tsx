@@ -3,7 +3,6 @@ import { Navigate, Route, Routes } from "react-router";
 import LandingPage from "./pages/LandingPage";
 import { AuthProvider } from "./context/AuthContext";
 import { ToastProvider } from "./context/ToastContext";
-import { ProtectedRoute } from "./components/ProtectedRoute";
 import { useScrollToTop } from "./hooks/useScrollToTop";
 import { CityLayout } from "./layouts/CityLayout";
 import { SiteLayout } from "./layouts/SiteLayout";
@@ -39,7 +38,7 @@ export default function App() {
           </Route>
           <Route path="/pro" element={<CityLayout />}>
             <Route index element={<ProfessionalDashboard />} />
-            <Route path="operations" element={<ProtectedRoute role="CREW"><OperationsPage /></ProtectedRoute>} />
+            <Route path="operations" element={<OperationsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>

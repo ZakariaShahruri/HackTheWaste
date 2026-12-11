@@ -11,9 +11,18 @@ import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
 import { Panel } from "../components/Panel";
 import { Button } from "../components/Button";
+import { CrewOnly } from "../components/CrewOnly";
 import "./OperationsPage.css";
 
 export default function OperationsPage() {
+  return (
+    <CrewOnly title="Work orders" about="Crews see every job here and mark it done, which takes the hotspot off the map.">
+      <WorkOrderQueue />
+    </CrewOnly>
+  );
+}
+
+function WorkOrderQueue() {
   const orders = useApi((signal) => api.workOrders(signal));
   const hotspots = useApi((signal) => api.activeHotspots(signal));
   const [busyId, setBusyId] = useState<number | null>(null);

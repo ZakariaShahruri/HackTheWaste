@@ -130,7 +130,8 @@ the response instead.
 
 You need Java 21, Maven, Node 22 and Python 3.13. Nothing else: dev uses an
 in-memory H2 database and seeds itself with a demo Leuven, including a crew
-account (`crew@leuvengo.demo` / `cleanleuven`) for the operations page.
+account (`crew@leuvengo.demo` / `cleanleuven`) for the work orders page, which
+also logs you in as that crew with one click.
 
 The demo data is two weeks of reports played through the real pipeline: a few
 spots people keep reporting (Oude Markt after a night out, the station), some

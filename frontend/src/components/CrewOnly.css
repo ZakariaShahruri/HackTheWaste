@@ -1,0 +1,31 @@
+.crew-lock {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.crew-lock p {
+  max-width: 52ch;
+  margin: 0;
+}
+
+.crew-lock .form-error {
+  margin: 0;
+}
+
+.crew-lock .btn {
+  margin-top: 8px;
+}
+
+.crew-lock-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-lg);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
