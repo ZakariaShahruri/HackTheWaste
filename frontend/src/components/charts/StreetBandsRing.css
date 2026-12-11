@@ -1,3 +1,8 @@
+/* Laid out by the panel it sits in, not the screen: it also goes in narrow columns. */
+.ring-box {
+  container-type: inline-size;
+}
+
 .ring {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
@@ -80,7 +85,7 @@
   border-radius: 3px;
 }
 
-@media (max-width: 480px) {
+@container (max-width: 400px) {
   .ring {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;

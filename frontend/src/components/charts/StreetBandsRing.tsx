@@ -15,43 +15,45 @@ export function StreetBandsRing({ streets }: { streets: StreetSegmentDto[] }) {
   const startOf = (i: number) => bands.slice(0, i).reduce((sum, { share }) => sum + share, 0);
 
   return (
-    <Entrance className="ring">
-      <div className="ring-plot">
-        <svg viewBox="0 0 160 160" aria-hidden>
-          <circle className="ring-track" cx={80} cy={80} r={RADIUS} />
-          {bands.map(({ band, share }, i) =>
-            share === 0 ? null : (
-              <circle
-                key={band.key}
-                className="ring-segment"
-                style={{ stroke: bandColor(band), "--i": i } as CSSProperties}
-                cx={80}
-                cy={80}
-                r={RADIUS}
-                pathLength={100}
-                strokeDasharray={`${share === 100 ? 100 : Math.max(0.5, share - GAP)} 100`}
-                transform={`rotate(${startOf(i) * 3.6 - 90} 80 80)`}
-              />
-            ),
-          )}
-        </svg>
-        <div className="ring-total">
-          <strong>
-            <CountUp value={streets.length} duration={1100} />
-          </strong>
-          <span>streets</span>
+    <Entrance className="ring-box">
+      <div className="ring">
+        <div className="ring-plot">
+          <svg viewBox="0 0 160 160" aria-hidden>
+            <circle className="ring-track" cx={80} cy={80} r={RADIUS} />
+            {bands.map(({ band, share }, i) =>
+              share === 0 ? null : (
+                <circle
+                  key={band.key}
+                  className="ring-segment"
+                  style={{ stroke: bandColor(band), "--i": i } as CSSProperties}
+                  cx={80}
+                  cy={80}
+                  r={RADIUS}
+                  pathLength={100}
+                  strokeDasharray={`${share === 100 ? 100 : Math.max(0.5, share - GAP)} 100`}
+                  transform={`rotate(${startOf(i) * 3.6 - 90} 80 80)`}
+                />
+              ),
+            )}
+          </svg>
+          <div className="ring-total">
+            <strong>
+              <CountUp value={streets.length} duration={1100} />
+            </strong>
+            <span>streets</span>
+          </div>
         </div>
+        <ul className="ring-legend">
+          {bands.map(({ band, count, share }, i) => (
+            <li key={band.key} style={{ "--i": i } as CSSProperties}>
+              <span className="ring-swatch" style={{ background: bandColor(band) }} aria-hidden />
+              <span>{band.label}</span>
+              <strong className="num">{count}</strong>
+              <span className="muted num">{Math.round(share)}%</span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="ring-legend">
-        {bands.map(({ band, count, share }, i) => (
-          <li key={band.key} style={{ "--i": i } as CSSProperties}>
-            <span className="ring-swatch" style={{ background: bandColor(band) }} aria-hidden />
-            <span>{band.label}</span>
-            <strong className="num">{count}</strong>
-            <span className="muted num">{Math.round(share)}%</span>
-          </li>
-        ))}
-      </ul>
     </Entrance>
   );
 }
