@@ -177,6 +177,12 @@
   font-size: 20px;
 }
 
+/* A line under a panel's title. */
+.panel-note {
+  margin: -8px 0 14px;
+  font-size: 14px;
+}
+
 .table-sub {
   font-size: 12px;
 }

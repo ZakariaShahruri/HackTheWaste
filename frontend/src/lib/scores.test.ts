@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { UNSCORED, bandColor, byNeed, cleanest, cleanlinessBand } from "./scores";
+import { UNSCORED, bandColor, byNeed, cleanest, cleanlinessBand, dirtyStreets } from "./scores";
 
 const street = (name: string, aiCleanlinessScore: number | null) => ({ name, aiCleanlinessScore });
 
@@ -8,6 +8,13 @@ describe("byNeed", () => {
     const streets = [street("new", null), street("clean", 90), street("dirty", 31), street("ok", 66)];
 
     expect([...streets].sort(byNeed).map((s) => s.name)).toEqual(["dirty", "ok", "clean", "new"]);
+  });
+});
+
+describe("dirtyStreets", () => {
+  it("leaves out clean and unscored streets", () => {
+    const streets = [street("new", null), street("ok", 66), street("clean", 79.6), street("dirty", 31)];
+    expect(dirtyStreets(streets).map((s) => s.name)).toEqual(["dirty", "ok"]);
   });
 });
 

@@ -1,21 +1,31 @@
-import { useMemo } from "react";
-import { CircleMarker, Polygon, Tooltip } from "react-leaflet";
-import type { LatLngTuple } from "leaflet";
+import { useEffect, useMemo, useRef } from "react";
+import { CircleMarker, Pane, Polygon, Tooltip, useMap } from "react-leaflet";
+import type { CircleMarker as LeafletCircleMarker, LatLngTuple } from "leaflet";
 import type { FacultyDto, HotspotDto, StreetSegmentDto } from "../../api/types";
 import { UNSCORED, cleanlinessBand } from "../../lib/scores";
+import type { Spot } from "../../lib/spot";
 import { ClanLogo } from "../ClanLogo";
 import { ScoreChip } from "../ScoreChip";
+import { flyClose } from "./flight";
 import { HotspotMarker } from "./HotspotMarker";
 import { MapBase } from "./MapBase";
 import { CleanlinessKey, LegendDot, LegendRow, MapLegend } from "./MapLegend";
 import { MapPopup, PopupRow } from "./MapPopup";
 import { SELECT_ON_POPUP, bandMarkerClass } from "./markers";
 
+/** A street picked outside the map. A new object each time, so picking the same street again flies back to it. */
+export interface StreetPick {
+  id: number;
+}
+
 interface Props {
   faculties: FacultyDto[];
   segments: StreetSegmentDto[];
   hotspots: HotspotDto[];
   selectedFaculty?: string;
+  pickedStreet?: StreetPick;
+  /** A report someone followed a link to. */
+  reportedAt?: Spot | null;
 }
 
 /** The outer ring of a GeoJSON polygon, flipped to Leaflet's [lat, lng]. */
@@ -28,7 +38,8 @@ function polygonToLatLng(geo: string): LatLngTuple[] | null {
   }
 }
 
-export function StudentMap({ faculties, segments, hotspots, selectedFaculty }: Props) {
+/** Clan territories, with every street's score and the hotspots on top. */
+export function StudentMap({ faculties, segments, hotspots, selectedFaculty, pickedStreet, reportedAt }: Props) {
   const territories = useMemo(
     () =>
       faculties.flatMap((faculty) => {
@@ -85,18 +96,42 @@ export function StudentMap({ faculties, segments, hotspots, selectedFaculty }: P
 
       {/* After the hotspots, so a street's dot stays clickable on top of them. */}
       {segments.map((s) => (
-        <StreetMarker key={s.id} street={s} />
+        <StreetMarker key={s.id} street={s} picked={pickedStreet?.id === s.id ? pickedStreet : undefined} />
       ))}
+
+      {reportedAt && <ReportMarker spot={reportedAt} />}
     </MapBase>
   );
 }
 
-function StreetMarker({ street }: { street: StreetSegmentDto }) {
+/** Rings a linked report, above the markers but without covering them; the map opens zoomed in on it. */
+function ReportMarker({ spot: [lat, lng] }: { spot: Spot }) {
+  const map = useMap();
+  useEffect(() => flyClose(map, [lat, lng]), [map, lat, lng]);
+  return (
+    <Pane name="report-ring" className="map-ring-pane">
+      <CircleMarker center={[lat, lng]} radius={26} interactive={false} className="map-ring" pathOptions={{ weight: 4, fill: false }} />
+    </Pane>
+  );
+}
+
+function StreetMarker({ street, picked }: { street: StreetSegmentDto; picked?: StreetPick }) {
+  const map = useMap();
+  const ref = useRef<LeafletCircleMarker>(null);
+  const { lat, lng } = street;
   const band = cleanlinessBand(street.aiCleanlinessScore);
+
+  useEffect(() => {
+    if (!picked) return;
+    ref.current?.openPopup();
+    flyClose(map, [lat, lng]);
+  }, [map, picked, lat, lng]);
+
   return (
     <CircleMarker
       key={band.key}
-      center={[street.lat, street.lng]}
+      ref={ref}
+      center={[lat, lng]}
       radius={7}
       className={bandMarkerClass(band)}
       pathOptions={{ weight: 2, fillOpacity: 1 }}

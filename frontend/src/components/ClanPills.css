@@ -9,7 +9,8 @@
 .clan-pill {
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--clan, var(--border));
+  /* A little of the text colour, so a near-black clan still has an edge in dark mode. */
+  border: 1px solid color-mix(in srgb, var(--clan, var(--border)) 75%, var(--text-2));
 }
 
 .clan-pill-skeleton {

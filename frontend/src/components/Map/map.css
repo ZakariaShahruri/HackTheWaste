@@ -192,6 +192,16 @@
   stroke-width: 3px;
 }
 
+/* Between the markers (400) and the popups (700). */
+.map-ring-pane {
+  z-index: 450;
+  pointer-events: none;
+}
+
+.map-ring {
+  stroke: var(--pink);
+}
+
 .map-pick {
   fill: var(--pink);
   stroke: #fff;

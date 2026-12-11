@@ -1,182 +1,27 @@
-/* student dashboard */
-.panel.student-hero {
-  overflow: hidden;
-  padding: 0;
+/* Two columns that each stack their own panels; one column, in reading order, on smaller screens. */
+.student-page {
+  margin-block: 24px;
 }
 
-.student-hero-title {
-  padding: 24px 28px 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-.student-hero-title h1 {
-  margin-top: 6px;
-  font-size: 28px;
-}
-
-.student-hero-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.student-eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--amber-text);
-}
-
-.student-hero-rank {
-  margin-top: 6px;
-  font-size: 14px;
-  color: var(--amber-text);
-  font-weight: 600;
-}
-
-.clan-picker {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 14px 28px;
-  scrollbar-width: none;
-  border-bottom: 1px solid var(--border);
-}
-
-.clan-chip {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  min-width: 60px;
-  padding: 10px 14px;
-  border-radius: var(--r-md);
-  border: 2px solid var(--border);
-  background: var(--surface);
-  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
-}
-
-.clan-chip.active {
-  border-color: var(--clan);
-  background: color-mix(in srgb, var(--clan) 12%, var(--surface));
-}
-
-.clan-chip-code {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--text-2);
-}
-
-.clan-chip.active .clan-chip-code {
-  color: var(--text);
-}
-
-.stat-grid {
+.student-column {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 12px;
-  padding: 16px 28px 20px;
-}
-
-.stat {
-  background: var(--surface);
-  border-radius: var(--r-lg);
-  padding: 14px;
-  border: 1px solid var(--border);
+  gap: 16px;
   min-width: 0;
 }
 
-.stat .panel-eyebrow {
-  font-size: 11px;
-}
-
-.stat-value {
-  font-variant-numeric: tabular-nums;
-  font-size: 22px;
-  font-weight: 700;
-  margin-top: 4px;
-  overflow-wrap: anywhere;
-}
-
-.stat-sub {
-  font-size: 12px;
-}
-
-/* clan rankings on the student dashboard */
-.lb-row {
-  display: grid;
-  grid-template-columns: 36px 38px 1fr auto;
-  gap: 12px;
-  align-items: center;
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--border);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-}
-
-.stack > .lb-row + .lb-row {
-  margin-top: 6px;
-}
-
-.lb-row.me {
-  background: var(--amber-soft);
-}
-
-.lb-rank {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  color: var(--text-2);
-  font-size: 14px;
-  text-align: center;
-}
-
-.lb-rank.top {
-  color: var(--amber-text);
-  font-size: 18px;
-}
-
-.lb-name {
+.student-street-clan {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
+  align-items: center;
+  gap: 6px;
 }
 
-.lb-name .muted {
-  font-size: 12px;
-}
-
-.lb-points {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  font-size: 16px;
+/* Clear of the top bar and the tab bar when a picked street scrolls the map into view. */
+.student-map {
+  scroll-margin: 80px 0 calc(16px + var(--bottom-inset));
 }
 
 @media (max-width: 760px) {
-  .student-hero-title {
-      padding: 18px 16px 16px;
-    }
-
-  .student-hero-title h1 {
-      font-size: 22px;
-    }
-
-  .clan-picker {
-      padding: 12px 16px;
-    }
-
-  .stat-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding: 12px 16px 16px;
-    }
-
-  .stat-value {
-      font-size: 18px;
-    }
+  .student-page {
+    margin-block: 16px;
+  }
 }

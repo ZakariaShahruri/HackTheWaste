@@ -46,6 +46,11 @@ export function byNeed(a: Scored, b: Scored): number {
   return a.aiCleanlinessScore - b.aiCleanlinessScore;
 }
 
+/** The scored streets that aren't clean, dirtiest first. */
+export function dirtyStreets<T extends Scored>(streets: T[]): T[] {
+  return streets.filter((s) => !["clean", UNSCORED.key].includes(cleanlinessBand(s.aiCleanlinessScore).key)).sort(byNeed);
+}
+
 /** The cleanest scored street, if any street has a score yet. */
 export function cleanest<T extends Scored>(streets: T[]): T | undefined {
   let best: T | undefined;

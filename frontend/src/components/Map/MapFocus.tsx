@@ -1,10 +1,7 @@
 import type { LatLng } from "leaflet";
 import { useEffect, useRef } from "react";
 import { useMap } from "react-leaflet";
-import { prefersReducedMotion } from "../../lib/motion";
-
-/** Close enough that neighbouring hotspots no longer overlap. */
-const CLOSE_UP = 16;
+import { flight, flyClose } from "./flight";
 
 /** Zooms in on a spot, and back out to where the visitor was once there's no spot any more. */
 export function MapFocus({ spot }: { spot?: { lat: number; lng: number } }) {
@@ -13,12 +10,11 @@ export function MapFocus({ spot }: { spot?: { lat: number; lng: number } }) {
   const { lat, lng } = spot ?? {};
 
   useEffect(() => {
-    const fly = { animate: !prefersReducedMotion(), duration: 0.8 };
     if (lat !== undefined && lng !== undefined) {
       before.current ??= { center: map.getCenter(), zoom: map.getZoom() };
-      map.flyTo([lat, lng], Math.max(map.getZoom(), CLOSE_UP), fly);
+      flyClose(map, [lat, lng]);
     } else if (before.current) {
-      map.flyTo(before.current.center, before.current.zoom, fly);
+      map.flyTo(before.current.center, before.current.zoom, flight());
       before.current = null;
     }
   }, [map, lat, lng]);

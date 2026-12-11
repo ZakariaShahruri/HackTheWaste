@@ -7,22 +7,28 @@ import { Entrance } from "./Entrance";
 import { EnteredContext } from "./entered";
 import "./ClanRace.css";
 
+interface Props {
+  entries: LeaderboardEntry[];
+  /** The code of the clan to tint, usually the visitor's own. */
+  highlight?: string;
+}
+
 /** Every clan as a bar of its points. When a poll brings new points, bars grow and overtaken clans slide past each other. */
-export function ClanRace({ entries }: { entries: LeaderboardEntry[] }) {
+export function ClanRace({ entries, highlight }: Props) {
   return (
-    <Entrance>
-      <RaceList entries={entries} />
+    <Entrance className="race-box">
+      <RaceList entries={entries} highlight={highlight} />
     </Entrance>
   );
 }
 
-function RaceList({ entries }: { entries: LeaderboardEntry[] }) {
+function RaceList({ entries, highlight }: Props) {
   const list = useRace(entries);
   const max = Math.max(1, ...entries.map((e) => e.points));
   return (
     <ol className="race" ref={list}>
       {entries.map((e, i) => (
-        <li key={e.id} className="race-row">
+        <li key={e.id} className="race-row" aria-current={e.shortCode === highlight || undefined}>
           <span className={`race-rank num${e.rank <= 3 ? " top" : ""}`}>{e.rank}</span>
           <ClanLogo code={e.shortCode} color={e.color} size={32} />
           <span className="race-name">{e.name}</span>

@@ -1,204 +1,165 @@
-import { ArrowRight, Gift } from "lucide-react";
-import { useMemo, useState } from "react";
-import { Link } from "react-router";
+import { CircleCheck, Gift } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { api } from "../api/client";
-import type { LeaderboardEntry } from "../api/types";
-import { useApi } from "../hooks/useApi";
-import { StudentMap } from "../components/Map/StudentMap";
-import { ScoreChip } from "../components/ScoreChip";
-import { byNeed, cleanest } from "../lib/scores";
+import type { HotspotDto, StreetSegmentDto } from "../api/types";
 import { AsyncContent } from "../components/AsyncContent";
+import { ClanCard } from "../components/ClanCard";
 import { ClanLogo } from "../components/ClanLogo";
-import { EmptyState } from "../components/States";
+import { NextReward } from "../components/NextReward";
 import { Panel } from "../components/Panel";
-import { FacultySwatch } from "../components/FacultySwatch";
+import { ScoreChip } from "../components/ScoreChip";
+import { EmptyState } from "../components/States";
+import { ClanRace } from "../components/charts/ClanRace";
+import { StudentMap, type StreetPick } from "../components/Map/StudentMap";
+import { useAuth } from "../context/auth";
+import { useApi } from "../hooks/useApi";
+import { useClan } from "../hooks/useClan";
+import { standingOf, topClans } from "../lib/clans";
+import { prefersReducedMotion } from "../lib/motion";
+import { cleanest, dirtyStreets } from "../lib/scores";
+import { readSpot } from "../lib/spot";
 import "./StudentDashboard.css";
 
-const RANKINGS_SHOWN = 8;
+const CLANS_SHOWN = 5;
+const STREETS_SHOWN = 6;
 const POLL = { pollMs: 8000 };
 
 export default function StudentDashboard() {
   const faculties = useApi((signal) => api.faculties(signal), POLL);
   const segments = useApi((signal) => api.segments(signal), POLL);
-  const hotspots = useApi((signal) => api.hotspots(signal), POLL);
-  const leaderboard = useApi((signal) => api.leaderboard(signal), POLL);
-  const [selected, setSelected] = useState<string | undefined>(undefined);
+  const hotspots = useApi((signal) => api.activeHotspots(signal), POLL);
+  const board = useApi((signal) => api.leaderboard(signal), POLL);
+  const { clan, isYours, pick } = useClan();
 
-  const myFaculty = selected ? faculties.data?.find((f) => f.shortCode === selected) : undefined;
+  const [params] = useSearchParams();
+  const spot = readSpot(params);
+  const [street, setStreet] = useState<StreetPick>();
+  const map = useRef<HTMLDivElement>(null);
 
-  const myRank = useMemo(() => {
-    if (!leaderboard.data || !myFaculty) return null;
-    return leaderboard.data.find((e) => e.shortCode === myFaculty.shortCode)?.rank;
-  }, [leaderboard.data, myFaculty]);
+  // A link to a spot opens on the map. It waits a frame, for the page to have been put at its top.
+  const linked = spot !== null;
+  useEffect(() => {
+    if (!linked) return;
+    const frame = requestAnimationFrame(() => map.current?.scrollIntoView({ block: "center" }));
+    return () => cancelAnimationFrame(frame);
+  }, [linked]);
 
-  const toggle = (code: string) => setSelected((s) => (s === code ? undefined : code));
+  const showStreet = (id: number) => {
+    setStreet({ id });
+    map.current?.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
 
   return (
-    <div className="container">
-      <section className="panel student-hero">
-        <div className="student-hero-title">
-          <span className="student-eyebrow">Leuven Go · student crew</span>
-          <h1 className="student-hero-heading">
-            {myFaculty && <ClanLogo code={myFaculty.shortCode} color={myFaculty.color} size={40} />}
-            {myFaculty ? myFaculty.name : "Pick your clan, claim your streets"}
-          </h1>
-          {myFaculty && myRank && (
-            <div className="student-hero-rank">
-              Rank #{myRank} · {myFaculty.points} pts
-            </div>
-          )}
-        </div>
-
-        <div className="clan-picker" role="group" aria-label="Pick a clan">
-          {(faculties.data ?? []).map((f) => {
-            const active = selected === f.shortCode;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                className={`clan-chip${active ? " active" : ""}`}
-                aria-pressed={active}
-                title={f.name}
-                onClick={() => toggle(f.shortCode)}
-                style={{ ["--clan" as string]: f.color }}
-              >
-                <ClanLogo code={f.shortCode} color={f.color} size={28} />
-                <span className="clan-chip-code">{f.shortCode}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="stat-grid">
-          <Stat label="Clan rank" value={myRank ? `#${myRank}` : "—"} sub={myFaculty?.name ?? "select a clan"} />
-          <Stat label="Clan points" value={myFaculty?.points ?? 0} sub="for the clan leaderboard" />
-          <Stat
-            label="Active hotspots"
-            value={(hotspots.data ?? []).filter((h) => h.status !== "RESOLVED").length}
-            sub="across Leuven"
-          />
-          <Stat
-            label="Cleanest street"
-            value={cleanest(segments.data ?? [])?.name ?? "—"}
-            sub="goals for everyone"
-          />
-        </div>
-      </section>
-
-      <section className="split">
-        <Panel
-          as="div"
-          eyebrow="Faculty territories"
-          title={myFaculty ? `${myFaculty.name}'s patch` : "Tap a clan to highlight their patch"}
-          action={
-            <Link to="/student/leaderboard" className="btn btn-secondary btn-sm">
-              Full leaderboard
-              <ArrowRight size={16} aria-hidden />
-            </Link>
-          }
-        >
-          <StudentMap
-            faculties={faculties.data ?? []}
-            segments={segments.data ?? []}
-            hotspots={hotspots.data ?? []}
-            selectedFaculty={selected}
-          />
+    <div className="container split student-page">
+      <div className="student-column">
+        <ClanCard
+          clans={faculties.error ? [] : faculties.data}
+          standing={standingOf(board.data ?? [], clan)}
+          picked={clan}
+          isYours={isYours}
+          onPick={pick}
+        />
+        <Panel title="Clan territories">
+          <p className="muted panel-note">{cityNote(hotspots.data, segments.data)}</p>
+          <div ref={map} className="student-map">
+            <StudentMap
+              faculties={faculties.data ?? []}
+              segments={segments.data ?? []}
+              hotspots={hotspots.data ?? []}
+              selectedFaculty={clan}
+              pickedStreet={street}
+              reportedAt={spot}
+            />
+          </div>
         </Panel>
+      </div>
 
-        <Panel as="div" eyebrow="Clan rankings">
-          <AsyncContent state={leaderboard} empty={<EmptyState title="No clans yet" />}>
-            {(entries) => (
-              <div className="stack">
-                {entries
-                  .filter((e) => e.rank <= RANKINGS_SHOWN || e.shortCode === selected)
-                  .map((e) => (
-                    <RankingRow
-                      key={e.id}
-                      entry={e}
-                      selected={e.shortCode === selected}
-                      onToggle={() => toggle(e.shortCode)}
-                    />
-                  ))}
-              </div>
+      <div className="student-column">
+        <OwnPoints />
+
+        <Panel title="Streets to clean up">
+          <p className="muted panel-note">Lowest score first. Pick one to see it on the map.</p>
+          <AsyncContent
+            state={segments}
+            isEmpty={(list) => dirtyStreets(list).length === 0}
+            empty={<EmptyState icon={CircleCheck} title="Every street is clean">New reports can change that.</EmptyState>}
+          >
+            {(list) => (
+              <ul className="list" aria-label="Streets to clean up">
+                {dirtyStreets(list).slice(0, STREETS_SHOWN).map((s) => (
+                  <li key={s.id}>
+                    <button type="button" className="list-row" onClick={() => showStreet(s.id)}>
+                      <StreetRow street={s} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
             )}
           </AsyncContent>
         </Panel>
-      </section>
 
-      <Panel
-        className="section"
-        eyebrow="Streets to clean up"
-        title="Lowest scoring spots near you"
-        action={
-          <Link to="/market" className="btn btn-reward btn-sm">
-            <Gift size={16} aria-hidden />
-            Spend points
-          </Link>
-        }
-      >
-        <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />}>
-          {(list) => (
-            <div className="table-wrap">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th>Street</th>
-                    <th>Held by</th>
-                    <th>Reports (72h)</th>
-                    <th>Score</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[...list]
-                    .sort(byNeed)
-                    .slice(0, 6)
-                    .map((s) => (
-                      <tr key={s.id}>
-                        <td>
-                          <strong>{s.name}</strong>
-                          <div className="muted table-sub">{s.district}</div>
-                        </td>
-                        <td><FacultySwatch name={s.facultyName} color={s.facultyColor} /></td>
-                        <td>{s.recentReportCount}</td>
-                        <td><ScoreChip score={s.aiCleanlinessScore} /></td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
+        <Panel
+          title="Clan race"
+          action={<Link to="/student/leaderboard" className="text-link">All clans</Link>}
+        >
+          <AsyncContent state={board} empty={<EmptyState title="No clans yet" />}>
+            {(entries) => <ClanRace entries={topClans(entries, CLANS_SHOWN, clan)} highlight={clan} />}
+          </AsyncContent>
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+/** "29 active hotspots. Cleanest street: Arenberg Campus." */
+function cityNote(hotspots: HotspotDto[] | null, streets: StreetSegmentDto[] | null): string {
+  if (!hotspots || !streets) return "Each clan's patch, with the streets and hotspots in it.";
+  const best = cleanest(streets);
+  const active = `${hotspots.length} active ${hotspots.length === 1 ? "hotspot" : "hotspots"}.`;
+  return best ? `${active} Cleanest street: ${best.name}.` : active;
+}
+
+function StreetRow({ street: s }: { street: StreetSegmentDto }) {
+  return (
+    <>
+      <span className="list-row-text">
+        <strong>{s.name}</strong>
+        <span className="muted student-street-clan">
+          {s.facultyShortCode ? (
+            <>
+              <ClanLogo code={s.facultyShortCode} color={s.facultyColor} size={18} />
+              Held by {s.facultyName}
+            </>
+          ) : (
+            s.district
           )}
-        </AsyncContent>
-      </Panel>
-    </div>
-  );
-}
-
-function RankingRow({ entry: e, selected, onToggle }: { entry: LeaderboardEntry; selected: boolean; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      className={`lb-row${selected ? " me" : ""}`}
-      aria-pressed={selected}
-      onClick={onToggle}
-      style={{ borderColor: selected ? e.color : undefined }}
-    >
-      <span className={`lb-rank${e.rank <= 3 ? " top" : ""}`}>{e.rank}</span>
-      <ClanLogo code={e.shortCode} color={e.color} size={32} />
-      <span className="lb-name">
-        <strong>{e.name}</strong>
-        <span className="muted">Clan {e.shortCode}</span>
+        </span>
       </span>
-      <span className="lb-points">{e.points}</span>
-    </button>
+      <ScoreChip score={s.aiCleanlinessScore} />
+    </>
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string | number; sub: string }) {
+/** What the visitor's own points are good for, or how to start earning them. */
+function OwnPoints() {
+  const { user } = useAuth();
+  const location = useLocation();
+  const rewards = useApi((signal) => api.rewards(signal), { enabled: user !== null });
+
+  if (user) return rewards.data && <NextReward rewards={rewards.data} points={user.points} />;
   return (
-    <div className="stat">
-      <div className="panel-eyebrow">{label}</div>
-      <div className="stat-value">{value}</div>
-      <div className="muted stat-sub">{sub}</div>
-    </div>
+    <Panel title="Earn points of your own">
+      <p className="muted panel-note">
+        Reports you send while logged in also earn points for you, to spend on rewards in Leuven.
+      </p>
+      <div className="row">
+        <Link to="/login" state={{ from: location }} className="btn btn-secondary">Log in</Link>
+        <Link to="/market" className="btn btn-tertiary">
+          <Gift size={18} aria-hidden />
+          See the rewards
+        </Link>
+      </div>
+    </Panel>
   );
 }

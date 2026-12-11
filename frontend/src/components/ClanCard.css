@@ -1,0 +1,92 @@
+/* The name and the figures share the first row; everything else goes under them. */
+.clan-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 24px;
+  padding: 24px;
+}
+
+.clan-card > :not(.clan-card-head, .clan-figures) {
+  grid-column: 1 / -1;
+}
+
+.clan-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.clan-card-name {
+  min-width: 0;
+}
+
+/* Focused by script to announce the new clan; it isn't a control. */
+.clan-card-name h1:focus {
+  outline: none;
+}
+
+.clan-figures {
+  display: flex;
+  gap: 40px;
+  margin: 0;
+}
+
+.clan-figures dt {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.clan-figures dd {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.clan-figure-unit {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+
+.clan-gap {
+  margin: 0;
+  font-size: 14px;
+  color: var(--amber-text);
+  font-weight: 600;
+}
+
+.clan-card .clan-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  margin: 0;
+}
+
+.clan-card .clan-pill,
+.clan-card .clan-pill-skeleton {
+  width: auto;
+  min-height: 40px;
+}
+
+.clan-card-actions {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .clan-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .clan-card-head {
+    gap: 12px;
+  }
+
+  .clan-figures dd {
+    font-size: 28px;
+  }
+}
