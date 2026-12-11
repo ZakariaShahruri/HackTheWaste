@@ -37,6 +37,7 @@ export function StreetsTable({ streets }: { streets: StreetSegmentDto[] }) {
     <>
       <Select
         className="streets-sort"
+        name="sort"
         aria-label="Sort streets"
         value={cardSort}
         onChange={(e) => setSort(CARD_SORTS[Number(e.target.value)].sort)}
