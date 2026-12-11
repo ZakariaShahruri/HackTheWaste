@@ -1,0 +1,186 @@
+.city-shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.city-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100dvh;
+  padding: 16px 12px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.city-sidebar .brand {
+  padding: 0 8px;
+}
+
+.city-topbar,
+.city-drawer {
+  display: none;
+}
+
+.city-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.city-nav {
+  display: grid;
+  gap: 4px;
+}
+
+.city-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.city-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.city-link.active {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.city-menu-foot {
+  display: grid;
+  gap: 12px;
+}
+
+.city-menu-foot .theme-toggle {
+  justify-self: start;
+  margin-left: 8px;
+}
+
+.city-menu-foot > .btn {
+  margin: 0 8px;
+}
+
+.city-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.city-account-who {
+  display: grid;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.city-account-who strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.city-account .btn {
+  flex-shrink: 0;
+}
+
+/* Beside the sidebar instead of over its account controls. */
+.city-shell .wake-notice {
+  left: 248px;
+}
+
+@media (max-width: 1023px) {
+  .city-shell {
+    display: block;
+  }
+
+  .city-sidebar {
+    display: none;
+  }
+
+  .city-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .city-link {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .city-shell .wake-notice {
+    left: 16px;
+  }
+
+  .city-drawer {
+    width: min(300px, 100% - 56px);
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transform: translateX(100%);
+    transition: transform var(--dur) var(--ease), overlay var(--dur) allow-discrete, display var(--dur) allow-discrete;
+  }
+
+  .city-drawer[open] {
+    display: block;
+    transform: none;
+  }
+
+  .city-drawer::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  @starting-style {
+    .city-drawer[open] {
+      transform: translateX(100%);
+    }
+  }
+
+  .city-drawer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 100%;
+    padding: 10px 16px 16px;
+  }
+
+  .city-drawer-head {
+    padding-left: 12px;
+  }
+
+  /* The page behind stays put while the drawer is open. */
+  html:has(.city-drawer[open]) {
+    overflow: hidden;
+  }
+}

@@ -3,22 +3,15 @@ import { useState, type MouseEvent } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
 import { ThemeToggle } from "./ThemeToggle";
-import mark from "../assets/brand/mark-72.webp?no-inline";
-import markDark from "../assets/brand/mark-dark-72.webp?no-inline";
+import { Brand } from "./Brand";
 import { Button } from "./Button";
 import "./TopBar.css";
 
-type Mode = "landing" | "pro" | "student";
-
-function modeFor(pathname: string): Mode {
-  if (pathname.startsWith("/pro")) return "pro";
-  if (["/", "/login", "/signup"].includes(pathname)) return "landing";
-  return "student";
-}
+// Visitors who haven't picked a side yet get links to both; every other page is a student page.
+const BEFORE_CHOOSING = ["/", "/login", "/signup"];
 
 export function TopBar() {
   const { pathname } = useLocation();
-  const mode = modeFor(pathname);
   const [open, setOpen] = useState(false);
 
   // On small screens the links live in a drop-down; following one closes it.
@@ -28,15 +21,11 @@ export function TopBar() {
 
   return (
     <header className={`topbar${open ? " open" : ""}`}>
-      <NavLink to="/" className="brand">
-        <img className="brand-mark brand-mark-light" src={mark} width={36} height={36} alt="" />
-        <img className="brand-mark brand-mark-dark" src={markDark} width={36} height={36} alt="" />
-        <span>Leuven Go</span>
-      </NavLink>
+      <Brand />
 
       <button
         type="button"
-        className="menu-toggle"
+        className="icon-btn menu-toggle"
         aria-expanded={open}
         aria-controls="topbar-menu"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -47,22 +36,14 @@ export function TopBar() {
 
       <div id="topbar-menu" className="topbar-menu" onClick={closeOnLink}>
         <nav className="nav" aria-label="Main">
-          {mode === "landing" && (
+          {BEFORE_CHOOSING.includes(pathname) ? (
             <>
               <NavLink to="/pro">For city teams</NavLink>
               <NavLink to="/student">For students</NavLink>
               <NavLink to="/feed">Feed</NavLink>
               <NavLink to="/report">Report</NavLink>
             </>
-          )}
-          {mode === "pro" && (
-            <>
-              <NavLink to="/pro" end>Overview</NavLink>
-              <NavLink to="/pro/operations">Operations</NavLink>
-              <NavLink to="/student" className="btn btn-secondary btn-sm">Student view</NavLink>
-            </>
-          )}
-          {mode === "student" && (
+          ) : (
             <>
               <NavLink to="/student" end>Map</NavLink>
               <NavLink to="/student/leaderboard">Clans</NavLink>

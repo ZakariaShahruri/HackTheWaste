@@ -4,6 +4,10 @@
   flex-direction: column;
 }
 
+.app-shell > main {
+  flex: 1;
+}
+
 /* Buttons. Primary is the one main action in a view; secondary sits next to it;
    tertiary is a quiet text action; reward (amber) spends or earns points. */
 .btn {
@@ -105,6 +109,23 @@
 
 .btn-block {
   width: 100%;
+}
+
+/* A square button that holds only an icon, e.g. the menu on a phone. */
+.icon-btn {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: inherit;
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
 }
 
 .container {

@@ -10,32 +10,6 @@
   z-index: 50;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 10px;
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-synthesis: none;
-}
-
-.brand-mark {
-  display: block;
-  width: 36px;
-  height: 36px;
-}
-
-/* The forest green disappears on the dark background, so dark mode gets the lifted green. */
-.brand-mark-dark,
-[data-theme="dark"] .brand-mark-light {
-  display: none;
-}
-
-[data-theme="dark"] .brand-mark-dark {
-  display: block;
-}
-
 .topbar-menu {
   display: flex;
   align-items: center;
@@ -43,7 +17,7 @@
   min-width: 0;
 }
 
-.menu-toggle {
+.topbar .menu-toggle {
   display: none;
 }
 
@@ -125,16 +99,8 @@
       padding: 10px 16px;
     }
 
-  .menu-toggle {
+  .topbar .menu-toggle {
       display: grid;
-      flex-shrink: 0;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--r-md);
-      background: transparent;
-      color: inherit;
     }
 
   .topbar-menu {

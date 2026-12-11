@@ -1,0 +1,25 @@
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-synthesis: none;
+}
+
+.brand-mark {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+/* The forest green disappears on the dark background, so dark mode gets the lifted green. */
+.brand-mark-dark,
+[data-theme="dark"] .brand-mark-light {
+  display: none;
+}
+
+[data-theme="dark"] .brand-mark-dark {
+  display: block;
+}
