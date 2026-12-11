@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import type { FeedItemDto } from "../api/types";
 import { PhotoCard } from "./PhotoCard";
@@ -17,9 +18,21 @@ const report: FeedItemDto = {
   reportedAt: new Date(Date.now() - 5 * 60_000).toISOString(),
 };
 
+const renderCard = (changes: Partial<FeedItemDto> = {}) =>
+  render(
+    <MemoryRouter>
+      <PhotoCard photo={{ ...report, ...changes }} />
+    </MemoryRouter>,
+  );
+
 describe("PhotoCard", () => {
+  it("opens its spot on the map", () => {
+    renderCard({ lat: 50.8785, lng: 4.7 });
+    expect(screen.getByRole("link", { name: "Oude Markt, show on the map" })).toHaveAttribute("href", "/student?spot=50.8785,4.7");
+  });
+
   it("shows the photo, place, score, assessment and tags", () => {
-    render(<PhotoCard photo={report} />);
+    renderCard();
 
     expect(screen.getByRole("img", { name: "Litter report at Oude Markt" })).toHaveAttribute("src", "/api/photos/abc");
     expect(screen.getByText("Oude Markt")).toBeInTheDocument();
@@ -30,13 +43,13 @@ describe("PhotoCard", () => {
   });
 
   it("says the AI is still pending when there's no score", () => {
-    render(<PhotoCard photo={{ ...report, cleanlinessScore: undefined }} />);
+    renderCard({ cleanlinessScore: undefined });
 
     expect(screen.getByText("AI pending")).toBeInTheDocument();
   });
 
   it("falls back to a placeholder when the photo doesn't load", () => {
-    render(<PhotoCard photo={report} />);
+    renderCard();
 
     fireEvent.error(screen.getByRole("img"));
 

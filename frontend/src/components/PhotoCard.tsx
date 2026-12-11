@@ -1,13 +1,15 @@
 import { ImageOff, MapPin } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router";
 import { assetUrl } from "../api/http";
 import type { FeedItemDto } from "../api/types";
+import { spotLink } from "../lib/spot";
 import { timeAgo } from "../lib/time";
 import { ClanLogo } from "./ClanLogo";
 import { ScoreChip } from "./ScoreChip";
 import "./PhotoCard.css";
 
-/** One report in the photo feed: the photo, who sent it, where, and the AI's verdict. */
+/** One report in the photo feed: the photo, where it is, the AI's verdict and who sent it. Opens its spot on the map. */
 export function PhotoCard({ photo: p }: { photo: FeedItemDto }) {
   const [imgError, setImgError] = useState(false);
   const tags = p.tags?.split(",").map((t) => t.trim()).filter(Boolean) ?? [];
@@ -27,17 +29,8 @@ export function PhotoCard({ photo: p }: { photo: FeedItemDto }) {
       )}
 
       <div className="feed-meta">
-        <div className="spread feed-heading">
-          <div className="feed-who">
-            {p.facultyShortCode && p.facultyColor && (
-              <span className="feed-clan">
-                <ClanLogo code={p.facultyShortCode} color={p.facultyColor} size={18} />
-                {p.facultyShortCode}
-              </span>
-            )}
-            <div className="feed-username">{p.username}</div>
-            {p.segmentName && <div className="feed-location"><MapPin size={12} aria-hidden /> {p.segmentName}</div>}
-          </div>
+        <div className="spread">
+          <Place photo={p} />
           {p.cleanlinessScore != null ? (
             <ScoreChip score={p.cleanlinessScore} />
           ) : (
@@ -55,8 +48,33 @@ export function PhotoCard({ photo: p }: { photo: FeedItemDto }) {
           </div>
         )}
 
-        <time className="feed-time" dateTime={p.reportedAt}>{timeAgo(p.reportedAt)}</time>
+        <div className="feed-by">
+          {p.facultyShortCode && (
+            <span className="feed-clan">
+              <ClanLogo code={p.facultyShortCode} color={p.facultyColor} size={20} />
+              {p.facultyShortCode}
+            </span>
+          )}
+          <span className="feed-username">{p.username}</span>
+          <time dateTime={p.reportedAt}>{timeAgo(p.reportedAt)}</time>
+        </div>
       </div>
     </article>
+  );
+}
+
+function Place({ photo: { lat, lng, segmentName } }: { photo: FeedItemDto }) {
+  const name = (
+    <>
+      <MapPin size={16} aria-hidden />
+      {segmentName ?? "In Leuven"}
+    </>
+  );
+  if (lat == null || lng == null) return <span className="feed-place">{name}</span>;
+  return (
+    <Link to={spotLink(lat, lng)} className="feed-place">
+      {name}
+      <span className="visually-hidden">, show on the map</span>
+    </Link>
   );
 }

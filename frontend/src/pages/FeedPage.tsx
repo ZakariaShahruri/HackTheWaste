@@ -1,9 +1,13 @@
 import { Camera } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import { api } from "../api/client";
 import { errorMessage } from "../api/http";
 import { useApi } from "../hooks/useApi";
 import { ClanPills } from "../components/ClanPills";
+import { Columns } from "../components/Columns";
+import { LitterTypesChart } from "../components/charts/LitterTypesChart";
+import { Panel } from "../components/Panel";
 import { PhotoCard } from "../components/PhotoCard";
 import { EmptyState, ErrorState, Skeleton } from "../components/States";
 import type { FeedItemDto } from "../api/types";
@@ -11,20 +15,27 @@ import { Button } from "../components/Button";
 import "./FeedPage.css";
 
 const PAGE_SIZE = 12;
+const CARD_WIDTH = 260;
+const PLACEHOLDERS = Array.from({ length: 6 }, (_, i) => (
+  <Skeleton key={`placeholder-${i}`} count={1} className="feed-skeleton" />
+));
 
 export default function FeedPage() {
   const faculties = useApi((signal) => api.faculties(signal));
-  const [clan, setClan] = useState<string | undefined>(undefined);
+  const [params, setParams] = useSearchParams();
+  const clan = params.get("clan") ?? undefined;
+  const clanName = faculties.data?.find((f) => f.shortCode === clan)?.name ?? clan;
   const [total, setTotal] = useState<number | null>(null);
 
   return (
     <div className="container feed-page">
       <div className="page-header">
         <div>
-          <h1 className="page-title">Leuven Feed</h1>
-          <div className="muted page-subtitle">
-            {total === null ? "Litter reports" : `${total} litter reports`} captured across Leuven
-          </div>
+          <h1 className="page-title">Feed</h1>
+          <p className="muted page-subtitle" role="status">
+            {total === null ? "Photo reports" : `${total} photo ${total === 1 ? "report" : "reports"}`}
+            {clanName ? ` for ${clanName}` : " from all over Leuven"}, newest first
+          </p>
         </div>
       </div>
 
@@ -32,13 +43,29 @@ export default function FeedPage() {
         label="Filter by clan"
         faculties={faculties.error ? [] : faculties.data}
         selected={clan}
-        onSelect={setClan}
+        onSelect={(code) => setParams(code ? { clan: code } : {}, { replace: true })}
         noneLabel="All clans"
       />
 
-      {/* Remounting per clan resets paging state without effects juggling it. */}
-      <FeedResults key={clan ?? "all"} clan={clan} onTotal={setTotal} />
+      <div className="feed-layout">
+        <div>
+          {/* Remounting per clan resets paging state without effects juggling it. */}
+          <FeedResults key={clan ?? "all"} clan={clan} onTotal={setTotal} />
+        </div>
+        <LitterTypes />
+      </div>
     </div>
+  );
+}
+
+function LitterTypes() {
+  const stats = useApi((signal) => api.stats(signal));
+  if (!stats.data?.topTags.length) return null;
+  return (
+    <Panel as="div" className="feed-litter" title="Most reported litter">
+      <p className="muted panel-note">All clans, last 14 days.</p>
+      <LitterTypesChart tags={stats.data.topTags} />
+    </Panel>
   );
 }
 
@@ -96,12 +123,13 @@ function FeedResults({ clan, onTotal }: { clan?: string; onTotal: (n: number) =>
 
   return (
     <>
-      <div className="feed-grid">
-        {photos.map((p) => (
-          <PhotoCard key={p.id} photo={p} />
-        ))}
-        {loading && <Skeleton count={6} className="feed-card feed-skeleton" />}
-      </div>
+      <Columns
+        minWidth={CARD_WIDTH}
+        items={[
+          ...photos.map((p) => <PhotoCard key={p.id} photo={p} />),
+          ...(loading ? PLACEHOLDERS : []),
+        ]}
+      />
 
       {error ? (
         <ErrorState message={error} onRetry={retry} />
