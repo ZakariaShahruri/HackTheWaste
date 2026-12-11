@@ -21,3 +21,13 @@ it("goes to the top on a new page, but not when going back", async () => {
   await act(() => router.navigate(-1));
   expect(scrollTo).toHaveBeenCalledOnce();
 });
+
+it("stays put when only the query changes", async () => {
+  const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  scrollTo.mockClear();
+  const router = createMemoryRouter([{ path: "*", element: <Page /> }]);
+  render(<RouterProvider router={router} />);
+
+  await act(() => router.navigate("?hotspot=1"));
+  expect(scrollTo).not.toHaveBeenCalled();
+});
