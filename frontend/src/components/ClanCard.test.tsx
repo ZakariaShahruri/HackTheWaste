@@ -48,4 +48,14 @@ describe("ClanCard", () => {
     expect(screen.getByText("Looking at")).toBeInTheDocument();
     expect(screen.getByText("In the lead by 174 pts.")).toBeInTheDocument();
   });
+
+  it("doesn't ask a member to pick a clan while theirs is loading", () => {
+    render(
+      <MemoryRouter>
+        <ClanCard clans={null} standing={null} picked="EKO" isYours onPick={() => {}} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { name: "EKO" })).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Pick a clan" })).not.toBeInTheDocument();
+  });
 });

@@ -34,7 +34,7 @@ export default function FeedPage() {
           <h1 className="page-title">Feed</h1>
           <p className="muted page-subtitle" role="status">
             {total === null ? "Photo reports" : `${total} photo ${total === 1 ? "report" : "reports"}`}
-            {clanName ? ` for ${clanName}` : " from all over Leuven"}, newest first
+            {clanName ? ` for ${clanName}` : " from all over Leuven"}
           </p>
         </div>
       </div>

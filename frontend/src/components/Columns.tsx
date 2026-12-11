@@ -19,7 +19,7 @@ export function Columns({ items, minWidth }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const count = width === 0 ? 0 : Math.max(1, Math.floor((width + GAP) / (minWidth + GAP)));
   return (
-    <div ref={ref} className="columns" style={{ gap: GAP }}>
+    <div ref={ref} className="columns" style={{ gap: GAP, minHeight: count === 0 ? "100vh" : undefined }}>
       {Array.from({ length: count }, (_, column) => (
         <div key={column} className="column" style={{ gap: GAP }}>
           {items.filter((_, i) => i % count === column)}

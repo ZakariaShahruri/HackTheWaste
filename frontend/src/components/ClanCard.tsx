@@ -7,13 +7,14 @@ import { Button } from "./Button";
 import { ClanLogo } from "./ClanLogo";
 import { ClanPills } from "./ClanPills";
 import { CountUp } from "./charts/CountUp";
+import { Skeleton } from "./States";
 import "./ClanCard.css";
 
 interface Props {
   /** Null while they load. */
   clans: FacultyDto[] | null;
-  /** Undefined until a clan is picked and the leaderboard has loaded. */
-  standing?: Standing;
+  /** Null while the leaderboard loads, undefined when the clan isn't on it. */
+  standing?: Standing | null;
   picked?: string;
   isYours: boolean;
   onPick: (code: string) => void;
@@ -44,15 +45,16 @@ export function ClanCard({ clans, standing, picked, isYours, onPick }: Props) {
   return (
     <section className="panel clan-card">
       <div className="clan-card-head">
-        {clan && <ClanLogo code={clan.shortCode} color={clan.color} size={56} />}
+        {picked && <ClanLogo code={picked} color={clan?.color} size={56} />}
         <div className="clan-card-name">
-          {clan && <p className="panel-eyebrow">{isYours ? "Your clan" : "Looking at"}</p>}
+          {picked && <p className="panel-eyebrow">{isYours ? "Your clan" : "Looking at"}</p>}
           <h1 className="page-title" ref={heading} tabIndex={-1}>
-            {clan ? clan.name : "Pick your clan, claim your streets"}
+            {clan?.name ?? picked ?? "Pick your clan, claim your streets"}
           </h1>
         </div>
       </div>
 
+      {picked && standing === null && <Skeleton count={1} className="clan-standing-skeleton" />}
       {standing && <Progress standing={standing} clans={clans?.length ?? 0} />}
 
       {open && <ClanPills label="Pick a clan" faculties={clans} selected={picked} onSelect={pick} />}

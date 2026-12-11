@@ -1,0 +1,4 @@
+/* Keeps the footer out of sight, so it isn't pushed down once the page is there. */
+.page-skeleton {
+  min-height: 100vh;
+}

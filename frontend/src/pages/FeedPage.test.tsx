@@ -28,14 +28,14 @@ describe("FeedPage", () => {
   it("shows every clan's reports next to what is reported most", async () => {
     renderAt("/feed");
     expect(await screen.findAllByRole("article")).toHaveLength(2);
-    expect(screen.getByText("2 photo reports from all over Leuven, newest first")).toBeInTheDocument();
+    expect(screen.getByText("2 photo reports from all over Leuven")).toBeInTheDocument();
     expect(await screen.findByText("Food waste")).toBeInTheDocument();
   });
 
   it("narrows to the clan in the address, and back to all of them", async () => {
     api.feed.mockResolvedValue(page([2]));
     renderAt("/feed?clan=EKO");
-    expect(await screen.findByText("1 photo report for Ekonomika, newest first")).toBeInTheDocument();
+    expect(await screen.findByText("1 photo report for Ekonomika")).toBeInTheDocument();
     expect(api.feed).toHaveBeenCalledWith(0, 12, "EKO", expect.anything());
 
     await userEvent.click(screen.getByRole("button", { name: "All clans" }));

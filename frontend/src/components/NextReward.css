@@ -43,3 +43,9 @@
   margin: 8px 0 0;
   font-size: 13px;
 }
+
+/* As tall as the card that replaces it. */
+.next-reward-skeleton {
+  height: 106px;
+  border-radius: var(--r-lg);
+}

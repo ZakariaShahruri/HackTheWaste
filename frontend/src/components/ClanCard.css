@@ -59,6 +59,12 @@
   font-weight: 600;
 }
 
+/* As tall as the standing that replaces it. */
+.clan-standing-skeleton {
+  height: 21px;
+  border-radius: var(--r-md);
+}
+
 .clan-card .clan-pills {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
@@ -88,5 +94,9 @@
 
   .clan-figures dd {
     font-size: 28px;
+  }
+
+  .clan-standing-skeleton {
+    height: 86px;
   }
 }

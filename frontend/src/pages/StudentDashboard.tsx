@@ -9,7 +9,7 @@ import { ClanLogo } from "../components/ClanLogo";
 import { NextReward } from "../components/NextReward";
 import { Panel } from "../components/Panel";
 import { ScoreChip } from "../components/ScoreChip";
-import { EmptyState } from "../components/States";
+import { EmptyState, Skeleton } from "../components/States";
 import { ClanRace } from "../components/charts/ClanRace";
 import { StudentMap, type StreetPick } from "../components/Map/StudentMap";
 import { useAuth } from "../context/auth";
@@ -55,7 +55,7 @@ export default function StudentDashboard() {
       <div className="student-column">
         <ClanCard
           clans={faculties.error ? [] : faculties.data}
-          standing={standingOf(board.data ?? [], clan)}
+          standing={board.loading ? null : standingOf(board.data ?? [], clan)}
           picked={clan}
           isYours={isYours}
           onPick={pick}
@@ -147,7 +147,10 @@ function OwnPoints() {
   const location = useLocation();
   const rewards = useApi((signal) => api.rewards(signal), { enabled: user !== null });
 
-  if (user) return rewards.data && <NextReward rewards={rewards.data} points={user.points} />;
+  if (user) {
+    if (rewards.loading) return <Skeleton count={1} className="next-reward-skeleton" />;
+    return rewards.data && <NextReward rewards={rewards.data} points={user.points} />;
+  }
   return (
     <Panel title="Earn points of your own">
       <p className="muted panel-note">
