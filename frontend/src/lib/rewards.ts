@@ -1,17 +1,15 @@
-import type { AuthUser, RewardItemDto } from "../api/types";
+import type { RewardItemDto } from "../api/types";
+
+const inStock = (reward: RewardItemDto) => reward.stock > 0;
+
+/** Rewards these points buy right now, and the rest with the sold-out ones last. Cheapest first in both. */
+export function splitByReach(rewards: RewardItemDto[], points: number): { now: RewardItemDto[]; later: RewardItemDto[] } {
+  const sorted = [...rewards].sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || a.costPoints - b.costPoints);
+  const canBuy = (r: RewardItemDto) => inStock(r) && r.costPoints <= points;
+  return { now: sorted.filter(canBuy), later: sorted.filter((r) => !canBuy(r)) };
+}
 
 /** The cheapest reward in stock that these points don't buy yet. */
 export function nextReward(rewards: RewardItemDto[], points: number): RewardItemDto | undefined {
-  return rewards
-    .filter((r) => r.stock > 0 && r.costPoints > points)
-    .reduce<RewardItemDto | undefined>((best, r) => (best && best.costPoints <= r.costPoints ? best : r), undefined);
-}
-
-/** Why this user can't redeem this reward right now, or null if they can. */
-export function redeemBlocker(reward: RewardItemDto, user: AuthUser | null): string | null {
-  if (reward.stock <= 0) return "Sold out";
-  if (!user) return "Log in to redeem";
-  const missing = reward.costPoints - user.points;
-  if (missing > 0) return `${missing} more pts needed`;
-  return null;
+  return splitByReach(rewards, points).later.find(inStock);
 }

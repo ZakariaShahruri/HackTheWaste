@@ -1,7 +1,7 @@
 import { Beer, Bike, BookOpen, Gift, Landmark, Shirt, Ticket, Utensils, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import { Link, useLocation } from "react-router";
 import type { RewardItemDto } from "../api/types";
-import { Badge } from "./Badge";
 import { Button } from "./Button";
 import "./RewardCard.css";
 
@@ -17,61 +17,89 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 
 interface Props {
   reward: RewardItemDto;
-  /** Why it can't be redeemed right now; null when it can. */
-  blocker: string | null;
+  /** The visitor's balance; null when they're not logged in. */
+  points: number | null;
   busy: boolean;
   onRedeem: (reward: RewardItemDto) => void;
 }
 
-/** A marketplace reward. Redeeming takes a second click to confirm, since it spends points. */
-export function RewardCard({ reward, blocker, busy, onRedeem }: Props) {
-  const [confirming, setConfirming] = useState(false);
+export function RewardCard({ reward, points, busy, onRedeem }: Props) {
   const CategoryIcon = CATEGORY_ICONS[reward.category] ?? Gift;
+  const soldOut = reward.stock <= 0;
 
   return (
-    <article className="panel">
-      <div className="reward-art" aria-hidden>
-        <CategoryIcon size={48} strokeWidth={1.5} />
+    <article className={`panel reward${soldOut ? " reward-sold-out" : ""}`}>
+      <div className="reward-head">
+        <span className="reward-icon">
+          <CategoryIcon size={24} aria-hidden />
+        </span>
+        <div>
+          <h3 className="reward-title">{reward.title}</h3>
+          <p className="reward-by">
+            {reward.category} · {reward.sponsor}
+          </p>
+        </div>
       </div>
-      <div className="spread" style={{ marginTop: 14 }}>
-        <Badge>{reward.category}</Badge>
-        <span className="reward-stock">{reward.stock > 0 ? `${reward.stock} left` : "sold out"}</span>
-      </div>
-      <h2 style={{ fontSize: 18, marginTop: 8 }}>{reward.title}</h2>
-      <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>
-        {reward.description}
-      </p>
-      <div className="spread" style={{ marginTop: 14 }}>
-        <span className="reward-sponsor">by {reward.sponsor}</span>
-        {confirming ? (
-          <div className="row" style={{ gap: 6 }}>
-            <Button variant="secondary" size="sm" onClick={() => setConfirming(false)}>
-              Cancel
-            </Button>
-            <Button
-              variant="reward"
-              size="sm"
-              onClick={() => {
-                setConfirming(false);
-                onRedeem(reward);
-              }}
-            >
-              Spend {reward.costPoints} pts
-            </Button>
+      <p className="reward-description">{reward.description}</p>
+      <div className="reward-foot">
+        <div>
+          <div className="reward-cost">
+            <strong className="num">{reward.costPoints}</strong> pts
           </div>
-        ) : (
-          <Button
-            variant="reward"
-            size="sm"
-            className="reward-action"
-            loading={busy}
-            disabled={blocker !== null}
-            onClick={() => setConfirming(true)}
-          >
-            {busy ? "Redeeming…" : blocker ?? `Redeem · ${reward.costPoints} pts`}
-          </Button>
-        )}
+          <div className="reward-stock">{soldOut ? "Sold out" : `${reward.stock} left`}</div>
+        </div>
+        {!soldOut && <RewardAction reward={reward} points={points} busy={busy} onRedeem={onRedeem} />}
       </div>
     </article>
+  );
+}
+
+/** Redeeming, or what's still in the way of it. */
+function RewardAction({ reward, points, busy, onRedeem }: Props) {
+  const location = useLocation();
+  // "backed out" puts the focus back on the button that asked.
+  const [step, setStep] = useState<"start" | "confirm" | "backed out">("start");
+
+  if (points === null) {
+    return (
+      <Link to="/login" state={{ from: location }} className="btn btn-secondary btn-sm">
+        Log in to redeem
+      </Link>
+    );
+  }
+
+  if (points < reward.costPoints) {
+    return (
+      <div className="reward-progress">
+        <span>{reward.costPoints - points} pts to go</span>
+        <span className="reward-track" aria-hidden style={{ "--share": points / reward.costPoints } as CSSProperties} />
+      </div>
+    );
+  }
+
+  // It spends points, so it takes a second click.
+  if (step === "confirm") {
+    return (
+      <div className="reward-confirm">
+        <Button variant="secondary" autoFocus onClick={() => setStep("backed out")}>
+          Cancel
+        </Button>
+        <Button
+          variant="reward"
+          onClick={() => {
+            setStep("start");
+            onRedeem(reward);
+          }}
+        >
+          Spend {reward.costPoints} pts
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <Button variant="reward" loading={busy} autoFocus={step === "backed out"} onClick={() => setStep("confirm")}>
+      {busy ? "Redeeming…" : "Redeem"}
+    </Button>
   );
 }

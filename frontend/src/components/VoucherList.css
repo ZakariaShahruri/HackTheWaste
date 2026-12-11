@@ -1,7 +1,7 @@
 .voucher-list {
   list-style: none;
   padding: 0;
-  margin: 12px 0 0;
+  margin: 0;
   display: grid;
   gap: 8px;
 }
@@ -17,7 +17,12 @@
   background: var(--surface-2);
 }
 
+.voucher-detail {
+  font-size: 13px;
+}
+
 .voucher-code {
+  display: inline-block;
   font-variant-numeric: tabular-nums;
   font-size: 16px;
   font-weight: 700;

@@ -60,6 +60,11 @@
   color: var(--text-2);
 }
 
+.toast-body .voucher-code {
+  margin: 4px 0;
+  color: var(--text);
+}
+
 .toast-close {
   display: grid;
   place-items: center;

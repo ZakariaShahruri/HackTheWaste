@@ -1,6 +1,8 @@
 import type { RedemptionDto } from "../api/types";
 import "./VoucherList.css";
 
+const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
 /** The rewards a user has redeemed, with the codes to show at the counter. */
 export function VoucherList({ redemptions }: { redemptions: RedemptionDto[] }) {
   return (
@@ -8,9 +10,9 @@ export function VoucherList({ redemptions }: { redemptions: RedemptionDto[] }) {
       {redemptions.map((r) => (
         <li key={r.id} className="voucher">
           <div>
-            <div style={{ fontWeight: 700 }}>{r.title}</div>
-            <div className="muted" style={{ fontSize: 12 }}>
-              {r.sponsor} · {r.costPoints} pts · {new Date(r.redeemedAt).toLocaleDateString("nl-BE")}
+            <strong>{r.title}</strong>
+            <div className="muted voucher-detail">
+              {r.sponsor} · {r.costPoints} pts · {DATE.format(new Date(r.redeemedAt))}
             </div>
           </div>
           <code className="voucher-code">{r.voucherCode}</code>

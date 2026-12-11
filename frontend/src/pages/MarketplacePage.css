@@ -1,14 +1,27 @@
+.next-reward {
+  margin-bottom: 16px;
+}
+
+.reward-section {
+  margin-top: 24px;
+}
+
+.reward-heading {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
 .reward-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 16px;
-  margin-top: 16px;
 }
 
 .reward-skeleton {
-  height: 320px;
+  height: 188px;
 }
 
-.next-reward {
-  margin-bottom: 16px;
+/* Clear of the sticky top bar. */
+#vouchers {
+  scroll-margin-top: 80px;
 }

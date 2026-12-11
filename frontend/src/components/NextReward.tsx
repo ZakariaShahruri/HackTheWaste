@@ -43,7 +43,8 @@ export function NextReward({ rewards, points }: { rewards: RewardItemDto[]; poin
         </div>
         <p className="muted next-reward-left">
           {next.costPoints - points} pts to go
-          {unlocked.length > 0 && ". Each mark is a reward you can already afford"}.
+          {unlocked.length === 1 && ". The mark is a reward you can already get"}
+          {unlocked.length > 1 && ". Each mark is a reward you can already get"}.
         </p>
       </Entrance>
     </section>

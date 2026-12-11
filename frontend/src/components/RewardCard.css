@@ -1,18 +1,94 @@
-.reward-art {
-  height: 140px;
-  border-radius: var(--r-md);
+.reward {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reward-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reward-icon {
   display: grid;
+  flex-shrink: 0;
   place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-md);
   background: var(--amber-soft);
   color: var(--amber-text);
 }
 
-.reward-action {
+.reward-title {
+  font-size: 16px;
+}
+
+.reward-by {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.reward-description {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* At the bottom of the card, so the prices in a row line up. */
+.reward-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: auto;
+}
+
+.reward-cost {
+  font-size: 14px;
   white-space: nowrap;
 }
 
-.reward-stock,
-.reward-sponsor {
+.reward-cost strong {
+  font-size: 20px;
+}
+
+.reward-stock {
   font-size: 12px;
+  color: var(--text-2);
+}
+
+.reward-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.reward-progress {
+  display: grid;
+  gap: 6px;
+  width: 112px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--text-2);
+}
+
+.reward-track {
+  height: 6px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(var(--amber), var(--amber)) 0 / calc(var(--share) * 100%) 100% no-repeat var(--amber-soft);
+}
+
+.reward-sold-out .reward-icon {
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.reward-sold-out .reward-title,
+.reward-sold-out .reward-description,
+.reward-sold-out .reward-cost {
   color: var(--text-2);
 }
