@@ -1,8 +1,9 @@
-/* The first stage has no join in front of it, so its column is that much narrower and all bars end up equal. */
+/* Every stage shares the rows, so a label that wraps moves all the bars together.
+   The first stage has no join in front of it, so its column is that much narrower and all bars end up equal. */
 .funnel {
   --join: 16px;
   display: grid;
-  grid-template-columns: calc((100% - 3 * var(--join)) / 4) repeat(3, minmax(0, 1fr));
+  grid-template: repeat(4, auto) / calc((100% - 3 * var(--join)) / 4) repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -10,7 +11,8 @@
 
 .funnel li {
   display: grid;
-  align-content: start;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
   min-width: 0;
 }
 
