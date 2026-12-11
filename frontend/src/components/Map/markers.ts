@@ -18,7 +18,7 @@ export function hotspotRadius(band: CleanlinessBand): number {
   return HOTSPOT_RADIUS[band.key];
 }
 
-const SELECTED = "is-selected";
+export const SELECTED = "is-selected";
 
 /** Rings a marker in the accent pink while its popup is open. */
 export const SELECT_ON_POPUP: LeafletEventHandlerFnMap = {

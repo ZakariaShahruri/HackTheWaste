@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { HourPeak } from "../../api/types";
+import { percent } from "../../lib/percent";
 import { ChartPlot } from "./ChartPlot";
 import { onCircle, ringSlice, type Point } from "./geometry";
 
@@ -12,7 +13,6 @@ const RINGS = [0.5, 1];
 const radius = (likelihood: number) => INNER + likelihood * (OUTER - INNER);
 const centre = (width: number): Point => ({ x: width / 2, y: HEIGHT / 2 });
 const hourLabel = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
-const percent = (likelihood: number) => `${Math.round(likelihood * 100)}%`;
 
 function nearest(at: Point, width: number): number | null {
   const { x, y } = centre(width);

@@ -1,21 +1,16 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api/client";
 import { useApi } from "../hooks/useApi";
-import { HotspotMap } from "../components/Map/HotspotMap";
-import { PredictiveMap } from "../components/Map/PredictiveMap";
 import { DailyCleanlinessChart } from "../components/charts/DailyCleanlinessChart";
 import { DailyReportsChart } from "../components/charts/DailyReportsChart";
 import { LitterTypesChart } from "../components/charts/LitterTypesChart";
 import { PipelineFunnel } from "../components/charts/PipelineFunnel";
-import { PunchCard } from "../components/charts/PunchCard";
 import { StreetBandsRing } from "../components/charts/StreetBandsRing";
 import { totalReports } from "../lib/days";
 import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
 import { Panel } from "../components/Panel";
-import { SegmentedControl, type Segment } from "../components/SegmentedControl";
 
 const POLL = { pollMs: 5000 };
 
@@ -23,20 +18,10 @@ const noRecentReports = (
   <EmptyState title="No reports in the last 14 days">New reports will show up here.</EmptyState>
 );
 
-type MapLayer = "live" | "forecast";
-
-const MAP_LAYERS: Segment<MapLayer>[] = [
-  { value: "live", label: "Live hotspots" },
-  { value: "forecast", label: "Forecast" },
-];
-
 export default function ProfessionalDashboard() {
   const stats = useApi((signal) => api.stats(signal), POLL);
-  // Resolved hotspots need no crew, so the live map leaves them out.
-  const hotspots = useApi((signal) => api.activeHotspots(signal), POLL);
   const segments = useApi((signal) => api.segments(signal), POLL);
   const orders = useApi((signal) => api.workOrders(signal), POLL);
-  const [mapLayer, setMapLayer] = useState<MapLayer>("live");
 
   return (
     <div className="container">
@@ -63,15 +48,6 @@ export default function ProfessionalDashboard() {
         />
         <Kpi label="City AI cleanliness" value={stats.data?.avgCleanliness?.toFixed(1) ?? "—"} sub="0–100 weighted score" />
       </section>
-
-      <Panel
-        className="section"
-        eyebrow={mapLayer === "live" ? "Live hotspots" : "Forecast · synthetic model"}
-        title={mapLayer === "live" ? "Where to send crews now" : "Where litter is likely to build up"}
-        action={<SegmentedControl label="Map layer" options={MAP_LAYERS} value={mapLayer} onChange={setMapLayer} />}
-      >
-        {mapLayer === "live" ? <HotspotMap hotspots={hotspots.data ?? []} /> : <PredictiveMap />}
-      </Panel>
 
       <section className="chart-grid-2">
         <Panel as="div" eyebrow="Last 14 days" title="Reports per day">
@@ -125,12 +101,6 @@ export default function ProfessionalDashboard() {
                 ))}
               </div>
             )}
-          </AsyncContent>
-        </Panel>
-
-        <Panel as="div" className="chart-grid-wide" eyebrow="Last 14 days · bigger bubbles mean more reports" title="When reports come in">
-          <AsyncContent state={stats} isEmpty={(s) => totalReports(s.days) === 0} empty={noRecentReports}>
-            {(s) => <PunchCard counts={s.reportsByWeekdayHour} />}
           </AsyncContent>
         </Panel>
       </section>

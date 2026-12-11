@@ -310,74 +310,6 @@
   font-size: 11px;
 }
 
-/* Predictive heatmap controls */
-.predictive-controls {
-  padding: 10px 12px 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.predictive-days {
-  display: flex;
-}
-
-.predictive-days button {
-  flex: 1;
-}
-
-.predictive-hour-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.predictive-hour-label {
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  min-width: 38px;
-}
-
-.predictive-slider {
-  flex: 1;
-  cursor: pointer;
-}
-
-.predictive-status {
-  font-size: 12px;
-  min-width: 230px;
-  text-align: right;
-}
-
-.predictive-loading {
-  color: var(--text-2);
-  font-style: italic;
-}
-
-.predictive-offline {
-  color: var(--warning);
-}
-
-.predictive-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 20px;
-}
-
-.predictive-day h3 {
-  font-size: 15px;
-}
-
-.predictive-day p {
-  margin: 4px 0 8px;
-  font-size: 13px;
-}
-
-.predictive-day-skeleton {
-  height: 256px;
-}
-
 .heat-canvas {
   position: absolute;
   top: 0;
@@ -388,31 +320,4 @@
 .location-picker .map-shell {
   height: clamp(260px, 45vh, 380px);
   cursor: crosshair;
-}
-
-@media (max-width: 900px) {
-  .predictive-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 760px) {
-  .predictive-controls {
-    padding-inline: 0;
-  }
-
-  /* All seven days fit on a phone, so none hides behind a sideways scroll. */
-  .predictive-days button {
-    padding-inline: 0;
-  }
-
-  .predictive-hour-row {
-      flex-wrap: wrap;
-    }
-
-  .predictive-status {
-      min-width: 0;
-      width: 100%;
-      text-align: left;
-    }
 }

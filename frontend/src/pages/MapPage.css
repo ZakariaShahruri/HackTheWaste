@@ -1,0 +1,212 @@
+/* The map fills the window beside the sidebar; only the side panel scrolls. */
+.map-page {
+  display: grid;
+  grid-template:
+    "map head" auto
+    "map side" minmax(0, 1fr) / minmax(0, 1fr) 380px;
+  height: 100dvh;
+}
+
+.map-page-head {
+  grid-area: head;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 24px 20px 16px;
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.map-page-head p {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.map-page-map {
+  grid-area: map;
+  min-height: 0;
+}
+
+.map-page .map-shell {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.map-page-side {
+  grid-area: side;
+  padding: 16px 20px 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.side-title {
+  font-size: 18px;
+}
+
+.side-note {
+  margin: 4px 0 12px;
+  font-size: 13px;
+}
+
+/* live hotspots */
+.hotspot-list {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hotspot-list li + li {
+  border-top: 1px solid var(--border);
+}
+
+/* Wider than the text, so the hover tint has room around it. */
+.hotspot-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  text-align: left;
+}
+
+.hotspot-row:hover {
+  background: var(--surface-2);
+}
+
+.hotspot-row-text {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.hotspot-row-text .muted {
+  font-size: 12px;
+}
+
+.report-times {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.hotspot-details > .btn-tertiary {
+  margin: 0 0 8px -8px;
+}
+
+/* Focused by script to announce the selection; it isn't a control. */
+.hotspot-details .side-title:focus {
+  outline: none;
+}
+
+.details {
+  margin: 12px 0 16px;
+  font-size: 14px;
+}
+
+.details > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  min-height: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.details dt {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.details dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+/* forecast */
+.forecast-days {
+  display: flex;
+}
+
+/* All seven days fit in the panel, so none hides behind a sideways scroll. */
+.forecast-days button {
+  flex: 1;
+  padding-inline: 0;
+}
+
+.forecast-hour {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.forecast-hour label {
+  min-width: 44px;
+  font-weight: 600;
+}
+
+.forecast-hour input {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.forecast-status {
+  min-height: 21px;
+  margin: 8px 0 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.forecast-offline {
+  color: var(--warning);
+}
+
+.forecast-skeleton {
+  height: 256px;
+}
+
+@media (max-width: 1279px) {
+  .map-page {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+/* Title, map, then the panel under it, all in the page's own scroll. */
+@media (max-width: 1023px) {
+  .map-page {
+    display: block;
+    height: auto;
+  }
+
+  .map-page-head,
+  .map-page-side {
+    padding: 16px;
+    border-left: 0;
+  }
+
+  .map-page-map {
+    height: 52dvh;
+    min-height: 300px;
+  }
+
+  .map-page-side {
+    border-top: 1px solid var(--border);
+    overflow: visible;
+  }
+
+  /* Clear of the sticky top bar when a selected hotspot scrolls into view. */
+  .hotspot-details .side-title {
+    scroll-margin: 120px 0 320px;
+  }
+}

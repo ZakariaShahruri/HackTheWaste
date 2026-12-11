@@ -17,6 +17,8 @@ export interface UseApiOptions {
   key?: unknown;
   /** Re-runs the loader every N ms while the tab is visible and no request is in flight. */
   pollMs?: number;
+  /** Set to false to hold the first request until the data is needed. */
+  enabled?: boolean;
 }
 
 type Loader<T> = (signal: AbortSignal) => Promise<T>;
@@ -36,7 +38,7 @@ const NOTHING_LOADED = Symbol("nothing-loaded");
  * never flips back to stale data.
  */
 export function useApi<T>(loader: Loader<T>, options: UseApiOptions = {}): AsyncState<T> {
-  const { key, pollMs } = options;
+  const { key, pollMs, enabled = true } = options;
 
   const loaderRef = useRef(loader);
   useLayoutEffect(() => {
@@ -72,6 +74,7 @@ export function useApi<T>(loader: Loader<T>, options: UseApiOptions = {}): Async
   }, []);
 
   useEffect(() => {
+    if (!enabled) return;
     void run(key);
     const timer =
       pollMs && pollMs > 0
@@ -84,7 +87,7 @@ export function useApi<T>(loader: Loader<T>, options: UseApiOptions = {}): Async
       clearInterval(timer);
       controllerRef.current?.abort();
     };
-  }, [run, key, pollMs]);
+  }, [run, key, pollMs, enabled]);
 
   const refetch = useCallback(() => void run(key), [run, key]);
 

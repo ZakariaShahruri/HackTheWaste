@@ -24,6 +24,15 @@ describe("useApi", () => {
     expect(result.current.lastUpdated).toBeInstanceOf(Date);
   });
 
+  it("waits until it's enabled", async () => {
+    const loader = vi.fn().mockResolvedValue(42);
+    const { result, rerender } = renderHook(({ enabled }) => useApi(loader, { enabled }), { initialProps: { enabled: false } });
+    expect(loader).not.toHaveBeenCalled();
+
+    rerender({ enabled: true });
+    await waitFor(() => expect(result.current.data).toBe(42));
+  });
+
   it("surfaces errors with their message", async () => {
     const { result } = renderHook(() =>
       useApi(async () => {
