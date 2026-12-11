@@ -1,0 +1,43 @@
+.report-actions {
+  display: grid;
+  gap: 16px;
+}
+
+.report-actions-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.report-actions-qr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.report-actions-qr .wa-qr {
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.report-actions-qr p,
+.report-actions-join {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+  text-align: left;
+}
+
+/* Phones open the chat with the button, so the code and its caption go. */
+@media (max-width: 760px) {
+  .report-actions-qr {
+    display: none;
+  }
+
+  .report-actions-buttons .btn {
+    flex: 1 1 100%;
+  }
+}

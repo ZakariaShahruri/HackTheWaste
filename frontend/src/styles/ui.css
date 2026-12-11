@@ -108,6 +108,13 @@
   font-size: 13px;
 }
 
+/* The landing page's calls to action: bigger targets for the one thing the page asks. */
+.btn-lg {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
 .btn-block {
   width: 100%;
 }
