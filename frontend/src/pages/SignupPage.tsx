@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { CircleAlert } from "lucide-react";
+import { useId, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
 import { errorMessage, isApiError } from "../api/http";
@@ -8,6 +9,10 @@ import { AuthCard } from "../components/AuthCard";
 import { ClanPills } from "../components/ClanPills";
 import { Button } from "../components/Button";
 import { TextField } from "../components/Field";
+import { useFieldCheck, validateAll } from "../hooks/useFieldCheck";
+import { MIN_PASSWORD, checkEmail, checkNewPassword } from "../lib/validation";
+
+const checkConsent = (agreed: boolean) => (agreed ? null : "Agree to the data use to create your account");
 
 export default function SignupPage() {
   const { register, loading } = useAuth();
@@ -17,21 +22,23 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  // The mismatch shows once they leave the field or submit, not on every keystroke while typing.
-  const [confirmChecked, setConfirmChecked] = useState(false);
-  const confirmRef = useRef<HTMLInputElement>(null);
   const [clan, setClan] = useState<string | undefined>(undefined);
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const emailCheck = useFieldCheck(email, checkEmail);
+  const passwordCheck = useFieldCheck(password, checkNewPassword);
+  const confirmCheck = useFieldCheck(confirm, (value) => {
+    if (!value) return "Enter the password again";
+    return value === password ? null : "This doesn't match the password above";
+  });
+  const consentCheck = useFieldCheck(consent, checkConsent);
+  const { ref: consentRef, error: consentError } = consentCheck.field;
+  const consentErrorId = useId();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (password !== confirm) {
-      setConfirmChecked(true);
-      confirmRef.current?.focus();
-      return;
-    }
+    if (!validateAll(emailCheck, passwordCheck, confirmCheck, consentCheck)) return;
     try {
       await register(email, password, clan);
       navigate("/student", { replace: true });
@@ -39,8 +46,6 @@ export default function SignupPage() {
       setError(isApiError(err, 409) ? "Email is already registered" : errorMessage(err, "Sign up failed"));
     }
   }
-
-  const confirmError = confirmChecked && password !== confirm ? "This doesn't match the password above" : null;
 
   return (
     <AuthCard
@@ -53,8 +58,9 @@ export default function SignupPage() {
         </>
       }
     >
-      <form onSubmit={handleSubmit} className="form-grid">
+      <form onSubmit={handleSubmit} className="form-grid" noValidate>
         <TextField
+          {...emailCheck.field}
           label="Email"
           type="email"
           autoComplete="email"
@@ -63,25 +69,24 @@ export default function SignupPage() {
           required
         />
         <TextField
+          {...passwordCheck.field}
           label="Password"
-          hint="At least 8 characters."
+          hint={`At least ${MIN_PASSWORD} characters.`}
           type="password"
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
-          minLength={8}
+          minLength={MIN_PASSWORD}
           maxLength={72}
         />
         <TextField
-          ref={confirmRef}
+          {...confirmCheck.field}
           label="Confirm password"
-          error={confirmError}
           type="password"
           autoComplete="new-password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          onBlur={() => setConfirmChecked(confirm !== "")}
           required
         />
 
@@ -107,9 +112,23 @@ export default function SignupPage() {
             <li>You can request deletion of your account and data at any time.</li>
           </ul>
           <label className="consent-check">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+            <input
+              ref={consentRef}
+              type="checkbox"
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              aria-invalid={consentError ? true : undefined}
+              aria-describedby={consentError ? consentErrorId : undefined}
+              required
+            />
             <span>I have read and agree to the data use described above.</span>
           </label>
+          {consentError && (
+            <p id={consentErrorId} className="field-error">
+              <CircleAlert size={14} aria-hidden />
+              {consentError}
+            </p>
+          )}
         </fieldset>
 
         {error && (
@@ -118,7 +137,7 @@ export default function SignupPage() {
           </div>
         )}
 
-        <Button type="submit" block loading={loading} disabled={!consent}>
+        <Button type="submit" block loading={loading}>
           {loading ? "Creating account…" : "Create account"}
         </Button>
       </form>

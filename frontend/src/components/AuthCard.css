@@ -1,14 +1,21 @@
-.demo-login-hint {
-  margin-top: 18px;
-  padding: 12px 14px;
-  border-radius: var(--r-md);
-  background: var(--surface-2);
-  font-size: 13px;
-  line-height: 1.6;
+/* Set apart from the form by a divider, so it reads as a shortcut rather than a second form. */
+.auth-demo {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
 }
 
-.demo-login-hint code {
-  font-size: 12px;
+.auth-demo p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.auth-demo strong {
+  color: var(--text);
 }
 
 /* log in and sign up */

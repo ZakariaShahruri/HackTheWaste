@@ -23,7 +23,7 @@ describe("LoginPage", () => {
     auth.login.mockResolvedValue(undefined);
     renderPage();
 
-    await userEvent.click(screen.getByRole("button", { name: "Fill in" }));
+    await userEvent.click(screen.getByRole("button", { name: "Fill in the demo crew login" }));
     await userEvent.click(screen.getByRole("button", { name: "Log in" }));
 
     expect(auth.login).toHaveBeenCalledWith("crew@leuvengo.demo", "cleanleuven");
@@ -43,7 +43,7 @@ describe("LoginPage", () => {
         </Routes>
       </MemoryRouter>,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Fill in" }));
+    await userEvent.click(screen.getByRole("button", { name: "Fill in the demo crew login" }));
     await userEvent.click(screen.getByRole("button", { name: "Log in" }));
     expect(await screen.findByText("/report?via=browser")).toBeInTheDocument();
   });
@@ -56,7 +56,33 @@ describe("LoginPage", () => {
     await userEvent.type(screen.getByLabelText("Password"), "wrong-password");
     await userEvent.click(screen.getByRole("button", { name: "Log in" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("Invalid email or password");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Wrong email or password");
     expect(screen.getByRole("heading", { level: 1, name: "Welcome back" })).toBeInTheDocument();
+  });
+
+  it("explains what's missing on the fields instead of logging in", async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole("button", { name: "Log in" }));
+
+    const email = screen.getByLabelText("Email");
+    expect(email).toBeInvalid();
+    expect(email).toHaveFocus();
+    expect(email).toHaveAccessibleDescription("Enter your email address");
+    expect(screen.getByLabelText("Password")).toHaveAccessibleDescription("Enter your password");
+    expect(auth.login).not.toHaveBeenCalled();
+  });
+
+  it("checks the email once the field is left, and clears the message once it's fixed", async () => {
+    renderPage();
+    const email = screen.getByLabelText("Email");
+
+    await userEvent.type(email, "a@kuleuven");
+    expect(email).toBeValid();
+    await userEvent.tab();
+    expect(email).toHaveAccessibleDescription("Enter an email address like name@kuleuven.be");
+
+    await userEvent.type(email, ".be");
+    expect(email).toBeValid();
   });
 });

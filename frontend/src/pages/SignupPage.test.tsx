@@ -30,4 +30,27 @@ describe("SignupPage", () => {
     expect(confirm).toHaveAccessibleDescription("This doesn't match the password above");
     expect(auth.register).not.toHaveBeenCalled();
   });
+
+  it("asks for consent on the checkbox instead of disabling the button", async () => {
+    render(
+      <MemoryRouter>
+        <SignupPage />
+      </MemoryRouter>,
+    );
+
+    await userEvent.type(screen.getByLabelText("Email"), "a@kuleuven.be");
+    await userEvent.type(screen.getByLabelText("Password"), "cleanleuven");
+    await userEvent.type(screen.getByLabelText("Confirm password"), "cleanleuven");
+    await userEvent.click(screen.getByRole("button", { name: "Create account" }));
+
+    const consent = screen.getByRole("checkbox");
+    expect(consent).toHaveFocus();
+    expect(consent).toHaveAccessibleDescription("Agree to the data use to create your account");
+    expect(auth.register).not.toHaveBeenCalled();
+
+    await userEvent.click(consent);
+    await userEvent.click(screen.getByRole("button", { name: "Create account" }));
+    expect(auth.register).toHaveBeenCalledWith("a@kuleuven.be", "cleanleuven", undefined);
+  });
 });
+

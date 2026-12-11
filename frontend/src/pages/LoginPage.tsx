@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useLocation, useNavigate, type Path } from "react-router";
 import { useAuth } from "../context/auth";
 import { errorMessage, isApiError } from "../api/http";
 import { AuthCard } from "../components/AuthCard";
 import { Button } from "../components/Button";
 import { TextField } from "../components/Field";
+import { useFieldCheck, validateAll } from "../hooks/useFieldCheck";
 import { DEMO_CREW } from "../lib/demoCrew";
+import { checkEmail, required } from "../lib/validation";
+
+const checkPassword = required("Enter your password");
 
 export default function LoginPage() {
   const { login, loading } = useAuth();
@@ -15,20 +19,26 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const emailCheck = useFieldCheck(email, checkEmail);
+  const passwordCheck = useFieldCheck(password, checkPassword);
+  const submitRef = useRef<HTMLButtonElement>(null);
 
+  // Fills the form rather than logging straight in, so it's clear which account this is.
   function fillDemoCrew() {
     setEmail(DEMO_CREW.email);
     setPassword(DEMO_CREW.password);
+    submitRef.current?.focus();
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (!validateAll(emailCheck, passwordCheck)) return;
     try {
       await login(email, password);
       navigate(from, { replace: true });
     } catch (err) {
-      setError(isApiError(err, 401) ? "Invalid email or password" : errorMessage(err, "Login failed"));
+      setError(isApiError(err, 401) ? "Wrong email or password. Check both and try again." : errorMessage(err, "Login failed"));
     }
   }
 
@@ -42,8 +52,9 @@ export default function LoginPage() {
         </>
       }
     >
-      <form onSubmit={handleSubmit} className="form-grid">
+      <form onSubmit={handleSubmit} className="form-grid" noValidate>
         <TextField
+          {...emailCheck.field}
           label="Email"
           type="email"
           autoComplete="email"
@@ -52,6 +63,7 @@ export default function LoginPage() {
           required
         />
         <TextField
+          {...passwordCheck.field}
           label="Password"
           type="password"
           autoComplete="current-password"
@@ -66,17 +78,18 @@ export default function LoginPage() {
           </div>
         )}
 
-        <Button type="submit" block loading={loading}>
+        <Button ref={submitRef} type="submit" block loading={loading}>
           {loading ? "Logging in…" : "Log in"}
         </Button>
       </form>
 
-      <div className="demo-login-hint">
-        <strong>Trying the demo?</strong> Log in as a city crew with{" "}
-        <code>{DEMO_CREW.email}</code> / <code>{DEMO_CREW.password}</code>{" "}
-        <button type="button" className="link-btn" onClick={fillDemoCrew}>
-          Fill in
-        </button>
+      <div className="auth-demo">
+        <p>
+          <strong>Trying the demo?</strong> The city crew account opens the work orders.
+        </p>
+        <Button variant="secondary" block onClick={fillDemoCrew}>
+          Fill in the demo crew login
+        </Button>
       </div>
     </AuthCard>
   );

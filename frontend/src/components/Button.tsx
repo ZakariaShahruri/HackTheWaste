@@ -1,5 +1,5 @@
 import { LoaderCircle } from "lucide-react";
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 
 /**
  * Links that look like buttons use the same classes directly
@@ -7,7 +7,7 @@ import type { ButtonHTMLAttributes } from "react";
  */
 export type ButtonVariant = "primary" | "secondary" | "tertiary" | "reward";
 
-interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface Props extends ComponentProps<"button"> {
   variant?: ButtonVariant;
   size?: "sm" | "md";
   block?: boolean;
