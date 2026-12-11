@@ -24,6 +24,12 @@
   --amber-soft: #fbf0d9;
   --on-amber: #1b1f1c;
 
+  /* Second and third place on the podium, next to amber for the first. */
+  --silver-soft: #e7eaec;
+  --silver-text: #4c555a;
+  --bronze-soft: #f5e1d3;
+  --bronze-text: #7f451f;
+
   /* The rare accent: live dots, new badges, chart highlights. Never next to scores. */
   --pink: #ff2e88;
   --pink-text: #c2185b;
@@ -105,6 +111,11 @@
   --amber: #e3a93a;
   --amber-text: #f0c36b;
   --amber-soft: #33270f;
+
+  --silver-soft: #2a3033;
+  --silver-text: #c3cbcf;
+  --bronze-soft: #3a231a;
+  --bronze-text: #e2a582;
 
   --pink: #ff5fa2;
   --pink-text: #ff7db3;

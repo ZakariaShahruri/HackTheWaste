@@ -25,10 +25,12 @@ describe("readableText", () => {
   });
 });
 
-describe("score badge tokens", () => {
-  it.each([":root", ':root[data-theme="dark"]'])("are readable at WCAG AA in %s", (theme) => {
-    for (const { key } of CLEANLINESS_BANDS) {
-      expect(contrast(token(theme, `score-${key}-soft`), token(theme, `score-${key}-text`))).toBeGreaterThanOrEqual(4.5);
+describe("text on its own tint", () => {
+  const tints = [...CLEANLINESS_BANDS.map(({ key }) => `score-${key}`), "amber", "silver", "bronze"];
+
+  it.each([":root", ':root[data-theme="dark"]'])("is readable at WCAG AA in %s", (theme) => {
+    for (const tint of tints) {
+      expect(contrast(token(theme, `${tint}-soft`), token(theme, `${tint}-text`)), tint).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

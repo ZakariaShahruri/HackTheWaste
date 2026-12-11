@@ -1,0 +1,35 @@
+/* The race takes the wide column; on a phone the podium comes first. */
+.clans {
+  display: grid;
+  grid-template: "race podium" auto "race scoring" 1fr / minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.clans-podium {
+  grid-area: podium;
+  padding-bottom: 0;
+}
+
+.clans-race {
+  grid-area: race;
+}
+
+.clans-scoring {
+  grid-area: scoring;
+  align-self: start;
+}
+
+.clans-scoring-text {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.clans-skeleton {
+  height: 320px;
+}
+
+@media (max-width: 900px) {
+  .clans {
+    grid-template: "podium" "race" "scoring" / minmax(0, 1fr);
+  }
+}

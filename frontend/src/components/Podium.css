@@ -1,0 +1,64 @@
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.podium-place {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.podium-place:nth-child(1) {
+  order: 2;
+  --step: 112px;
+  --tint: var(--amber-soft);
+  --ink: var(--amber-text);
+}
+
+.podium-place:nth-child(2) {
+  order: 1;
+  --step: 80px;
+  --tint: var(--silver-soft);
+  --ink: var(--silver-text);
+}
+
+.podium-place:nth-child(3) {
+  order: 3;
+  --step: 56px;
+  --tint: var(--bronze-soft);
+  --ink: var(--bronze-text);
+}
+
+.podium-name {
+  max-width: 100%;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.podium-points {
+  margin: 2px 0 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.podium-step {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--step);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 700;
+  transform-origin: bottom;
+  animation: chart-rise 600ms var(--ease) backwards;
+}
