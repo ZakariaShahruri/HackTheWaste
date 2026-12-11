@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../api/http";
 import LoginPage from "./LoginPage";
@@ -27,6 +27,25 @@ describe("LoginPage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Log in" }));
 
     expect(auth.login).toHaveBeenCalledWith("crew@leuvengo.demo", "cleanleuven");
+  });
+
+  it("goes back to the exact address it was opened from", async () => {
+    auth.login.mockResolvedValue(undefined);
+    const Address = () => {
+      const { pathname, search } = useLocation();
+      return <p>{pathname + search}</p>;
+    };
+    render(
+      <MemoryRouter initialEntries={[{ pathname: "/login", state: { from: { pathname: "/report", search: "?via=browser" } } }]}>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="*" element={<Address />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Fill in" }));
+    await userEvent.click(screen.getByRole("button", { name: "Log in" }));
+    expect(await screen.findByText("/report?via=browser")).toBeInTheDocument();
   });
 
   it("announces a wrong password", async () => {
