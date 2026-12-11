@@ -1,4 +1,4 @@
-import { ClipboardList, GraduationCap, LayoutDashboard, Menu, X, type LucideIcon } from "lucide-react";
+import { ClipboardList, GraduationCap, LayoutDashboard, Menu, Signpost, X, type LucideIcon } from "lucide-react";
 import { Suspense, useEffect, useRef, type MouseEvent } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Brand } from "../components/Brand";
@@ -11,6 +11,7 @@ import "./CityLayout.css";
 
 const PAGES: { to: string; label: string; icon: LucideIcon }[] = [
   { to: "/pro", label: "Overview", icon: LayoutDashboard },
+  { to: "/pro/streets", label: "Streets", icon: Signpost },
   { to: "/pro/operations", label: "Work orders", icon: ClipboardList },
 ];
 

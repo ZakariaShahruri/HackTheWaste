@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api/client";
 import { useApi } from "../hooks/useApi";
@@ -10,13 +10,10 @@ import { LitterTypesChart } from "../components/charts/LitterTypesChart";
 import { PipelineFunnel } from "../components/charts/PipelineFunnel";
 import { PunchCard } from "../components/charts/PunchCard";
 import { StreetBandsRing } from "../components/charts/StreetBandsRing";
-import { ScoreChip } from "../components/ScoreChip";
 import { totalReports } from "../lib/days";
-import { byNeed } from "../lib/scores";
 import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { AsyncContent } from "../components/AsyncContent";
 import { EmptyState } from "../components/States";
-import { FacultySwatch } from "../components/FacultySwatch";
 import { Panel } from "../components/Panel";
 import { SegmentedControl, type Segment } from "../components/SegmentedControl";
 
@@ -39,14 +36,7 @@ export default function ProfessionalDashboard() {
   const hotspots = useApi((signal) => api.activeHotspots(signal), POLL);
   const segments = useApi((signal) => api.segments(signal), POLL);
   const orders = useApi((signal) => api.workOrders(signal), POLL);
-  const [district, setDistrict] = useState<string>("ALL");
   const [mapLayer, setMapLayer] = useState<MapLayer>("live");
-
-  const districts = useMemo(() => {
-    const set = new Set<string>();
-    segments.data?.forEach((s) => s.district && set.add(s.district));
-    return [{ value: "ALL", label: "All districts" }, ...Array.from(set, (d) => ({ value: d, label: d }))];
-  }, [segments.data]);
 
   return (
     <div className="container">
@@ -144,45 +134,6 @@ export default function ProfessionalDashboard() {
           </AsyncContent>
         </Panel>
       </section>
-
-      <Panel
-        className="section"
-        eyebrow="AI cleanliness scores by segment"
-        title="Streets ranked by current need"
-        action={<SegmentedControl label="District" options={districts} value={district} onChange={setDistrict} />}
-      >
-        <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />}>
-          {(list) => (
-            <div className="table-wrap">
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th>Segment</th>
-                    <th>District</th>
-                    <th>Reports (72h)</th>
-                    <th>Held by</th>
-                    <th>AI score</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {list
-                    .filter((s) => district === "ALL" || s.district === district)
-                    .sort(byNeed)
-                    .map((s) => (
-                      <tr key={s.id}>
-                        <td><strong>{s.name}</strong></td>
-                        <td className="muted">{s.district ?? "—"}</td>
-                        <td>{s.recentReportCount ?? 0}</td>
-                        <td><FacultySwatch name={s.facultyName} color={s.facultyColor} /></td>
-                        <td><ScoreChip score={s.aiCleanlinessScore} /></td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </AsyncContent>
-      </Panel>
 
       <Panel
         className="section"

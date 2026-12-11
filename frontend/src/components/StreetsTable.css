@@ -1,0 +1,110 @@
+/* Covers the header cell's padding, so the whole cell sorts. */
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -10px -12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+}
+
+.sort-btn:focus-visible {
+  outline-offset: -2px;
+}
+
+.sort-btn svg {
+  opacity: 0.5;
+}
+
+.sort-btn:hover,
+[aria-sort] .sort-btn {
+  color: var(--text);
+}
+
+[aria-sort] .sort-btn svg {
+  opacity: 1;
+}
+
+.streets-name {
+  font-weight: 600;
+}
+
+/* The header names the unit; only the cards need it next to the number. */
+.streets-sort,
+.streets-unit {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .streets-sort {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .streets-unit {
+    display: inline;
+  }
+
+  .streets-table thead {
+    display: none;
+  }
+
+  .streets-table tbody {
+    display: block;
+  }
+
+  .streets-table tr {
+    display: grid;
+    grid-template:
+      "name score" auto
+      "district score" auto
+      "clan reports" auto / minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .streets-table tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .streets-table td {
+    padding: 0;
+    border: 0;
+    font-size: 13px;
+  }
+
+  .streets-table .streets-name {
+    grid-area: name;
+    font-size: 15px;
+  }
+
+  .streets-district {
+    grid-area: district;
+  }
+
+  .streets-score {
+    grid-area: score;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .streets-clan {
+    grid-area: clan;
+    margin-top: 4px;
+  }
+
+  .streets-reports {
+    grid-area: reports;
+    margin-top: 4px;
+    color: var(--text-2);
+  }
+}
