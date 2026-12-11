@@ -11,7 +11,7 @@ import { StreetBandsRing } from "../components/charts/StreetBandsRing";
 import { Kpi, TrendNote } from "../components/Kpi";
 import { HotspotRow } from "../components/Map/HotspotRow";
 import { Panel } from "../components/Panel";
-import { EmptyState } from "../components/States";
+import { EmptyState, Skeleton } from "../components/States";
 import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { useApi } from "../hooks/useApi";
 import { totalReports } from "../lib/days";
@@ -27,6 +27,8 @@ const ORDERS_SHOWN = 5;
 const noRecentReports = (
   <EmptyState title="No reports in the last 14 days">New reports will show up here.</EmptyState>
 );
+
+const chartLoading = <Skeleton count={1} className="chart-skeleton" />;
 
 export default function OverviewPage() {
   const stats = useApi((signal) => api.stats(signal), POLL);
@@ -46,7 +48,7 @@ export default function OverviewPage() {
         <div>
           <h1 className="page-title">Overview</h1>
           <p className="muted page-subtitle">
-            How clean Leuven is right now
+            Leuven right now
             {stats.lastUpdated && ` · updated ${stats.lastUpdated.toLocaleTimeString("nl-BE")}`}
           </p>
         </div>
@@ -69,7 +71,7 @@ export default function OverviewPage() {
 
       <section className="overview-grid">
         <Panel as="div" className="overview-wide" eyebrow="Last 14 days" title="Reports per day">
-          <AsyncContent state={stats} isEmpty={(s) => totalReports(s.days) === 0} empty={noRecentReports}>
+          <AsyncContent state={stats} isEmpty={(s) => totalReports(s.days) === 0} empty={noRecentReports} loading={chartLoading}>
             {(s) => <DailyReportsChart days={s.days} />}
           </AsyncContent>
         </Panel>
@@ -95,7 +97,7 @@ export default function OverviewPage() {
         </Panel>
 
         <Panel as="div" className="overview-wide" eyebrow="Last 14 days" title="How clean reported spots were">
-          <AsyncContent state={stats} isEmpty={(s) => totalReports(s.days) === 0} empty={noRecentReports}>
+          <AsyncContent state={stats} isEmpty={(s) => totalReports(s.days) === 0} empty={noRecentReports} loading={chartLoading}>
             {(s) => <DailyCleanlinessChart days={s.days} />}
           </AsyncContent>
         </Panel>

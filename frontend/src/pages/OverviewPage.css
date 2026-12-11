@@ -16,6 +16,11 @@
   grid-column: span 2;
 }
 
+/* As tall as a chart with its "View data" line, so nothing moves when it arrives. */
+.chart-skeleton {
+  height: 296px;
+}
+
 @media (max-width: 1279px) {
   .overview-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

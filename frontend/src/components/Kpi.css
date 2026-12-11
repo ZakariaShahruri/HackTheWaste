@@ -93,6 +93,10 @@ a.kpi:hover .kpi-label svg {
     font-size: 28px;
   }
 
+  .kpi-skeleton {
+    height: 71px;
+  }
+
   .kpi-note {
     font-size: 12px;
   }
