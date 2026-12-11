@@ -18,6 +18,11 @@
   margin-left: auto;
 }
 
+.topbar-menu > .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .topbar .menu-toggle {
   display: none;
 }
@@ -93,6 +98,13 @@
 /* Without a clan logo in front of it. */
 .topbar-points > span:first-child {
   padding-left: 6px;
+}
+
+/* Between the folded menu and a full-width bar there's no room for the name. */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .topbar-user {
+    display: none;
+  }
 }
 
 @media (max-width: 960px) {
