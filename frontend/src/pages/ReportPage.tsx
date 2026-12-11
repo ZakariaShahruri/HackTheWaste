@@ -7,10 +7,10 @@ import { isWhatsAppConfigured } from "../lib/whatsapp";
 import "./ReportPage.css";
 
 const STEPS = [
-  { Icon: MapPin, title: "Send your location", desc: "Share a location pin in the chat — just where you're standing." },
-  { Icon: Camera, title: "Send a photo", desc: "Snap the litter. Our AI checks it's a genuine on-site photo." },
-  { Icon: Sparkles, title: "Get an instant score", desc: "Gemini rates the cleanliness 0–100 and tags what it sees, in seconds." },
-  { Icon: Trophy, title: "Score points for your clan", desc: "Text “clan CODE” once, and every report credits your faculty." },
+  { Icon: MapPin, title: "Send your location", desc: "Share a pin in the chat, from where you're standing." },
+  { Icon: Camera, title: "Send a photo", desc: "The AI checks that it's a real photo of the spot." },
+  { Icon: Sparkles, title: "Get a score", desc: "Seconds later you hear how clean it is, from 0 to 100, and what's lying there." },
+  { Icon: Trophy, title: "Score for your clan", desc: "Text “clan CODE” once, and every report after that counts for your clan." },
 ];
 
 type Channel = "whatsapp" | "browser";
@@ -27,14 +27,14 @@ export default function ReportPage() {
 
   return (
     <div className="container report-page">
-      <section className="landing-hero report-hero">
-        <span className="landing-eyebrow">Report litter</span>
-        <h1>{channel === "whatsapp" ? "Report on WhatsApp" : "Report from your browser"}</h1>
-        <p>
-          A location and a photo is all it takes. The AI scores the spot, and three reports in one place send a
-          cleaning crew.
-        </p>
-      </section>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Report litter</h1>
+          <p className="muted page-subtitle">
+            A place and a photo is all it takes. Three reports in one spot send a cleaning crew.
+          </p>
+        </div>
+      </div>
 
       {whatsApp && (
         <SegmentedControl
@@ -42,36 +42,33 @@ export default function ReportPage() {
           options={CHANNELS}
           value={channel}
           onChange={(via) => setParams(via === "browser" ? { via } : {}, { replace: true })}
-          className="report-tabs"
+          className="report-channels"
         />
       )}
 
-      {channel === "whatsapp" ? <WhatsAppSteps /> : <section className="panel"><BrowserReport /></section>}
+      <section className="panel">{channel === "whatsapp" ? <WhatsAppSteps /> : <BrowserReport />}</section>
     </div>
   );
 }
 
 function WhatsAppSteps() {
   return (
-    <>
-      <section className="panel report-whatsapp">
-        <WhatsAppReportCTA variant="full" />
-      </section>
-
-      <section className="section">
+    <div className="report-whatsapp">
+      <WhatsAppReportCTA variant="full" />
+      <div>
         <h2 className="report-how">How it works</h2>
-        <ol className="stack report-how-steps">
+        <ol className="list">
           {STEPS.map((s) => (
-            <li key={s.title} className="panel report-how-step">
-              <s.Icon className="report-how-icon" size={24} aria-hidden />
+            <li key={s.title} className="report-how-step">
+              <s.Icon size={20} aria-hidden />
               <div>
-                <div className="report-how-title">{s.title}</div>
+                <strong>{s.title}</strong>
                 <div className="muted">{s.desc}</div>
               </div>
             </li>
           ))}
         </ol>
-      </section>
-    </>
+      </div>
+    </div>
   );
 }

@@ -37,12 +37,9 @@ export function WhatsAppReportCTA({ variant, message, className }: Props) {
   const qrSize = variant === "full" ? 180 : 96;
 
   return (
-    <div
-      className={className}
-      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}
-    >
+    <div className={["wa-report", className].filter(Boolean).join(" ")}>
       {button}
-      <div style={{ background: "white", padding: 10, borderRadius: 12 }}>
+      <div className="wa-qr">
         <QRCodeSVG value={href} size={qrSize} title="QR code that opens our WhatsApp chat" />
       </div>
       {variant === "full" && WHATSAPP_JOIN_CODE && (

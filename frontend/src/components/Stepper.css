@@ -1,0 +1,77 @@
+.stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A line runs from each step to the next. */
+.stepper li {
+  position: relative;
+  flex: 1;
+}
+
+.stepper li + li::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: calc(50% + 20px);
+  left: calc(-50% + 20px);
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.stepper li[data-done] + li::before {
+  background: var(--primary);
+}
+
+.stepper button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stepper button:disabled {
+  cursor: default;
+}
+
+.stepper-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.stepper [aria-current] button {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stepper [aria-current] .stepper-mark {
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.stepper [data-done] .stepper-mark {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.stepper [data-done] button:hover {
+  color: var(--text);
+}

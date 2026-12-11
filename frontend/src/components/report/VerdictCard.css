@@ -1,18 +1,33 @@
 .verdict {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  gap: 20px;
+  gap: 24px;
   align-items: start;
 }
 
 .verdict-photo {
   width: 100%;
+  max-height: 420px;
+  object-fit: cover;
   border-radius: var(--r-md);
   display: block;
 }
 
-.verdict-score {
-  margin-top: 8px;
+.verdict-title {
+  margin-bottom: 12px;
+  font-size: 20px;
+  /* Clear of the sticky top bar. */
+  scroll-margin-top: 80px;
+}
+
+/* Focused by script to announce the result; it isn't a control. */
+.verdict-title:focus {
+  outline: none;
+}
+
+.verdict-unscored {
+  margin: 0;
+  font-weight: 600;
   font-size: 18px;
 }
 
@@ -22,18 +37,44 @@
 }
 
 .verdict-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+.verdict-points p {
+  margin: 0;
+}
+
+.verdict-clan {
   margin: 12px 0 0;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--amber-text);
 }
 
 .verdict-actions {
+  display: flex;
   flex-wrap: wrap;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 20px;
 }
 
+/* The verdict is what they're waiting for, so on a phone it goes above their own photo. */
 @media (max-width: 760px) {
   .verdict {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .verdict-photo {
+    order: 1;
+    max-height: 240px;
+  }
 }

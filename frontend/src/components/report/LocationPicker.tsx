@@ -1,15 +1,15 @@
 import { LocateFixed } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CircleMarker, useMap, useMapEvents } from "react-leaflet";
-import type { LatLngTuple } from "leaflet";
+import type { Spot } from "../../lib/spot";
 import { MapBase } from "../Map/MapBase";
 import { isInLeuven } from "../Map/leuvenMap";
 import { Button } from "../Button";
 import "./LocationPicker.css";
 
 interface Props {
-  value: LatLngTuple | null;
-  onChange: (spot: LatLngTuple) => void;
+  value: Spot | null;
+  onChange: (spot: Spot) => void;
 }
 
 const OUTSIDE = "That's outside Leuven. Leuven Go only covers the city, so pick a spot on the map.";
@@ -78,7 +78,7 @@ function PickOnClick({ onPick }: { onPick: (lat: number, lng: number) => void })
 }
 
 /** Brings a located spot into view; a spot tapped on the map already is. */
-function ShowSpot({ spot }: { spot: LatLngTuple }) {
+function ShowSpot({ spot }: { spot: Spot }) {
   const map = useMap();
   useEffect(() => {
     if (!map.getBounds().contains(spot)) map.setView(spot, Math.max(map.getZoom(), 16));

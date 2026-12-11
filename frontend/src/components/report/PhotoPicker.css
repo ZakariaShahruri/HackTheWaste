@@ -1,0 +1,83 @@
+.photo-drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.photo-drop:hover {
+  border-color: var(--primary-text);
+}
+
+.photo-drop:focus-within,
+.photo-library:focus-within {
+  outline: 2px solid var(--primary-text);
+  outline-offset: 2px;
+}
+
+.photo-drop input,
+.photo-library input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.photo-drop-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo-drop.has-photo {
+  border-style: solid;
+}
+
+.photo-drop img {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+}
+
+.has-photo .photo-drop-cta {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 14px;
+}
+
+/* On a computer both would open the same file picker. */
+.photo-library {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .photo-library {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    border-radius: var(--r-md);
+    color: var(--primary-text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

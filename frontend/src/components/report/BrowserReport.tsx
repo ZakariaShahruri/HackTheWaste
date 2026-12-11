@@ -1,22 +1,29 @@
-import { Camera } from "lucide-react";
-import { useState, type FormEvent } from "react";
-import { Link } from "react-router";
-import type { LatLngTuple } from "leaflet";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link, useLocation } from "react-router";
 import { api } from "../../api/client";
 import type { DemoReportResult } from "../../api/types";
 import { useAuth } from "../../context/auth";
 import { useApi } from "../../hooks/useApi";
+import { useClan } from "../../hooks/useClan";
 import { useLocalPhoto } from "../../hooks/useLocalPhoto";
 import { shrinkPhoto } from "../../lib/photos";
 import { reportErrorMessage } from "../../lib/reportErrors";
-import { LocationPicker } from "./LocationPicker";
-import { VerdictCard } from "./VerdictCard";
+import type { Spot } from "../../lib/spot";
 import { Button } from "../Button";
-import { Select } from "../Field";
+import { ClanPills } from "../ClanPills";
+import { Stepper } from "../Stepper";
+import { LocationPicker } from "./LocationPicker";
+import { PhotoPicker } from "./PhotoPicker";
+import { VerdictCard } from "./VerdictCard";
 import "./BrowserReport.css";
+
+const STEPS = ["Place", "Photo", "Clan"];
+const QUESTIONS = ["Where is it?", "What does it look like?", "Who gets the points?"];
+const LAST = STEPS.length - 1;
 
 interface Filed {
   result: DemoReportResult;
+  spot: Spot;
   earnedPoints?: number;
 }
 
@@ -26,16 +33,42 @@ interface Filed {
  */
 export function BrowserReport() {
   const { user, setPoints } = useAuth();
+  const location = useLocation();
   const faculties = useApi((signal) => api.faculties(signal));
-  const [spot, setSpot] = useState<LatLngTuple | null>(null);
+  const { clan: ownClan } = useClan();
+  const [step, setStep] = useState(0);
+  const [spot, setSpot] = useState<Spot | null>(null);
   const [photo, setPhoto] = useLocalPhoto();
-  const [clan, setClan] = useState(user?.facultyShortCode ?? "");
+  const [clan, setClan] = useState(ownClan);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [filed, setFiled] = useState<Filed | null>(null);
 
+  // Each step replaces the one before, so focus moves along to its question.
+  const question = useRef<HTMLHeadingElement>(null);
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    question.current?.focus();
+  }, [step]);
+
+  const done = !spot ? 0 : !photo ? 1 : LAST;
+  // Without a clan in the report, the backend credits the account's own.
+  const accountClan = user?.facultyShortCode;
+  const clanName = faculties.data?.find((f) => f.shortCode === clan)?.name ?? clan;
+
+  const goTo = (next: number) => {
+    setError(null);
+    setStep(next);
+  };
+
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (step < LAST) {
+      if (step < done) goTo(step + 1);
+      return;
+    }
     if (!spot || !photo) return;
     setSending(true);
     setError(null);
@@ -44,9 +77,9 @@ export function BrowserReport() {
         photo: await shrinkPhoto(photo.file),
         lat: spot[0],
         lng: spot[1],
-        clan: clan || undefined,
+        clan,
       });
-      setFiled({ result, earnedPoints: await refreshPoints() });
+      setFiled({ result, spot, earnedPoints: await refreshPoints() });
     } catch (err) {
       setError(reportErrorMessage(err));
     } finally {
@@ -70,56 +103,35 @@ export function BrowserReport() {
     setFiled(null);
     setPhoto(null);
     setSpot(null);
+    setStep(0);
   };
 
-  if (filed) return <VerdictCard result={filed.result} earnedPoints={filed.earnedPoints} onAnother={reset} />;
+  if (filed) return <VerdictCard {...filed} clan={clanName} onAnother={reset} />;
 
   return (
     <form className="browser-report" onSubmit={(e) => void submit(e)}>
-      <ol className="report-steps">
-        <li>
-          <h2 className="report-step-title">Where is it?</h2>
-          <LocationPicker value={spot} onChange={setSpot} />
-        </li>
+      <Stepper steps={STEPS} current={step} done={done} onGoTo={goTo} />
 
-        <li>
-          <h2 className="report-step-title">Snap the litter</h2>
-          <label className={`photo-drop${photo ? " has-photo" : ""}`}>
-            <input
-              type="file"
-              name="photo"
-              accept="image/*"
-              capture="environment"
-              onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
-            />
-            {photo ? (
-              <img src={photo.url} alt="The photo you picked" />
-            ) : (
-              <span className="photo-drop-cta"><Camera size={20} aria-hidden /> Take a photo or choose one</span>
-            )}
-          </label>
-        </li>
+      <h2 className="report-question" ref={question} tabIndex={-1}>
+        {QUESTIONS[step]}
+      </h2>
 
-        <li>
-          <h2 className="report-step-title">
-            Score for a clan <span className="muted">(optional)</span>
-          </h2>
-          <Select name="clan" aria-label="Clan" className="clan-select" value={clan} onChange={(e) => setClan(e.target.value)}>
-            <option value="">No clan</option>
-            {(faculties.data ?? []).map((f) => (
-              <option key={f.id} value={f.shortCode}>
-                {f.name === f.shortCode ? f.name : `${f.name} (${f.shortCode})`}
-              </option>
-            ))}
-          </Select>
-          {!user && (
-            <p className="muted report-hint">
-              <Link to="/login" state={{ from: { pathname: "/report" } }}>Log in</Link> to earn points you can spend on
-              rewards.
-            </p>
-          )}
-        </li>
-      </ol>
+      {step === 0 && <LocationPicker value={spot} onChange={setSpot} />}
+      {step === 1 && <PhotoPicker photo={photo} onPick={setPhoto} />}
+      {step === LAST && (
+        <>
+          <p className="report-choice" role="status">
+            {clanName ? `The points go to ${clanName}.` : "No clan gets the points."}
+          </p>
+          <ClanPills
+            label="Clan"
+            faculties={faculties.error ? [] : faculties.data}
+            selected={clan}
+            onSelect={(code) => setClan(code ?? accountClan)}
+            noneLabel={accountClan ? undefined : "No clan"}
+          />
+        </>
+      )}
 
       {error && (
         <div role="alert" className="form-error">
@@ -127,11 +139,22 @@ export function BrowserReport() {
         </div>
       )}
 
-      <Button type="submit" className="report-submit" loading={sending} disabled={!spot || !photo}>
-        {sending ? "Checking your photo…" : "Send report"}
-      </Button>
-      {(!spot || !photo) && (
-        <p className="muted report-hint">{!spot ? "Pick a spot on the map first." : "Add a photo to send the report."}</p>
+      <div className="report-actions">
+        {step > 0 && (
+          <Button variant="secondary" disabled={sending} onClick={() => goTo(step - 1)}>
+            Back
+          </Button>
+        )}
+        <Button type="submit" className="report-next" loading={sending} disabled={step < LAST && step >= done}>
+          {step < LAST ? "Continue" : sending ? "Checking your photo…" : "Send report"}
+        </Button>
+      </div>
+
+      {/* Only before anything is filled in: leaving to log in starts the form over. */}
+      {step === 0 && !user && (
+        <p className="muted report-hint">
+          <Link to="/login" state={{ from: location }}>Log in first</Link> to earn points of your own.
+        </p>
       )}
     </form>
   );

@@ -331,3 +331,9 @@
   height: clamp(260px, 45vh, 380px);
   cursor: crosshair;
 }
+
+@media (max-width: 760px) {
+  .location-picker .map-shell {
+    height: clamp(220px, 34vh, 380px);
+  }
+}
