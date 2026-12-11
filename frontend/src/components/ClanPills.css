@@ -26,6 +26,7 @@
 
 .clan-pill-none.active {
   background: var(--text);
+  color: var(--bg);
 }
 
 .form-grid .clan-pills {
