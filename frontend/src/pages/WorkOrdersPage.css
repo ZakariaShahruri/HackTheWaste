@@ -1,0 +1,65 @@
+.work-orders {
+  margin-top: 0;
+}
+
+/* Takes the focus when a finished job leaves the list; it isn't a control. */
+.work-order-queue:focus {
+  outline: none;
+}
+
+.work-order {
+  padding: 16px 0;
+}
+
+.work-order:first-child {
+  padding-top: 0;
+}
+
+.work-order:last-child {
+  padding-bottom: 0;
+}
+
+.work-order-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.work-order-head h3 {
+  margin-right: auto;
+  font-size: 16px;
+}
+
+.work-order p {
+  margin: 4px 0 0;
+}
+
+.work-order-summary {
+  font-size: 14px;
+}
+
+.work-order-meta {
+  font-size: 13px;
+}
+
+.work-order-actions {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* The map stays in view while the crew works down the list. */
+@media (min-width: 901px) {
+  .work-order-map {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+/* Full-size targets for a crew on a phone, possibly with gloves on. */
+@media (max-width: 760px) {
+  .work-order-actions .btn {
+    flex: 1;
+    min-height: 44px;
+  }
+}

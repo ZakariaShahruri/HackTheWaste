@@ -171,11 +171,6 @@
   align-self: start;
 }
 
-.split-even {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  margin-top: 0;
-}
-
 .panel-title {
   margin: 4px 0 0;
   font-size: 20px;
@@ -448,10 +443,9 @@ button.list-row:hover {
 }
 
 @media (max-width: 900px) {
-  .split,
-    .split-even {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 760px) {
   .container {

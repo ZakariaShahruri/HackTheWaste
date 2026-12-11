@@ -14,7 +14,7 @@ const MapPage = lazy(() => import("./pages/MapPage"));
 const StreetsPage = lazy(() => import("./pages/StreetsPage"));
 const StudentDashboard = lazy(() => import("./pages/StudentDashboard"));
 const MarketplacePage = lazy(() => import("./pages/MarketplacePage"));
-const OperationsPage = lazy(() => import("./pages/OperationsPage"));
+const WorkOrdersPage = lazy(() => import("./pages/WorkOrdersPage"));
 const LeaderboardPage = lazy(() => import("./pages/LeaderboardPage"));
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const SignupPage = lazy(() => import("./pages/SignupPage"));
@@ -42,7 +42,7 @@ export default function App() {
             <Route index element={<OverviewPage />} />
             <Route path="map" element={<MapPage />} />
             <Route path="streets" element={<StreetsPage />} />
-            <Route path="operations" element={<OperationsPage />} />
+            <Route path="operations" element={<WorkOrdersPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
