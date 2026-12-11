@@ -1,22 +1,25 @@
 import { Menu, X } from "lucide-react";
-import { useState, type MouseEvent } from "react";
-import { NavLink, useLocation, useNavigate } from "react-router";
+import { useState, type MouseEvent, type ReactNode } from "react";
+import { Link, NavLink, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
 import { ThemeToggle } from "./ThemeToggle";
 import { Brand } from "./Brand";
 import { Button } from "./Button";
+import { ClanLogo } from "./ClanLogo";
 import "./TopBar.css";
 
-// Visitors who haven't picked a side yet get links to both; every other page is a student page.
-const BEFORE_CHOOSING = ["/", "/login", "/signup"];
+interface Props {
+  pages: { to: string; label: string }[];
+  /** Another link after the pages, e.g. to the other side of the app. */
+  children?: ReactNode;
+}
 
-export function TopBar() {
-  const { pathname } = useLocation();
+export function TopBar({ pages, children }: Props) {
   const [open, setOpen] = useState(false);
 
   // On small screens the links live in a drop-down; following one closes it.
   const closeOnLink = (e: MouseEvent) => {
-    if ((e.target as HTMLElement).closest("a, button")) setOpen(false);
+    if ((e.target as HTMLElement).closest("a")) setOpen(false);
   };
 
   return (
@@ -36,27 +39,16 @@ export function TopBar() {
 
       <div id="topbar-menu" className="topbar-menu" onClick={closeOnLink}>
         <nav className="nav" aria-label="Main">
-          {BEFORE_CHOOSING.includes(pathname) ? (
-            <>
-              <NavLink to="/pro">For city teams</NavLink>
-              <NavLink to="/student">For students</NavLink>
-              <NavLink to="/feed">Feed</NavLink>
-              <NavLink to="/report">Report</NavLink>
-            </>
-          ) : (
-            <>
-              <NavLink to="/student" end>Map</NavLink>
-              <NavLink to="/student/leaderboard">Clans</NavLink>
-              <NavLink to="/market">Rewards</NavLink>
-              <NavLink to="/feed">Feed</NavLink>
-              <NavLink to="/report">Report</NavLink>
-              <NavLink to="/pro" className="btn btn-secondary btn-sm">City view</NavLink>
-            </>
-          )}
+          {pages.map(({ to, label }) => (
+            <NavLink key={to} to={to} end>{label}</NavLink>
+          ))}
         </nav>
+        {children}
         <ThemeToggle />
         <AuthArea />
       </div>
+
+      <Points />
     </header>
   );
 }
@@ -76,14 +68,24 @@ function AuthArea() {
 
   return (
     <div className="topbar-auth">
-      <span className="topbar-user">
-        {user.facultyShortCode ? `${user.facultyShortCode} · ` : ""}
-        {user.email.split("@")[0]}
-      </span>
-      <span className="topbar-points">{user.points} pts</span>
+      <span className="topbar-user" title={user.email}>{user.email.split("@")[0]}</span>
       <Button variant="secondary" size="sm" onClick={() => void logout().then(() => navigate("/"))}>
         Log out
       </Button>
     </div>
+  );
+}
+
+/** The clan and balance of whoever is logged in. Stays in the bar when the rest folds into the menu. */
+function Points() {
+  const { user } = useAuth();
+  if (!user) return null;
+  return (
+    <Link to="/market" className="topbar-points" title="Spend your points">
+      {user.facultyShortCode && <ClanLogo code={user.facultyShortCode} size={24} />}
+      <span>
+        <span className="num">{user.points}</span> pts
+      </span>
+    </Link>
   );
 }

@@ -1,0 +1,6 @@
+/* Where TopBar.css folds the links into its menu, the tab bar takes them over. */
+@media (max-width: 960px) {
+  .student-shell .nav {
+    display: none;
+  }
+}

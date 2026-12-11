@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { readableText } from "../lib/colors";
+import { filled } from "../lib/colors";
 import "./ClanLogo.css";
 
 // Every logo in assets/clans, keyed by clan code. no-inline keeps them out of the JS bundle.
@@ -11,8 +11,8 @@ const LOGOS: Record<string, string> = Object.fromEntries(
 
 interface Props {
   code: string;
-  /** The clan colour, used for the monogram when there is no logo. */
-  color: string;
+  /** The clan colour, used for the monogram when there is no logo; grey if it isn't known. */
+  color?: string;
   size?: number;
 }
 
@@ -30,7 +30,7 @@ export function ClanLogo({ code, color, size = 24 }: Props) {
     );
   }
   return (
-    <span className="clan-logo clan-monogram" aria-hidden style={{ ...sized, background: color, color: readableText(color) }}>
+    <span className="clan-logo clan-monogram" aria-hidden style={color ? { ...sized, ...filled(color) } : sized}>
       {code}
     </span>
   );

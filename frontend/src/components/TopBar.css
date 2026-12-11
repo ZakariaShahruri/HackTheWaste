@@ -1,7 +1,7 @@
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   padding: 14px 28px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -13,8 +13,9 @@
 .topbar-menu {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
   min-width: 0;
+  margin-left: auto;
 }
 
 .topbar .menu-toggle {
@@ -27,8 +28,7 @@
   align-items: center;
 }
 
-.nav a,
-.nav button {
+.nav a {
   padding: 8px 12px;
   border-radius: var(--r-md);
   font-weight: 500;
@@ -48,13 +48,6 @@
 .nav a.active {
   color: var(--primary-text);
 }
-
-.nav .btn-primary,
-.nav .btn-primary:hover { color: var(--on-primary); background: var(--primary-hover); }
-
-.nav .btn-primary { background: var(--primary); }
-
-.nav .btn-secondary { color: var(--text); }
 
 /* topbar auth area */
 .topbar-auth {
@@ -83,56 +76,81 @@
 }
 
 .topbar-points {
-  font-variant-numeric: tabular-nums;
-  padding: 2px 8px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px 0 4px;
   white-space: nowrap;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   background: var(--amber-soft);
   color: var(--amber-text);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
+}
+
+/* Without a clan logo in front of it. */
+.topbar-points > span:first-child {
+  padding-left: 6px;
 }
 
 @media (max-width: 960px) {
   .topbar {
-      flex-wrap: wrap;
-      padding: 10px 16px;
-    }
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
 
+  /* Brand, points, menu button; the opened menu goes on its own line under them. */
   .topbar .menu-toggle {
-      display: grid;
-    }
+    display: grid;
+    order: 2;
+  }
+
+  .topbar .brand {
+    margin-right: auto;
+  }
+
+  .topbar-points {
+    order: 1;
+    min-height: 40px;
+  }
 
   .topbar-menu {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
-      padding-top: 12px;
-    }
+    display: none;
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 4px 0;
+  }
 
   .topbar.open .topbar-menu {
-      display: flex;
-    }
+    display: flex;
+  }
 
   .nav {
-      flex-direction: column;
-      align-items: stretch;
-    }
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-  .nav a,
-    .nav button {
-      border-radius: var(--r-md);
-      padding: 10px 12px;
-      font-size: 15px;
-    }
+  .nav a {
+    padding: 10px 12px;
+    font-size: 15px;
+  }
 
   .topbar-auth {
-      flex-wrap: wrap;
-      border-left: 0;
-      padding-left: 0;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
+    justify-content: space-between;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .topbar-auth .btn {
+    flex: 1;
+  }
+
+  .topbar-user ~ .btn {
+    flex: none;
+  }
 }

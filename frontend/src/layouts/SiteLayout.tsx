@@ -1,20 +1,21 @@
 import { Suspense } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Outlet } from "react-router";
 import { PageSkeleton } from "../components/PageSkeleton";
 import { ServerWakeNotice } from "../components/ServerWakeNotice";
 import { TopBar } from "../components/TopBar";
-import { WhatsAppFloatingButton } from "../components/WhatsAppFloatingButton";
 
-// Landing and the report page have their own WhatsApp button; login and signup are forms.
-const HIDE_FLOATING_WHATSAPP = ["/", "/report", "/login", "/signup"];
+const PAGES = [
+  { to: "/pro", label: "For city teams" },
+  { to: "/student", label: "For students" },
+  { to: "/feed", label: "Feed" },
+  { to: "/report", label: "Report" },
+];
 
-/** The landing page, the student pages and the account forms: a top bar and a footer. */
+/** The landing page and the account forms, for visitors who haven't picked a side yet. */
 export function SiteLayout() {
-  const { pathname } = useLocation();
   return (
     <div className="app-shell">
-      <TopBar />
-      {!HIDE_FLOATING_WHATSAPP.includes(pathname) && <WhatsAppFloatingButton />}
+      <TopBar pages={PAGES} />
       <ServerWakeNotice />
       <main>
         <Suspense fallback={<PageSkeleton />}>

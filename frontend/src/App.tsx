@@ -6,6 +6,7 @@ import { ToastProvider } from "./context/ToastContext";
 import { useScrollToTop } from "./hooks/useScrollToTop";
 import { CityLayout } from "./layouts/CityLayout";
 import { SiteLayout } from "./layouts/SiteLayout";
+import { StudentLayout } from "./layouts/StudentLayout";
 
 // Every page but the landing page loads on demand, so a first visit doesn't
 // download Leaflet and the dashboards.
@@ -30,13 +31,15 @@ export default function App() {
         <Routes>
           <Route element={<SiteLayout />}>
             <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<SignupPage />} />
+          </Route>
+          <Route element={<StudentLayout />}>
             <Route path="/student" element={<StudentDashboard />} />
             <Route path="/student/leaderboard" element={<LeaderboardPage />} />
             <Route path="/market" element={<MarketplacePage />} />
             <Route path="/feed" element={<FeedPage />} />
             <Route path="/report" element={<ReportPage />} />
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/signup" element={<SignupPage />} />
           </Route>
           <Route path="/pro" element={<CityLayout />}>
             <Route index element={<OverviewPage />} />

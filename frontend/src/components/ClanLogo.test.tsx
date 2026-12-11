@@ -19,4 +19,12 @@ describe("ClanLogo", () => {
     expect(monogram).toHaveStyle({ background: "#0f172a", color: "#ffffff" });
     expect(container.querySelector("img")).toBeNull();
   });
+
+  it("keeps the theme's own colours for the code when the clan colour isn't known", () => {
+    const { container } = render(<ClanLogo code="PED" />);
+
+    const monogram = container.querySelector<HTMLElement>(".clan-monogram");
+    expect(monogram).toHaveTextContent("PED");
+    expect(monogram!.style.background).toBe("");
+  });
 });

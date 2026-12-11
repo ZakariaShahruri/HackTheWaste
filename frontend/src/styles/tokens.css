@@ -76,6 +76,9 @@
   --r-md: 6px;
   --r-lg: 10px;
 
+  /* Kept free at the bottom of the screen: the phone's home bar, and the tab bar where there is one (TabBar.css). */
+  --bottom-inset: env(safe-area-inset-bottom, 0px);
+
   --dur-fast: 120ms;
   --dur: 200ms;
   --dur-slow: 320ms;

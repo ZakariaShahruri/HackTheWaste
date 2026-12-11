@@ -2,7 +2,7 @@
 .toast-region {
   position: fixed;
   right: 20px;
-  bottom: 92px;
+  bottom: calc(92px + var(--bottom-inset));
   z-index: 1100;
   width: min(380px, calc(100% - 32px));
   pointer-events: none;
@@ -88,6 +88,6 @@
 @media (max-width: 760px) {
   .toast-region {
     right: 16px;
-    bottom: 76px;
+    bottom: calc(76px + var(--bottom-inset));
   }
 }

@@ -172,7 +172,7 @@
     flex-direction: column;
     gap: 24px;
     min-height: 100%;
-    padding: 10px 16px 16px;
+    padding: 10px 16px calc(16px + var(--bottom-inset));
   }
 
   .city-drawer-head {
