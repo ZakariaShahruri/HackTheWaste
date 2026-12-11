@@ -1,10 +1,7 @@
 import { useState } from "react";
 import type { HotspotDto } from "../../api/types";
-import { hotspotName } from "../../lib/hotspots";
-import { timeAgo } from "../../lib/time";
 import { Button } from "../Button";
-import { ScoreChip } from "../ScoreChip";
-import { StatusBadge } from "../StatusBadge";
+import { HotspotRow } from "./HotspotRow";
 
 const SHOWN_FIRST = 8;
 
@@ -13,18 +10,11 @@ export function HotspotList({ hotspots, onSelect }: { hotspots: HotspotDto[]; on
   const [all, setAll] = useState(false);
   return (
     <>
-      <ul className="hotspot-list">
+      <ul className="list">
         {(all ? hotspots : hotspots.slice(0, SHOWN_FIRST)).map((h) => (
           <li key={h.id}>
-            <button type="button" className="hotspot-row" onClick={() => onSelect(h.id)}>
-              <span className="hotspot-row-text">
-                <strong>{hotspotName(h)}</strong>
-                <span className="muted">
-                  {h.reportCount} {h.reportCount === 1 ? "report" : "reports"} · updated {timeAgo(h.lastUpdatedAt)}
-                </span>
-              </span>
-              <StatusBadge status={h.status} />
-              <ScoreChip score={h.cleanliness} />
+            <button type="button" className="list-row" onClick={() => onSelect(h.id)}>
+              <HotspotRow hotspot={h} />
             </button>
           </li>
         ))}

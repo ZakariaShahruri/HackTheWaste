@@ -6,7 +6,7 @@ import { DayAxis, ValueAxis } from "./axes";
 import { MARGIN, dayAt, dayX } from "./dayScale";
 import { smoothPath, ticks } from "./geometry";
 
-const HEIGHT = 220;
+const HEIGHT = 264;
 const BASELINE = HEIGHT - MARGIN.bottom;
 
 const plural = (reports: number) => (reports === 1 ? "report" : "reports");

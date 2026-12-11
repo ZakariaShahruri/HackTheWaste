@@ -7,7 +7,7 @@ import { DayAxis, ValueAxis } from "./axes";
 import { MARGIN, dayAt, dayX } from "./dayScale";
 import { runs, straightPath } from "./geometry";
 
-const HEIGHT = 220;
+const HEIGHT = 264;
 const BASELINE = HEIGHT - MARGIN.bottom;
 const BOUNDARIES = [0, ...CLEANLINESS_BANDS.map((band) => band.min).filter((min) => min > 0), 100];
 /** Room for the band names beside the plot; on a narrow one the tooltip names the band instead. */

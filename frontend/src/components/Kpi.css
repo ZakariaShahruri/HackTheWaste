@@ -1,0 +1,99 @@
+/* Label, number and note share their rows with the tiles next to it, so the numbers line up when a label wraps. */
+.kpi {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 4px;
+  padding: 16px 20px;
+}
+
+a.kpi {
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+a.kpi:hover {
+  border-color: var(--border-strong);
+}
+
+.kpi-label {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.kpi-label svg {
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+a.kpi:hover .kpi-label svg {
+  transform: translateX(2px);
+  color: var(--primary-text);
+}
+
+.kpi-value {
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.kpi-unit {
+  margin-left: 2px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+
+.kpi-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 20px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.kpi-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.kpi-good {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.kpi-bad {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.kpi-skeleton {
+  grid-row: span 2;
+  height: 67px;
+}
+
+@media (max-width: 760px) {
+  .kpi {
+    padding: 12px 14px;
+  }
+
+  .kpi-label {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .kpi-value {
+    font-size: 28px;
+  }
+
+  .kpi-note {
+    font-size: 12px;
+  }
+}

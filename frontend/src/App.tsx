@@ -9,7 +9,7 @@ import { SiteLayout } from "./layouts/SiteLayout";
 
 // Every page but the landing page loads on demand, so a first visit doesn't
 // download Leaflet and the dashboards.
-const ProfessionalDashboard = lazy(() => import("./pages/ProfessionalDashboard"));
+const OverviewPage = lazy(() => import("./pages/OverviewPage"));
 const MapPage = lazy(() => import("./pages/MapPage"));
 const StreetsPage = lazy(() => import("./pages/StreetsPage"));
 const StudentDashboard = lazy(() => import("./pages/StudentDashboard"));
@@ -39,7 +39,7 @@ export default function App() {
             <Route path="/signup" element={<SignupPage />} />
           </Route>
           <Route path="/pro" element={<CityLayout />}>
-            <Route index element={<ProfessionalDashboard />} />
+            <Route index element={<OverviewPage />} />
             <Route path="map" element={<MapPage />} />
             <Route path="streets" element={<StreetsPage />} />
             <Route path="operations" element={<OperationsPage />} />

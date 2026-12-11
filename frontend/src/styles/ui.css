@@ -176,23 +176,6 @@
   margin-top: 0;
 }
 
-.chart-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.chart-grid-wide {
-  grid-column: 1 / -1;
-}
-
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-}
-
 .panel-title {
   margin: 4px 0 0;
   font-size: 20px;
@@ -233,19 +216,6 @@
   letter-spacing: 0.06em;
 }
 
-.kpi-value {
-  font-variant-numeric: tabular-nums;
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.kpi-sub {
-  font-size: 13px;
-  color: var(--text-2);
-  margin-top: 4px;
-}
-
 .muted {
   color: var(--text-2);
 }
@@ -265,6 +235,47 @@
 
 .stack > * + * {
   margin-top: 12px;
+}
+
+/* Rows between dividers. A row that opens something is a button or a link. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li + li {
+  border-top: 1px solid var(--border);
+}
+
+/* Wider than the text, so the hover tint has room around it. */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  text-align: left;
+}
+
+a.list-row:hover,
+button.list-row:hover {
+  background: var(--surface-2);
+}
+
+.list-row-text {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.list-row-text .muted {
+  font-size: 12px;
 }
 
 /* table */
@@ -441,10 +452,6 @@
     .split-even {
       grid-template-columns: minmax(0, 1fr);
     }
-
-  .chart-grid-2 {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 @media (max-width: 760px) {
   .container {
@@ -458,14 +465,5 @@
 
   .panel {
       padding: 16px;
-    }
-
-  .kpi-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-  .kpi-value {
-      font-size: 26px;
     }
 }

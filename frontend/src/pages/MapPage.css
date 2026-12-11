@@ -52,45 +52,6 @@
 }
 
 /* live hotspots */
-.hotspot-list {
-  margin: 8px 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hotspot-list li + li {
-  border-top: 1px solid var(--border);
-}
-
-/* Wider than the text, so the hover tint has room around it. */
-.hotspot-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: calc(100% + 16px);
-  margin: 0 -8px;
-  padding: 10px 8px;
-  border: 0;
-  border-radius: var(--r-md);
-  background: none;
-  text-align: left;
-}
-
-.hotspot-row:hover {
-  background: var(--surface-2);
-}
-
-.hotspot-row-text {
-  flex: 1;
-  display: grid;
-  min-width: 0;
-  font-size: 14px;
-}
-
-.hotspot-row-text .muted {
-  font-size: 12px;
-}
-
 .report-times {
   margin-top: 20px;
   padding-top: 20px;
