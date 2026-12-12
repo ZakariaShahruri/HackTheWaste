@@ -19,6 +19,7 @@ export function ServerWakeNotice() {
               about 20 seconds.
             </div>
           </div>
+          <span className="wake-progress" aria-hidden />
         </div>
       )}
     </div>
