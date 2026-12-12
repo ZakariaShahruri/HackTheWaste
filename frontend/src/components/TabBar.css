@@ -38,12 +38,13 @@
   }
 
   .tab-icon {
+    position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
     width: 48px;
     height: 28px;
     border-radius: var(--r-lg);
-    transition: background var(--dur-fast) var(--ease);
   }
 
   .tab.active {
@@ -51,8 +52,15 @@
     font-weight: 600;
   }
 
-  .tab.active .tab-icon {
+  /* The pill grows out from the icon, so the eye follows the move to the new tab. */
+  .tab:not(.tab-emphasis).active .tab-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
     background: var(--primary-soft);
+    animation: tab-pill var(--dur) var(--ease);
   }
 
   .tab-emphasis .tab-icon,
@@ -68,5 +76,12 @@
 
   .tab-emphasis.active {
     color: var(--text);
+  }
+}
+
+@keyframes tab-pill {
+  from {
+    opacity: 0;
+    transform: scaleX(0.5);
   }
 }

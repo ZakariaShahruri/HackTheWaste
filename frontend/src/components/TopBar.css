@@ -139,6 +139,7 @@
 
   .topbar.open .topbar-menu {
     display: flex;
+    animation: menu-in var(--dur) var(--ease);
   }
 
   .nav {
@@ -164,5 +165,12 @@
 
   .topbar-user ~ .btn {
     flex: none;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
   }
 }

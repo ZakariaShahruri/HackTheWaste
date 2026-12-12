@@ -157,13 +157,23 @@
     transform: none;
   }
 
+  /* The backdrop fades with the slide, both ways; overlay keeps it on screen while it fades out. */
   .city-drawer::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition: background var(--dur) var(--ease), overlay var(--dur) allow-discrete, display var(--dur) allow-discrete;
+  }
+
+  .city-drawer[open]::backdrop {
     background: rgb(0 0 0 / 0.45);
   }
 
   @starting-style {
     .city-drawer[open] {
       transform: translateX(100%);
+    }
+
+    .city-drawer[open]::backdrop {
+      background: rgb(0 0 0 / 0);
     }
   }
 
