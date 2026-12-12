@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { SUCCESS_TOAST_MS } from "../components/Toast";
+import { SUCCESS_TOAST_MS, TOAST_EXIT_MS } from "../components/Toast";
 import { useToast, type ToastOptions } from "./toast";
 import { ToastProvider } from "./ToastContext";
 
@@ -55,5 +55,21 @@ describe("toasts", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
     expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+  });
+
+  it("fades a dismissed toast out before removing it", () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    try {
+      renderWith(failed);
+      fireEvent.click(screen.getByRole("button", { name: failed.title }));
+      fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+
+      expect(screen.getByRole("alert").firstElementChild).toHaveClass("toast-leaving");
+
+      act(() => vi.advanceTimersByTime(TOAST_EXIT_MS));
+      expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
