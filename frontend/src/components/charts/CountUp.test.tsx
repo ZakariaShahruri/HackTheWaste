@@ -40,6 +40,20 @@ describe("CountUp", () => {
     expect(shown()).toBe(110);
   });
 
+  it("starts at a figure that is already known and counts only its changes", () => {
+    const known = (value: number) => <CountUp value={value} duration={500} fromZero={false} />;
+    const { container, rerender } = render(known(57));
+    const shown = () => Number(container.querySelector("[aria-hidden]")!.textContent);
+    expect(shown()).toBe(57);
+
+    rerender(known(117));
+    act(() => vi.advanceTimersByTime(200));
+    expect(shown()).toBeGreaterThan(57);
+    expect(shown()).toBeLessThan(117);
+    act(() => vi.advanceTimersByTime(400));
+    expect(shown()).toBe(117);
+  });
+
   it("gives screen readers the final number straight away", () => {
     const { container } = render(counter(100, false));
     expect(container.querySelector(".visually-hidden")).toHaveTextContent("100");

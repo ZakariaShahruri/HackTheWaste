@@ -95,6 +95,12 @@
   font-size: 13px;
 }
 
+/* A transparent outline for the change flash to animate; the focus ring keeps its own. */
+.topbar-points:not(:focus-visible) {
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+}
+
 /* Without a clan logo in front of it. */
 .topbar-points > span:first-child {
   padding-left: 6px;

@@ -8,14 +8,16 @@ interface Props {
   duration?: number;
   delay?: number;
   format?: (value: number) => string;
+  /** False for a figure that is already known when it appears, so only later changes count. */
+  fromZero?: boolean;
 }
 
 /** A number that counts up when its chart enters, and on from the old value when it changes. */
-export function CountUp({ value, duration = 900, delay = 0, format = String }: Props) {
+export function CountUp({ value, duration = 900, delay = 0, format = String, fromZero = true }: Props) {
   const entered = useContext(EnteredContext);
   const [still] = useState(prefersReducedMotion);
-  const [shown, setShown] = useState(0);
-  const shownRef = useRef(0);
+  const [shown, setShown] = useState(fromZero ? 0 : value);
+  const shownRef = useRef(fromZero ? 0 : value);
 
   useEffect(() => {
     if (!entered || still) return;

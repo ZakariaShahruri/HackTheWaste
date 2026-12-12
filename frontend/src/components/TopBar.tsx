@@ -1,11 +1,13 @@
 import { Menu, X } from "lucide-react";
-import { useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { useAuth } from "../context/auth";
+import { flashChange, prefersReducedMotion } from "../lib/motion";
 import { ThemeToggle } from "./ThemeToggle";
 import { Brand } from "./Brand";
 import { Button } from "./Button";
 import { ClanLogo } from "./ClanLogo";
+import { CountUp } from "./charts/CountUp";
 import "./TopBar.css";
 
 interface Props {
@@ -79,13 +81,28 @@ function AuthArea() {
 /** The clan and balance of whoever is logged in. Stays in the bar when the rest folds into the menu. */
 function Points() {
   const { user } = useAuth();
+  const flash = useFlashOnChange(user?.points);
   if (!user) return null;
   return (
-    <Link to="/market" className="topbar-points" title="Spend your points">
+    <Link ref={flash} to="/market" className="topbar-points" title="Spend your points">
       {user.facultyShortCode && <ClanLogo code={user.facultyShortCode} size={24} />}
       <span>
-        <span className="num">{user.points}</span> pts
+        <CountUp value={user.points} fromZero={false} duration={600} /> pts
       </span>
     </Link>
   );
+}
+
+/** Flashes the element when the value changes after it first appears, e.g. points earned or spent. */
+function useFlashOnChange(value: number | undefined) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const last = useRef(value);
+
+  useEffect(() => {
+    const changed = last.current !== undefined && value !== undefined && value !== last.current;
+    last.current = value;
+    if (changed && ref.current && !prefersReducedMotion()) flashChange(ref.current);
+  }, [value]);
+
+  return ref;
 }

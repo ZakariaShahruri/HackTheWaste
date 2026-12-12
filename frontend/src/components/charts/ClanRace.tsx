@@ -1,6 +1,6 @@
 import { useContext, useLayoutEffect, useRef, type CSSProperties } from "react";
 import type { LeaderboardEntry } from "../../api/types";
-import { prefersReducedMotion } from "../../lib/motion";
+import { flashChange, prefersReducedMotion } from "../../lib/motion";
 import { ClanLogo } from "../ClanLogo";
 import { CountUp } from "./CountUp";
 import { Entrance } from "./Entrance";
@@ -87,7 +87,7 @@ function useRace(entries: LeaderboardEntry[]) {
       }
       if (old.points !== points) {
         bar.animate({ width: [`${old.barWidth}px`, `${place.barWidth}px`] }, { duration: 420, easing: EASE });
-        bar.animate({ outlineColor: ["var(--pink)", "var(--pink)", "transparent"] }, { duration: 900 });
+        flashChange(bar);
       }
     });
     places.current = now;
