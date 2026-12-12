@@ -10,7 +10,7 @@ import { NextReward } from "../components/NextReward";
 import { Panel } from "../components/Panel";
 import { ScoreChip } from "../components/ScoreChip";
 import { EmptyState, Skeleton } from "../components/States";
-import { ClanRace } from "../components/charts/ClanRace";
+import { ClanRace, ClanRaceSkeleton } from "../components/charts/ClanRace";
 import { StudentMap, type StreetPick } from "../components/Map/StudentMap";
 import { useAuth } from "../context/auth";
 import { useApi } from "../hooks/useApi";
@@ -82,6 +82,7 @@ export default function StudentDashboard() {
           <p className="muted panel-note">Lowest score first. Pick one to see it on the map.</p>
           <AsyncContent
             state={segments}
+            loading={<Skeleton count={STREETS_SHOWN} className="student-street-skeleton" />}
             isEmpty={(list) => dirtyStreets(list).length === 0}
             empty={<EmptyState icon={CircleCheck} title="Every street is clean">New reports can change that.</EmptyState>}
           >
@@ -103,7 +104,7 @@ export default function StudentDashboard() {
           title="Clan race"
           action={<Link to="/student/leaderboard" className="text-link">All clans</Link>}
         >
-          <AsyncContent state={board} empty={<EmptyState title="No clans yet" />}>
+          <AsyncContent state={board} empty={<EmptyState title="No clans yet" />} loading={<ClanRaceSkeleton rows={CLANS_SHOWN} />}>
             {(entries) => <ClanRace entries={topClans(entries, CLANS_SHOWN, clan)} highlight={clan} />}
           </AsyncContent>
         </Panel>

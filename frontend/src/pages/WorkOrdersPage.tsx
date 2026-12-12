@@ -10,7 +10,7 @@ import { CrewOnly } from "../components/CrewOnly";
 import { HotspotMap } from "../components/Map/HotspotMap";
 import { Panel } from "../components/Panel";
 import { SegmentedControl } from "../components/SegmentedControl";
-import { EmptyState } from "../components/States";
+import { EmptyState, Skeleton } from "../components/States";
 import { PriorityBadge, StatusBadge } from "../components/StatusBadge";
 import { useToast } from "../context/toast";
 import { useApi } from "../hooks/useApi";
@@ -93,6 +93,7 @@ function WorkOrderQueue() {
           <div ref={queue} tabIndex={-1} className="work-order-queue">
             <AsyncContent
               state={shown}
+              loading={<Skeleton count={5} className="work-order-skeleton" />}
               empty={
                 filter === "todo" ? (
                   <EmptyState icon={CircleCheck} title="Nothing to do">The next spot with three reports shows up here.</EmptyState>

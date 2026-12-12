@@ -1,3 +1,5 @@
+/* The summary comes first in the page, so in one column it sits above the long list
+   instead of being pushed down when the list loads. Wide screens give it the side column. */
 .streets-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
@@ -5,8 +7,38 @@
   gap: 16px;
 }
 
+.streets-summary {
+  grid-column: 2;
+  grid-row: 1;
+}
+
 @media (max-width: 1279px) {
   .streets-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .streets-summary {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Table-row sized, enough to fill the screen, so the footer stays out of sight until the list arrives. */
+.streets-skeleton {
+  height: 40px;
+}
+
+.streets-skeleton + .streets-skeleton {
+  margin-top: 7px;
+}
+
+@media (max-width: 760px) {
+  .streets-skeleton {
+    height: 88px;
+  }
+
+  /* Its own row from the start: it only gets its districts once the streets load. */
+  .streets-districts {
+    flex-basis: 100%;
   }
 }

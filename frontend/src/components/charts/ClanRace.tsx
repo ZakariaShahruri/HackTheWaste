@@ -45,6 +45,26 @@ function RaceList({ entries, highlight }: Props) {
   );
 }
 
+/** The race's rows while the clans load, laid out by the same rules, so nothing moves when they arrive. */
+export function ClanRaceSkeleton({ rows }: { rows: number }) {
+  return (
+    <div className="race-box" aria-hidden>
+      <ol className="race">
+        {Array.from({ length: rows }, (_, i) => (
+          <li key={i} className="race-row">
+            <span className="race-rank" />
+            <span className="skeleton race-skeleton-logo" />
+            <span className="skeleton race-skeleton-name" />
+            <span className="race-lane">
+              <span className="skeleton race-bar race-skeleton-bar" />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 interface Place {
   index: number;
   top: number;

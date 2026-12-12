@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LeaderboardEntry } from "../../api/types";
-import { ClanRace } from "./ClanRace";
+import { ClanRace, ClanRaceSkeleton } from "./ClanRace";
 
 const clan = (id: number, name: string, points: number, rank: number): LeaderboardEntry => ({
   id, name, points, rank, shortCode: name.slice(0, 3).toUpperCase(), color: "#1d4ed8", emoji: "",
@@ -50,4 +50,10 @@ describe("ClanRace", () => {
     expect(animate).not.toHaveBeenCalled();
     expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("300");
   });
+});
+
+it("holds a row for every clan it will show while they load, hidden from screen readers", () => {
+  const { container } = render(<ClanRaceSkeleton rows={5} />);
+  expect(container.querySelectorAll(".race-row")).toHaveLength(5);
+  expect(screen.queryByRole("list")).toBeNull();
 });

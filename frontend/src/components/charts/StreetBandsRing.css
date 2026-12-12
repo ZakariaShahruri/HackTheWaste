@@ -85,6 +85,16 @@
   border-radius: 3px;
 }
 
+.ring-skeleton-plot {
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.ring-skeleton-line {
+  grid-column: 1 / -1;
+  height: 1lh;
+}
+
 @container (max-width: 400px) {
   .ring {
     grid-template-columns: minmax(0, 1fr);

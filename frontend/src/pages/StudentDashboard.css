@@ -15,6 +15,15 @@
   gap: 6px;
 }
 
+/* The height of a street row, so the panels below stay put when the streets arrive. */
+.student-street-skeleton {
+  height: 52px;
+}
+
+.student-street-skeleton + .student-street-skeleton {
+  margin-top: 8px;
+}
+
 /* Clear of the top bar and the tab bar when a picked street scrolls the map into view. */
 .student-map {
   scroll-margin: 80px 0 calc(16px + var(--bottom-inset));

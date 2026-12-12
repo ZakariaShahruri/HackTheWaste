@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { StreetSegmentDto } from "../../api/types";
-import { bandColor, countByBand } from "../../lib/scores";
+import { bandColor, CLEANLINESS_BANDS, countByBand } from "../../lib/scores";
 import { CountUp } from "./CountUp";
 import { Entrance } from "./Entrance";
 import "./StreetBandsRing.css";
@@ -55,5 +55,23 @@ export function StreetBandsRing({ streets }: { streets: StreetSegmentDto[] }) {
         </ul>
       </div>
     </Entrance>
+  );
+}
+
+/** The ring's shape while the streets load, laid out by the same rules, so nothing moves when they arrive. */
+export function StreetBandsRingSkeleton() {
+  return (
+    <div className="ring-box" aria-hidden>
+      <div className="ring">
+        <div className="ring-plot skeleton ring-skeleton-plot" />
+        <ul className="ring-legend">
+          {CLEANLINESS_BANDS.map(({ key }) => (
+            <li key={key}>
+              <span className="skeleton ring-skeleton-line" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }

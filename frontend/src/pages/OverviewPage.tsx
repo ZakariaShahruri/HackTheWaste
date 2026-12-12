@@ -7,7 +7,7 @@ import { DailyCleanlinessChart } from "../components/charts/DailyCleanlinessChar
 import { DailyReportsChart } from "../components/charts/DailyReportsChart";
 import { LitterTypesChart } from "../components/charts/LitterTypesChart";
 import { PipelineFunnel } from "../components/charts/PipelineFunnel";
-import { StreetBandsRing } from "../components/charts/StreetBandsRing";
+import { StreetBandsRing, StreetBandsRingSkeleton } from "../components/charts/StreetBandsRing";
 import { Kpi, TrendNote } from "../components/Kpi";
 import { HotspotRow } from "../components/Map/HotspotRow";
 import { Panel } from "../components/Panel";
@@ -103,7 +103,7 @@ export default function OverviewPage() {
         </Panel>
 
         <Panel as="div" eyebrow="Right now" title="Streets by cleanliness" action={<SeeAll to="/pro/streets" label="Streets" />}>
-          <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />}>
+          <AsyncContent state={segments} empty={<EmptyState title="No streets scored yet" />} loading={<StreetBandsRingSkeleton />}>
             {(list) => <StreetBandsRing streets={list} />}
           </AsyncContent>
         </Panel>

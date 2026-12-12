@@ -48,6 +48,15 @@
   margin-top: 12px;
 }
 
+/* Card-sized, enough to fill the screen, so the map below a one-column list stays put when the jobs arrive. */
+.work-order-skeleton {
+  height: 132px;
+}
+
+.work-order-skeleton + .work-order-skeleton {
+  margin-top: 16px;
+}
+
 /* The map stays in view while the crew works down the list. */
 @media (min-width: 901px) {
   .work-order-map {
@@ -58,6 +67,10 @@
 
 /* Full-size targets for a crew on a phone, possibly with gloves on. */
 @media (max-width: 760px) {
+  .work-order-skeleton {
+    height: 165px;
+  }
+
   .work-order-actions .btn {
     flex: 1;
     min-height: 44px;

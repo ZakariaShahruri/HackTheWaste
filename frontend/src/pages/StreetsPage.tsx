@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { api } from "../api/client";
 import { AsyncContent } from "../components/AsyncContent";
-import { StreetBandsRing } from "../components/charts/StreetBandsRing";
+import { StreetBandsRing, StreetBandsRingSkeleton } from "../components/charts/StreetBandsRing";
 import { Panel } from "../components/Panel";
 import { SegmentedControl } from "../components/SegmentedControl";
-import { EmptyState } from "../components/States";
+import { EmptyState, Skeleton } from "../components/States";
 import { StreetsTable } from "../components/StreetsTable";
 import { useApi } from "../hooks/useApi";
 import "./StreetsPage.css";
@@ -31,18 +31,26 @@ export default function StreetsPage() {
       </div>
 
       <div className="streets-layout">
-        <Panel
-          title="Cleanliness scores"
-          action={<SegmentedControl label="District" options={options} value={district} onChange={setDistrict} />}
-        >
-          <AsyncContent state={shown} empty={noStreets}>
-            {(list) => <StreetsTable streets={list} />}
+        <Panel className="streets-summary" eyebrow={district} title="Streets by cleanliness">
+          <AsyncContent state={shown} empty={noStreets} loading={<StreetBandsRingSkeleton />}>
+            {(list) => <StreetBandsRing streets={list} />}
           </AsyncContent>
         </Panel>
 
-        <Panel eyebrow={district} title="Streets by cleanliness">
-          <AsyncContent state={shown} empty={noStreets}>
-            {(list) => <StreetBandsRing streets={list} />}
+        <Panel
+          title="Cleanliness scores"
+          action={
+            <SegmentedControl
+              className="streets-districts"
+              label="District"
+              options={options}
+              value={district}
+              onChange={setDistrict}
+            />
+          }
+        >
+          <AsyncContent state={shown} empty={noStreets} loading={<Skeleton count={8} className="streets-skeleton" />}>
+            {(list) => <StreetsTable streets={list} />}
           </AsyncContent>
         </Panel>
       </div>

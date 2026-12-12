@@ -65,6 +65,23 @@
   font-size: 15px;
 }
 
+.race-skeleton-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.race-skeleton-name {
+  width: 60%;
+  height: 1lh;
+  font-size: 15px;
+}
+
+.race-skeleton-bar {
+  width: 70%;
+  box-shadow: none;
+}
+
 @container (max-width: 560px) {
   .race {
     gap: 12px;
@@ -75,11 +92,13 @@
   }
 
   .race-rank,
-  .race-row .clan-logo {
+  .race-row .clan-logo,
+  .race-skeleton-logo {
     grid-row: span 2;
   }
 
-  .race-name {
+  .race-name,
+  .race-skeleton-name {
     font-size: 14px;
   }
 
