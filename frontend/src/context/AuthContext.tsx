@@ -38,7 +38,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (email: string, password: string) => {
       setLoading(true);
       try {
-        persist(await api.login(email, password));
+        const user = await api.login(email, password);
+        persist(user);
+        return user;
       } finally {
         setLoading(false);
       }

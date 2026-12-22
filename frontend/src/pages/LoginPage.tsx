@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Link, useLocation, useNavigate, type Path } from "react-router";
 import { useAuth } from "../context/auth";
 import { errorMessage, isApiError } from "../api/http";
+import type { Role } from "../api/types";
 import { AuthCard } from "../components/AuthCard";
 import { Button } from "../components/Button";
 import { TextField } from "../components/Field";
@@ -11,11 +12,14 @@ import { checkEmail, required } from "../lib/validation";
 
 const checkPassword = required("Enter your password");
 
+/** Where a login with no page to go back to lands: the crew's job is the work orders. */
+const homeOf = (role: Role) => (role === "CREW" ? "/pro/operations" : "/student");
+
 export default function LoginPage() {
   const { login, loading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: Partial<Path> } | null)?.from ?? "/student";
+  const from = (location.state as { from?: Partial<Path> } | null)?.from;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -35,8 +39,8 @@ export default function LoginPage() {
     setError(null);
     if (!validateAll(emailCheck, passwordCheck)) return;
     try {
-      await login(email, password);
-      navigate(from, { replace: true });
+      const user = await login(email, password);
+      navigate(from ?? homeOf(user.role), { replace: true });
     } catch (err) {
       setError(isApiError(err, 401) ? "Wrong email or password. Check both and try again." : errorMessage(err, "Login failed"));
     }
