@@ -11,7 +11,7 @@ import WorkOrdersPage from "./WorkOrdersPage";
 const order = (id: number, priority: WorkOrderDto["priority"], createdAt: string, status: WorkOrderDto["status"] = "DISPATCHED"): WorkOrderDto => ({
   id, hotspotId: id, planonRef: `PLN-${id}`, priority, status, createdAt, completedAt: status === "COMPLETED" ? createdAt : undefined,
 });
-const hotspot = (id: number, label: string) => ({ id, label, lat: 50.88, lng: 4.7, cleanliness: 30, reportCount: 3, status: "DISPATCHED" }) as HotspotDto;
+const hotspot = (id: number, label: string, reportCount = 3) => ({ id, label, lat: 50.88, lng: 4.7, cleanliness: 30, reportCount, status: "DISPATCHED" }) as HotspotDto;
 
 const orders = [
   order(1, "HIGH", "2026-12-10T09:00:00Z"),
@@ -26,7 +26,7 @@ describe("WorkOrdersPage", () => {
   beforeEach(async () => {
     vi.restoreAllMocks();
     vi.spyOn(api, "workOrders").mockResolvedValue(orders);
-    vi.spyOn(api, "hotspots").mockResolvedValue([hotspot(1, "Naamsestraat"), hotspot(2, "Oude Markt"), hotspot(3, "Vaartkom"), hotspot(4, "Parkstraat")]);
+    vi.spyOn(api, "hotspots").mockResolvedValue([hotspot(1, "Naamsestraat"), hotspot(2, "Oude Markt", 5), hotspot(3, "Vaartkom"), hotspot(4, "Parkstraat")]);
     const user = { id: 1, email: "crew@leuvengo.demo", role: "CREW", points: 0, token: "t" };
     render(
       <AuthContext value={{ user } as unknown as AuthContextType}>
@@ -44,10 +44,16 @@ describe("WorkOrdersPage", () => {
     expect(places()).toEqual(["Oude Markt", "Vaartkom", "Naamsestraat"]);
   });
 
+  it("counts the reports a spot has now, not only those that sent the crew", () => {
+    const card = screen.getByRole("heading", { name: "Oude Markt" }).closest("li")!;
+    expect(within(card).getByText(/5 reports now/)).toBeInTheDocument();
+  });
+
   it("shows the finished jobs on their own", async () => {
     await userEvent.click(screen.getByRole("button", { name: "Completed (1)" }));
     expect(places()).toEqual(["Parkstraat"]);
     expect(screen.queryByRole("button", { name: /Mark/ })).toBeNull();
+    expect(screen.queryByText(/reports now/)).toBeNull();
   });
 
   it("confirms a finished job and takes it off the list", async () => {

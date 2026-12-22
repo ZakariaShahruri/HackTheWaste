@@ -44,8 +44,9 @@ function WorkOrderQueue() {
   const shown = { ...orders, data: orders.data && (filter === "todo" ? todo : done) };
   const jobSpots = (hotspots.data ?? []).filter((h) => todo.some((o) => o.hotspotId === h.id));
 
+  const hotspotOf = (order: WorkOrderDto) => hotspots.data?.find((h) => h.id === order.hotspotId);
   const placeOf = (order: WorkOrderDto) => {
-    const hotspot = hotspots.data?.find((h) => h.id === order.hotspotId);
+    const hotspot = hotspotOf(order);
     return hotspot ? hotspotName(hotspot) : workOrderRef(order);
   };
 
@@ -109,6 +110,7 @@ function WorkOrderQueue() {
                       key={order.id}
                       order={order}
                       place={placeOf(order)}
+                      reportsNow={hotspotOf(order)?.reportCount}
                       busy={busyId === order.id}
                       onComplete={() => void complete(order)}
                     />
@@ -132,11 +134,13 @@ const workOrderRef = (order: WorkOrderDto) => order.planonRef ?? `WO-${order.id}
 interface WorkOrderProps {
   order: WorkOrderDto;
   place: string;
+  /** The spot keeps collecting reports after the job is sent, while the summary stays as it was then. */
+  reportsNow?: number;
   busy: boolean;
   onComplete: () => void;
 }
 
-function WorkOrder({ order, place, busy, onComplete }: WorkOrderProps) {
+function WorkOrder({ order, place, reportsNow, busy, onComplete }: WorkOrderProps) {
   const done = isDone(order);
   return (
     <li className="work-order">
@@ -147,8 +151,13 @@ function WorkOrder({ order, place, busy, onComplete }: WorkOrderProps) {
       </div>
       <p className="work-order-summary">{order.summary}</p>
       <p className="muted work-order-meta">
-        <span className="mono">{workOrderRef(order)}</span> · {order.crew ?? "No crew yet"} ·{" "}
-        {done && order.completedAt ? `done ${timeAgo(order.completedAt)}` : `sent ${timeAgo(order.createdAt)}`}
+        <span className="mono">{workOrderRef(order)}</span> · <span>{order.crew ?? "No crew yet"}</span> ·{" "}
+        <span>{done && order.completedAt ? `done ${timeAgo(order.completedAt)}` : `sent ${timeAgo(order.createdAt)}`}</span>
+        {!done && reportsNow !== undefined && (
+          <>
+            {" "}· <span>{reportsNow} {reportsNow === 1 ? "report" : "reports"} now</span>
+          </>
+        )}
       </p>
       {!done && (
         <div className="row work-order-actions">

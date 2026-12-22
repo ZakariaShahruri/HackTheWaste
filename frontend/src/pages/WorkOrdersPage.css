@@ -43,6 +43,11 @@
   font-size: 13px;
 }
 
+/* A narrow card breaks the line between its parts, never inside "7 reports now". */
+.work-order-meta > span {
+  white-space: nowrap;
+}
+
 .work-order-actions {
   gap: 8px;
   margin-top: 12px;
@@ -68,7 +73,7 @@
 /* Full-size targets for a crew on a phone, possibly with gloves on. */
 @media (max-width: 760px) {
   .work-order-skeleton {
-    height: 165px;
+    height: 183px;
   }
 
   .work-order-actions .btn {
