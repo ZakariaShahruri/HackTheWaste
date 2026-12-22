@@ -18,6 +18,8 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -32,9 +34,18 @@ public class PredictionService {
     /** The area the model was trained on. */
     private static final GeoBox GRID_AREA = new GeoBox(50.855, 50.905, 4.670, 4.730);
 
+    /** A week of hours at the usual grid size, with room to spare; a grid is at most a few hundred kB. */
+    private static final int CACHED_ANSWERS = 200;
+
     private final String mlApiUrl;
     private final Optional<GoogleIdTokens> idTokens;
     private final JsonMapper mapper;
+    /**
+     * The model is fixed for the life of this instance, so an answer for the same time and
+     * grid never changes. Dragging the forecast's hour slider back and forth asks for the
+     * same few hours over and over, each a round trip to a service that may be asleep.
+     */
+    private final Map<Ask, Object> answers = recentlyUsed(CACHED_ANSWERS);
     /**
      * HTTP/1.1 on purpose: over plain http the JDK client otherwise tries an
      * h2c upgrade, which uvicorn rejects, dropping the request body (422).
@@ -76,7 +87,28 @@ public class PredictionService {
         return ask("/predict/profile", date.atStartOfDay(), steps, ProfileResponse.class).map(ProfileResponse::hours);
     }
 
+    private record Ask(String path, LocalDateTime at, int steps) {}
+
     private <T> Optional<T> ask(String path, LocalDateTime at, int steps, Class<T> type) {
+        Ask key = new Ask(path, at, steps);
+        Object known = answers.get(key);
+        if (known != null) return Optional.of(type.cast(known));
+
+        Optional<T> answer = askModel(path, at, steps, type);
+        answer.ifPresent(a -> answers.put(key, a));
+        return answer;
+    }
+
+    private static <K, V> Map<K, V> recentlyUsed(int max) {
+        return Collections.synchronizedMap(new LinkedHashMap<>(16, 0.75f, true) {
+            @Override
+            protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
+                return size() > max;
+            }
+        });
+    }
+
+    private <T> Optional<T> askModel(String path, LocalDateTime at, int steps, Class<T> type) {
         try {
             String body = mapper.writeValueAsString(Map.of(
                     "time", at.format(ISO),

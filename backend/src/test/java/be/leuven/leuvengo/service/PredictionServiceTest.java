@@ -19,6 +19,8 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -30,6 +32,9 @@ class PredictionServiceTest {
     private final AtomicReference<String> upgradeHeader = new AtomicReference<>();
     private final AtomicReference<String> requestBody = new AtomicReference<>();
     private final AtomicReference<String> authorization = new AtomicReference<>();
+    private final AtomicInteger gridCalls = new AtomicInteger();
+    private final AtomicInteger profileCalls = new AtomicInteger();
+    private final AtomicBoolean gridDown = new AtomicBoolean();
     private PredictionService predictions;
     private String url;
 
@@ -37,6 +42,12 @@ class PredictionServiceTest {
     void start() throws IOException {
         server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
         server.createContext("/predict/grid", exchange -> {
+            gridCalls.incrementAndGet();
+            if (gridDown.get()) {
+                exchange.sendResponseHeaders(503, -1);
+                exchange.close();
+                return;
+            }
             upgradeHeader.set(exchange.getRequestHeaders().getFirst("Upgrade"));
             authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
             requestBody.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
@@ -46,6 +57,7 @@ class PredictionServiceTest {
                     """);
         });
         server.createContext("/predict/profile", exchange -> {
+            profileCalls.incrementAndGet();
             requestBody.set(new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
             respond(exchange, """
                     {"date": "2026-11-19", "hours": [{"hour": 23, "likelihood": 0.86, "near": "Oude Markt"}]}
@@ -112,5 +124,33 @@ class PredictionServiceTest {
     void anUnreachableServiceMeansNoPrediction() {
         server.stop(0);
         assertThat(predictions.predictGrid(LocalDateTime.now(), 5)).isEmpty();
+    }
+
+    @Test
+    void asksTheModelOnceForTheSameHourAndGrid() {
+        LocalDateTime friday = LocalDateTime.of(2026, 11, 20, 22, 0);
+
+        predictions.predictGrid(friday, 30);
+        predictions.predictGrid(friday, 30);
+        assertThat(gridCalls).hasValue(1);
+
+        predictions.predictGrid(friday, 50);
+        predictions.predictGrid(friday.plusHours(1), 30);
+        assertThat(gridCalls).hasValue(3);
+
+        predictions.predictProfile(friday.toLocalDate(), 30);
+        predictions.predictProfile(friday.toLocalDate(), 30);
+        assertThat(profileCalls).hasValue(1);
+    }
+
+    @Test
+    void triesAgainAfterTheModelWasUnreachable() {
+        LocalDateTime at = LocalDateTime.of(2026, 11, 20, 22, 0);
+        gridDown.set(true);
+        assertThat(predictions.predictGrid(at, 30)).isEmpty();
+
+        gridDown.set(false);
+        assertThat(predictions.predictGrid(at, 30)).isPresent();
+        assertThat(gridCalls).hasValue(2);
     }
 }
