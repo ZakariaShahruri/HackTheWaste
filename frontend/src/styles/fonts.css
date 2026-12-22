@@ -1,4 +1,5 @@
-/* Both families are SIL OFL, subset to Latin + Latin Extended-A; licences sit next to the files. */
+/* Both families are SIL OFL, subset to Latin-1 plus the punctuation the interface uses (… – — → “ ” €);
+   rarer letters fall back to the metric-matched fonts below. Licences sit next to the files. */
 @font-face {
   font-family: "Schibsted Grotesk";
   src: url("/fonts/schibsted-grotesk-latin-var.woff2") format("woff2");
