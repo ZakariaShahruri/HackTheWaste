@@ -144,6 +144,9 @@ the response instead.
   crew role.
 - **Rate limits** on login, sign-up and browser uploads, keyed on the address
   the hosting proxy saw, so a forged `X-Forwarded-For` doesn't reset them.
+- **Nothing public by accident.** A test lists every endpoint that works
+  without a login, with the reason it may, so a new one fails the build until
+  someone decides.
 - **Fail fast in production.** The prod profile refuses to start without
   `ALLOWED_ORIGINS` and `PSEUDONYM_SECRET`.
 
