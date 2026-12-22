@@ -1,7 +1,6 @@
 package be.leuven.leuvengo.service;
 
 import be.leuven.leuvengo.domain.Hotspot;
-import be.leuven.leuvengo.domain.StreetSegment;
 import be.leuven.leuvengo.domain.WorkOrder;
 import be.leuven.leuvengo.repository.HotspotRepository;
 import be.leuven.leuvengo.repository.ReportRepository;
@@ -15,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Objects;
 
 /** Headline numbers and chart data for the dashboards. */
 @Service
@@ -62,11 +60,7 @@ public class StatsService {
     }
 
     private double averageCleanliness() {
-        double avg = segments.findAll().stream()
-                .map(StreetSegment::getAiCleanlinessScore)
-                .filter(Objects::nonNull)
-                .mapToDouble(Double::doubleValue)
-                .average().orElse(SegmentScorer.PRIOR_SCORE);
+        double avg = segments.averageCleanliness().orElse(SegmentScorer.PRIOR_SCORE);
         return Math.round(avg * 10.0) / 10.0;
     }
 }

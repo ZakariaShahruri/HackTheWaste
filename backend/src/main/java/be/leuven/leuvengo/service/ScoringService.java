@@ -45,9 +45,9 @@ public class ScoringService {
     @Transactional
     public void recomputeNear(double lat, double lng) {
         Instant now = clock.instant();
-        for (StreetSegment seg : segments.findAll()) {
-            if (hasCentre(seg)
-                    && GeoUtil.distanceMeters(lat, lng, seg.getCenterLat(), seg.getCenterLng()) <= SEGMENT_RADIUS_M) {
+        GeoBox reach = GeoBox.around(lat, lng, SEGMENT_RADIUS_M);
+        for (StreetSegment seg : segments.findInBox(reach.latMin(), reach.latMax(), reach.lngMin(), reach.lngMax())) {
+            if (GeoUtil.distanceMeters(lat, lng, seg.getCenterLat(), seg.getCenterLng()) <= SEGMENT_RADIUS_M) {
                 GeoBox box = GeoBox.around(seg.getCenterLat(), seg.getCenterLng(), SEGMENT_RADIUS_M);
                 List<Report> nearby = reports.findRecentInBox(windowStart(now),
                         box.latMin(), box.latMax(), box.lngMin(), box.lngMax());

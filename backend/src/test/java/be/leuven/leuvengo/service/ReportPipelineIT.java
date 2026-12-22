@@ -127,6 +127,16 @@ class ReportPipelineIT {
     }
 
     @Test
+    void aReportLeavesStreetsOutOfReachAlone() {
+        StreetSegment oudeMarkt = street("Oude Markt");
+        oudeMarkt.setAiCleanlinessScore(77.0);
+
+        submit(0);
+
+        assertThat(street("Oude Markt").getAiCleanlinessScore()).isEqualTo(77.0);
+    }
+
+    @Test
     void startupRescoresStreetsThatAgedWhileTheAppSlept() {
         gasthuisberg().setAiCleanlinessScore(0.0);
 
@@ -169,8 +179,12 @@ class ReportPipelineIT {
     }
 
     private StreetSegment gasthuisberg() {
+        return street("Gasthuisberg");
+    }
+
+    private StreetSegment street(String name) {
         return segments.findAll().stream()
-                .filter(s -> s.getName().equals("Gasthuisberg"))
+                .filter(s -> s.getName().equals(name))
                 .findFirst().orElseThrow();
     }
 }

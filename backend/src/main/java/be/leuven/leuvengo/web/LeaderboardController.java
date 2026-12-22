@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -23,10 +22,7 @@ public class LeaderboardController {
 
     @GetMapping
     public List<Dtos.LeaderboardEntry> get() {
-        List<Faculty> sorted = faculties.findAll().stream()
-                .sorted(Comparator.comparing(
-                        (Faculty f) -> f.getPoints() == null ? 0 : f.getPoints()).reversed())
-                .toList();
+        List<Faculty> sorted = faculties.findAllByPointsDesc();
 
         return IntStream.range(0, sorted.size())
                 .mapToObj(i -> {
