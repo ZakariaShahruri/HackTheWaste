@@ -46,6 +46,22 @@ class FeedPrivacyIT {
     }
 
     @Test
+    void aPageHasItsOwnStableShapeAndNoSpringInternals() throws Exception {
+        reports.submit(new ReportService.Submission(50.8765, 4.7012, 30, Report.Source.WEB,
+                Reporter.anonymous("page", null), new ReportService.Evidence("/api/photos/p", List.of(), null, null)));
+
+        mvc.perform(get("/api/feed").param("size", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.number").value(0))
+                .andExpect(jsonPath("$.size").value(1))
+                .andExpect(jsonPath("$.totalElements").isNumber())
+                .andExpect(jsonPath("$.totalPages").isNumber())
+                .andExpect(jsonPath("$.last").isBoolean())
+                .andExpect(jsonPath("$.pageable").doesNotExist())
+                .andExpect(jsonPath("$.sort").doesNotExist());
+    }
+
+    @Test
     void reportsWithoutAPhotoStayOffTheFeed() throws Exception {
         reports.submit(new ReportService.Submission(50.8765, 4.7012, 30, Report.Source.WEB,
                 Reporter.anonymous("no-photo", null), ReportService.Evidence.NONE));

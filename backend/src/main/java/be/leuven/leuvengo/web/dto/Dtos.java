@@ -2,6 +2,7 @@ package be.leuven.leuvengo.web.dto;
 
 import be.leuven.leuvengo.domain.*;
 import be.leuven.leuvengo.service.ReportTrends;
+import org.springframework.data.domain.Page;
 
 import java.time.Instant;
 import java.util.List;
@@ -64,6 +65,15 @@ public final class Dtos {
             String photoUrl, Double lat, Double lng, String segmentName,
             Integer cleanlinessScore, Integer userRating, String tags, String description,
             Instant reportedAt) {}
+
+    /** One page of results, in a fixed shape: Spring Data's own {@code PageImpl} JSON isn't promised to stay stable. */
+    public record PageDto<T>(List<T> content, int number, int size, long totalElements, int totalPages, boolean last) {
+
+        public static <T> PageDto<T> of(Page<T> page) {
+            return new PageDto<>(page.getContent(), page.getNumber(), page.getSize(),
+                    page.getTotalElements(), page.getTotalPages(), page.isLast());
+        }
+    }
 
     public static HotspotDto of(Hotspot h) {
         return new HotspotDto(

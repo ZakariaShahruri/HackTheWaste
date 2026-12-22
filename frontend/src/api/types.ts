@@ -139,9 +139,10 @@ export interface FeedItemDto {
 
 export interface FeedPage {
   content: FeedItemDto[];
+  number: number;
+  size: number;
   totalElements: number;
   totalPages: number;
-  number: number;
   last: boolean;
 }
 
