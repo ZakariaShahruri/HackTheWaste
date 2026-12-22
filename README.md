@@ -12,7 +12,9 @@ since then hardened into something that runs for real.
 
 **Live demo: [leuvengo.zakariashahruri.com](https://leuvengo.zakariashahruri.com).**
 The backend sleeps when nobody is using it, so the first page load takes about
-20 seconds while it wakes up. The site shows a notice while it waits.
+20 seconds while it wakes up. The site shows a notice while it waits. To see
+the city crew's side, log in as `crew@leuvengo.demo` / `cleanleuven` (the login
+page fills it in for you), which opens the work orders.
 
 It has two views over the same data:
 
@@ -20,6 +22,35 @@ It has two views over the same data:
 | ---------------- | ------------------ | --------------------------------------------------------------------------------------------------- |
 | **Professional** | City teams         | Hotspots, street scores, charts of the last two weeks, a litter forecast, the crews' work-order queue |
 | **Student**      | KU Leuven students | Clan territories on the map, the clan leaderboard, a photo feed, the rewards marketplace            |
+
+## Screenshots
+
+They follow your GitHub theme, light or dark, like the site follows your system's.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.webp">
+  <img src="docs/screenshots/overview-light.webp" alt="The city team's overview: reports in the last week, hotspots to clean, reports per day and the most reported hotspots">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/map-dark.webp">
+  <img src="docs/screenshots/map-light.webp" alt="The city team's map of Leuven with every hotspot coloured by how clean it is, and the list of hotspots dirtiest first">
+</picture>
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/student-dark.webp">
+  <img src="docs/screenshots/student-light.webp" alt="A student's phone: pick a clan from the 20 clan logos, above a map of clan territories" width="260">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/report-dark.webp">
+  <img src="docs/screenshots/report-light.webp" alt="Reporting litter on a phone: report over WhatsApp, or in the browser" width="260">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/rewards-dark.webp">
+  <img src="docs/screenshots/rewards-light.webp" alt="The rewards a student can buy with their points, such as a city services tour and a bike day pass" width="260">
+</picture>
+</p>
 
 ## How it works
 
