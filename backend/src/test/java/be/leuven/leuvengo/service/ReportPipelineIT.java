@@ -1,5 +1,6 @@
 package be.leuven.leuvengo.service;
 
+import be.leuven.leuvengo.domain.CleanlinessScale;
 import be.leuven.leuvengo.domain.Hotspot;
 import be.leuven.leuvengo.domain.Report;
 import be.leuven.leuvengo.domain.StreetSegment;
@@ -63,6 +64,28 @@ class ReportPipelineIT {
         assertThat(order.getStatus()).isEqualTo(WorkOrder.Status.DISPATCHED);
         assertThat(order.getPriority()).isEqualTo(WorkOrder.Priority.URGENT);
         assertThat(order.getPlanonRef()).startsWith("PLN-");
+    }
+
+    @Test
+    void threeReportsThatFindTheSpotCleanSendNoCrew() {
+        submit(90);
+        submit(85);
+        Hotspot hotspot = submit(95).getHotspot();
+
+        assertThat(hotspot.getReportCount()).isEqualTo(3);
+        assertThat(hotspot.getStatus()).isEqualTo(Hotspot.Status.OPEN);
+        assertThat(workOrders.findAll()).noneMatch(w -> w.getHotspot().getId().equals(hotspot.getId()));
+    }
+
+    @Test
+    void aCleanSpotThatGetsDirtyIsEscalatedAfterAll() {
+        submit(90);
+        submit(90);
+        submit(90);
+        Hotspot hotspot = submit(0).getHotspot();
+
+        assertThat(hotspot.getMeanCleanliness()).isLessThan(CleanlinessScale.CLEAN_FROM);
+        assertThat(hotspot.getStatus()).isEqualTo(Hotspot.Status.DISPATCHED);
     }
 
     @Test

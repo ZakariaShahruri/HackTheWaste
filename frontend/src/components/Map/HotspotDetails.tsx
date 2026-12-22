@@ -49,7 +49,7 @@ export function HotspotDetails({ hotspot, onBack }: Props) {
           {hotspot.status === "DISPATCHED" ? (
             <Link to="/pro/operations" className="btn btn-secondary btn-sm">Open work orders</Link>
           ) : (
-            <p className="muted side-note">A crew is sent once a spot has three reports.</p>
+            <p className="muted side-note">A crew is sent once a spot has three reports, unless they find it clean.</p>
           )}
         </>
       ) : (

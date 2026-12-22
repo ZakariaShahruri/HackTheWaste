@@ -34,7 +34,7 @@ flowchart LR
     REP --> HS[Hotspot clustering]
     REP --> SC[Street scores]
     REP --> PTS[Clan points]
-    HS -->|3+ reports| WO[Work order<br/>Planon mock]
+    HS -->|3+ reports, not clean| WO[Work order<br/>Planon mock]
     ML[ML service<br/>FastAPI] -->|litter likelihood| PRED[Predictive heatmap]
 ```
 
@@ -49,7 +49,8 @@ flowchart LR
    and rejects screenshots and stock photos. Pins outside Leuven are refused.
 3. **Cluster.** A report within 40 m of a hotspot that hasn't been cleaned up
    yet joins it; otherwise it opens a new one. At 3 reports the hotspot
-   escalates to a work order whose priority depends on how dirty the spot is
+   escalates to a work order, unless their average says the spot is clean
+   (80 or more). The order's priority depends on how dirty the spot is
    and how many people reported it. Later reports there join the same order
    until a crew marks it done.
 4. **Score.** Each street segment's score is a recency-weighted average of the

@@ -111,7 +111,7 @@ const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: ClipboardCheck,
     title: "Crews clean it up",
-    text: "At 3 reports the hotspot becomes a work order for the city's crews, and your clan earns points.",
+    text: "At 3 reports a spot that isn't clean becomes a work order for the city's crews, and your clan earns points.",
   },
 ];
 

@@ -10,6 +10,8 @@ public final class CleanlinessScale {
     public static final int MIN_SCORE = 0;
     public static final int MAX_SCORE = 100;
     public static final int MAX_RATING = 5;
+    /** From this score up a place counts as clean. */
+    public static final int CLEAN_FROM = 80;
 
     private CleanlinessScale() {}
 
@@ -28,8 +30,13 @@ public final class CleanlinessScale {
         return bounded * MAX_SCORE / MAX_RATING;
     }
 
+    /** Rounded first, like the website shows it, so a spot shown as "80" is clean here too. */
+    public static boolean isClean(double score) {
+        return Math.round(score) >= CLEAN_FROM;
+    }
+
     public static String label(int score) {
-        if (score >= 80) return "Clean";
+        if (score >= CLEAN_FROM) return "Clean";
         if (score >= 60) return "Mild litter";
         if (score >= 40) return "Moderate waste";
         return "Critical";

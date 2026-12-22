@@ -27,4 +27,11 @@ class CleanlinessScaleTest {
         assertThat(CleanlinessScale.label(45)).isEqualTo("Moderate waste");
         assertThat(CleanlinessScale.label(5)).isEqualTo("Critical");
     }
+
+    @Test
+    void cleanStartsAtEightyAsShownRounded() {
+        assertThat(CleanlinessScale.isClean(79.6)).isTrue();
+        assertThat(CleanlinessScale.isClean(79.4)).isFalse();
+        assertThat(CleanlinessScale.isClean(100)).isTrue();
+    }
 }

@@ -100,11 +100,12 @@ public class ReportService {
         Report saved = reports.save(r);
         Hotspot h = traffic.ingest(saved);
 
-        // Auto-escalate to Planon when threshold crossed.
+        // Enough reports send a crew, unless together they say the spot is clean.
         int threshold = props.traffic().workOrderThreshold();
         if (h.getStatus() == Hotspot.Status.OPEN
                 && h.getReportCount() != null
-                && h.getReportCount() >= threshold) {
+                && h.getReportCount() >= threshold
+                && !CleanlinessScale.isClean(h.getMeanCleanliness())) {
             h.setStatus(Hotspot.Status.ESCALATED);
             planon.dispatch(h, reportedAt);
         }
