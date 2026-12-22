@@ -3,7 +3,8 @@
 The clans are the teams of the 24 urenloop, KU Leuven's 24-hour relay between
 student associations. Each logo belongs to its organisation and is used here
 for this non-commercial student project. Files are trimmed, squared and
-resized to 128 px WebP; nothing else is changed.
+resized to 128 px WebP, with a 64 px copy in `64/` for small sizes; nothing
+else is changed.
 
 Unless noted, a logo is the one the official 24 urenloop site shows for that
 team: `https://24urenloop.be/verenigingen/<team>.png` (downloaded 2026-12-07).

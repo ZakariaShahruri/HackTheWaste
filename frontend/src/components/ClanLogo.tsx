@@ -2,12 +2,13 @@ import type { CSSProperties } from "react";
 import { filled } from "../lib/colors";
 import "./ClanLogo.css";
 
-// Every logo in assets/clans, keyed by clan code. no-inline keeps them out of the JS bundle.
-const LOGOS: Record<string, string> = Object.fromEntries(
-  Object.entries(
-    import.meta.glob<string>("../assets/clans/*.webp", { eager: true, query: "?no-inline", import: "default" }),
-  ).map(([path, url]) => [path.slice(path.lastIndexOf("/") + 1, -".webp".length), url]),
-);
+/** Logo URLs keyed by clan code. no-inline keeps them out of the JS bundle. */
+const byCode = (files: Record<string, string>): Record<string, string> =>
+  Object.fromEntries(Object.entries(files).map(([path, url]) => [path.slice(path.lastIndexOf("/") + 1, -".webp".length), url]));
+
+const LOGOS = byCode(import.meta.glob("../assets/clans/*.webp", { eager: true, query: "?no-inline", import: "default" }));
+// Small copies for the pills, lists and map, where a page can show all 21 logos at once.
+const SMALL_LOGOS = byCode(import.meta.glob("../assets/clans/64/*.webp", { eager: true, query: "?no-inline", import: "default" }));
 
 interface Props {
   code: string;
@@ -26,7 +27,18 @@ export function ClanLogo({ code, color, size = 24 }: Props) {
   const sized = { "--logo-size": `${size}px` } as CSSProperties;
   if (logo) {
     return (
-      <img className="clan-logo" src={logo} alt="" width={size} height={size} style={sized} loading="lazy" decoding="async" />
+      <img
+        className="clan-logo"
+        src={logo}
+        srcSet={`${SMALL_LOGOS[code]} 64w, ${logo} 128w`}
+        sizes={`${size}px`}
+        alt=""
+        width={size}
+        height={size}
+        style={sized}
+        loading="lazy"
+        decoding="async"
+      />
     );
   }
   return (

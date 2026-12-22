@@ -11,6 +11,14 @@ describe("ClanLogo", () => {
     expect(img).toHaveAttribute("alt", "");
   });
 
+  it("offers a small copy, so a page full of small logos doesn't load the large ones", () => {
+    const { container } = render(<ClanLogo code="VTK" size={18} />);
+
+    const img = container.querySelector("img");
+    expect(img).toHaveAttribute("srcset", expect.stringMatching(/64\/VTK.* 64w, .*VTK.* 128w/));
+    expect(img).toHaveAttribute("sizes", "18px");
+  });
+
   it("falls back to the code on the clan colour, in a readable ink", () => {
     const { container } = render(<ClanLogo code="PED" color="#0f172a" />);
 
