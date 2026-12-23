@@ -7,14 +7,38 @@ WhatsApp. An AI rates how dirty the spot is, nearby reports merge into a single
 hotspot, and once enough people report the same place the city gets a work
 order. Students earn points for their faculty clan along the way.
 
-Built in 24 hours by team ReCode for a KU Leuven hackathon, which it won, and
-since then hardened into something that runs for real.
+The winning project of [Hack the Waste 2026](https://hackthewaste.com/2026),
+and it runs live:
 
-**Live demo: [leuvengo.zakariashahruri.com](https://leuvengo.zakariashahruri.com).**
+## Try it live: [leuvengo.zakariashahruri.com](https://leuvengo.zakariashahruri.com)
+
+<a href="https://leuvengo.zakariashahruri.com">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.webp">
+  <img src="docs/screenshots/overview-light.webp" alt="The city team's overview: reports in the last week, hotspots to clean, reports per day and the most reported hotspots">
+</picture>
+</a>
+
 The backend sleeps when nobody is using it, so the first page load takes about
-20 seconds while it wakes up. The site shows a notice while it waits. To see
-the city crew's side, log in as `crew@leuvengo.demo` / `cleanleuven` (the login
-page fills it in for you), which opens the work orders.
+20 seconds while it wakes up. The site shows a notice while it waits. Then:
+
+- **Report litter.** On the report page, the "In your browser" tab takes a
+  photo and a spot (your location, or a tap on the map of Leuven). The AI
+  scores it within seconds, and your report shows up on the map and in the
+  feed.
+- **Play as a student.** Pick a clan, follow the leaderboard and the photo
+  feed, and sign up to earn points of your own and spend them on rewards.
+- **Work as the city crew.** Log in as `crew@leuvengo.demo` / `cleanleuven`
+  (the login page fills it in for you) to see the work orders and mark them
+  done.
+
+The site opens on two weeks of demo reports played through the real pipeline:
+a few spots people keep reporting (Oude Markt after a night out, the station),
+some of them already cleaned up, a couple of clean streets and scattered
+one-offs. Their photos are illustrations drawn by the app, with more litter
+for dirtier scores. Every night at 04:00 (Leuven time) the demo throws away
+all reports, uploads included, and replays the two weeks, so the history never
+goes stale. Accounts, their points and redeemed vouchers are kept.
 
 It has two views over the same data:
 
@@ -26,11 +50,6 @@ It has two views over the same data:
 ## Screenshots
 
 They follow your GitHub theme, light or dark, like the site follows your system's.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.webp">
-  <img src="docs/screenshots/overview-light.webp" alt="The city team's overview: reports in the last week, hotspots to clean, reports per day and the most reported hotspots">
-</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/map-dark.webp">
@@ -51,6 +70,40 @@ They follow your GitHub theme, light or dark, like the site follows your system'
   <img src="docs/screenshots/rewards-light.webp" alt="The rewards a student can buy with their points, such as a city services tour and a bike day pass" width="260">
 </picture>
 </p>
+
+## How I built it
+
+Leuven Go started at [Hack the Waste 2026](https://hackthewaste.com/2026), an
+international student hackathon on 8 and 9 May 2026, where it won. I study at
+UCLL in Belgium and was part of team ReCode: four students from different
+parts of the world, with teammates from Turkey and South Africa. I wrote the
+code during those two days: the Spring Boot backend, the React app, the
+WhatsApp bot through Twilio, photo scoring with Gemini and a first litter
+forecast.
+
+A hackathon build only has to survive one demo. Afterwards I kept working on
+it until it could stay online for anyone to use:
+
+- **Security first.** Plain hashes of phone numbers became keyed pseudonyms,
+  and webhook signatures, safe photo downloads, hashed session tokens and rate
+  limits were added (see [Security and privacy](#security-and-privacy)).
+- **One pipeline.** WhatsApp and browser reports go through the same
+  ingestion, scoring and clustering code, and photo storage is pluggable
+  (the database or Azure Blob).
+- **A game you can finish.** The rewards could never be reached with the
+  hackathon's points. Now reports pay enough, accounts earn their own points,
+  and redeeming a reward returns a voucher, with stock and balances that can't
+  be spent twice.
+- **A real database.** Postgres with Flyway migrations in production, checked
+  in CI against a real Postgres in Docker.
+- **A rebuilt forecast.** The ML service got a gradient-boosted model in
+  place of the random forest, checked inputs and Leuven time zones, and its
+  own tests, and it now runs privately behind the API.
+- **Tested and deployed automatically.** Every part has a test suite, and
+  every push to `main` that passes CI is deployed (see
+  [Deployment](#deployment)).
+- **A full redesign.** A design system with light and dark themes, built for
+  phones first.
 
 ## How it works
 
@@ -103,7 +156,9 @@ flowchart LR
    Stock and balance are taken with conditional updates, so two people can't
    both get the last item and one balance can't be spent twice.
 6. **Predict.** A small scikit-learn model (gradient-boosted trees) estimates how
-   likely litter is across Leuven for any weekday and hour: the Oude Markt on a
+   likely litter is across Leuven for any weekday and hour. It is trained on
+   synthetic data drawn from a hand-written prior about when and where Leuven
+   gets messy (`ml/generate_data.py`): the Oude Markt on a
    Thursday night and the morning after, the station during the day, the campus
    during term. Next to the map, a 24-hour clock shows the day's likeliest spot
    for each hour. The backend proxies the model; browsers never call the ML
@@ -161,88 +216,6 @@ the response instead.
 | Messaging   | Twilio WhatsApp                                                            |
 | Hosting     | Vercel (frontend), Google Cloud Run (API, ML), Neon (Postgres); Terraform in `infra/` |
 
-## Running it locally
-
-You need Java 21, Maven, Node 22 and Python 3.13. Nothing else: dev uses an
-in-memory H2 database and seeds itself with a demo Leuven, including a crew
-account (`crew@leuvengo.demo` / `cleanleuven`) for the work orders page, which
-also logs you in as that crew with one click.
-
-The demo data is two weeks of reports played through the real pipeline: a few
-spots people keep reporting (Oude Markt after a night out, the station), some
-of them already cleaned up, a couple of clean streets and scattered one-offs.
-So the dashboards open with work orders in every state, a spread of street
-scores and a feed with photos. Every night at 04:00 (Leuven time) a demo
-instance throws away all reports, hotspots, work orders and photos, uploads
-included, and replays the two weeks afresh, so the history never goes stale. A host
-that sleeps when idle misses that run, so an instance that starts on a history
-more than a day old replays it before serving requests, and street scores are
-recomputed at every start. Accounts, their points and redeemed vouchers are
-kept. `LEUVENGO_DEMO_ENABLED=false`
-turns all of this off and keeps only the clans, streets and rewards.
-
-The clans are the teams of KU Leuven's 24 urenloop relay. Clan logos belong to
-their organisations; used for this non-commercial student project. Where each
-one comes from is listed in `frontend/src/assets/clans/SOURCES.md`.
-
-```bash
-# backend → http://localhost:8080
-cd backend && mvn spring-boot:run
-
-# frontend → http://localhost:5173 (proxies /api to the backend)
-cd frontend && npm install && npm run dev
-
-# ML service → http://localhost:8000 (only needed for the predictive heatmap)
-cd ml && python3.13 -m venv venv && venv/bin/pip install -r requirements.txt
-venv/bin/uvicorn api:app --port 8000
-# optional: regenerate the training data and retrain (deterministic)
-venv/bin/python generate_data.py && venv/bin/python train.py
-```
-
-If port 8080 is taken, run the backend with `--server.port=8099` and the
-frontend with `VITE_PROXY_TARGET=http://localhost:8099 npm run dev`.
-
-To run it the way production does, with Postgres and the prod profile, Docker
-Compose builds and starts the backend, the ML service and the database:
-
-```bash
-docker compose up --build --wait   # backend → http://localhost:8080
-cd frontend && npm run dev
-```
-
-Set `BACKEND_PORT` to publish the backend elsewhere, and `GEMINI_API_KEY` to
-score photos. The data lives in the `db-data` volume; `docker compose down -v`
-starts over.
-
-Without a `GEMINI_API_KEY`, photos still go through the pipeline but get a
-neutral score that is labelled "AI offline, demo score".
-
-## Configuration
-
-The backend reads environment variables (see `backend/.env.example`):
-
-| Variable                          | Needed       | Purpose                                                       |
-| --------------------------------- | ------------ | ------------------------------------------------------------- |
-| `SPRING_PROFILES_ACTIVE`          | prod         | `prod` switches to Postgres and the strict settings           |
-| `SPRING_DATASOURCE_URL` / `_USERNAME` / `_PASSWORD` | prod | Postgres connection                              |
-| `ALLOWED_ORIGINS`                 | prod         | Comma-separated frontend origins for CORS                     |
-| `PSEUDONYM_SECRET`                | prod         | HMAC key for sender pseudonyms; keep it stable                |
-| `ML_API_URL`                      | optional     | ML service, default `http://localhost:8000`                   |
-| `ML_GOOGLE_ID_TOKEN`              | Cloud Run    | `true` sends a Google ID token, for a private ML service      |
-| `GEMINI_API_KEY`, `GEMINI_MODEL`  | optional     | Photo scoring                                                 |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | WhatsApp | Replies, media downloads and webhook signatures            |
-| `TWILIO_WEBHOOK_URL`              | WhatsApp     | The exact webhook URL configured in Twilio                    |
-| `SITE_URL`                        | optional     | The website's URL, for the feed link in WhatsApp replies      |
-| `AZURE_STORAGE_CONNECTION_STRING`, `AZURE_STORAGE_CONTAINER` | optional | Store photos in Azure Blob instead of the database |
-| `LEUVENGO_DEMO_ENABLED`           | optional     | Default `true`: seed two weeks of demo reports and the crew login |
-| `LEUVENGO_DEMO_RESET_CRON`        | optional     | When the demo resets, default `0 0 4 * * *`; `-` disables it  |
-
-The frontend reads `VITE_API_BASE_URL`, `VITE_WHATSAPP_NUMBER`,
-`VITE_WHATSAPP_JOIN_CODE` and `VITE_CARTO_KEY` (the maps' basemap; without it
-they use OpenStreetMap's own tiles), plus `SITE_URL` at build time for the
-absolute social preview image URL; Vercel builds use the production URL instead
-(see `frontend/.env.example`).
-
 ## Deployment
 
 The frontend runs on Vercel, the API and the ML service on Google Cloud Run
@@ -269,28 +242,7 @@ pseudonym secret (generated) go there straight from Terraform, so they never
 pass through a person, but they are in the Terraform state, which is kept in
 a private Cloud Storage bucket.
 
-Setting it up once, with `gcloud`, `terraform`, a Neon API key and a Vercel
-token:
-
-```bash
-gcloud projects create <project-id> && gcloud billing projects link <project-id> --billing-account=<id>
-# Terraform needs these two to read the project and enable everything else.
-gcloud services enable cloudresourcemanager.googleapis.com serviceusage.googleapis.com --project=<project-id>
-gcloud storage buckets create gs://<project-id>-tfstate --location=europe-west1 \
-  --uniform-bucket-level-access --public-access-prevention
-gcloud storage buckets update gs://<project-id>-tfstate --versioning
-gcloud auth application-default login
-
-cd infra && cp terraform.tfvars.example terraform.tfvars   # fill it in
-export NEON_API_KEY=... VERCEL_API_TOKEN=...
-terraform init -backend-config="bucket=<project-id>-tfstate"
-terraform apply
-```
-
-Then save the `github_variables` output as repository variables
-(`gh variable set`) and a Vercel token as the `VERCEL_TOKEN` secret of a
-`production` environment. From then on, every push to `main` that passes all
-of CI is deployed by the same workflow:
+Every push to `main` that passes all of CI is deployed by the same workflow:
 
 ```
 tests, terraform checks, compose smoke test
@@ -338,33 +290,21 @@ Errors always come back as the same JSON shape (`status`, `error`, `message`,
 
 ## Tests
 
-```bash
-cd backend  && mvn clean verify                       # unit + integration tests
-cd frontend && npm run lint && npm run typecheck && npm test && npm run build
-cd ml       && pip install -r requirements-dev.txt && pytest
-```
+Each part has its own suite: JUnit and Spring integration tests for the
+backend, Vitest and Testing Library for the frontend, and pytest for the ML
+service. One backend test boots the app on a real Postgres in Docker
+(Testcontainers), so the Flyway migrations and entity mappings are checked
+against the production database. Another lists every endpoint that works
+without a login, so a new public endpoint fails the build until someone
+decides it may be public.
 
-The backend suite includes a test that boots the app on a real Postgres in
-Docker (Testcontainers), so the Flyway migrations and entity mappings are
-checked against the production database. It is skipped when Docker isn't
-running. GitHub Actions runs all three suites on every push, checks the
-Terraform (`fmt`, `validate`, tflint) and tests the budget kill switch, then
-builds the images, starts the compose stack and runs `scripts/smoke.sh`
-against it. The same script checks a deployed backend:
-`scripts/smoke.sh https://<backend-url>`.
+GitHub Actions runs all three suites on every push, checks the Terraform
+(`fmt`, `validate`, tflint) and tests the budget kill switch, then builds the
+images, starts the compose stack and smoke-tests it with `scripts/smoke.sh`.
+After a deploy, the same script checks the live API.
 
-## Limitations
+## Credits
 
-- **The ML model is trained on synthetic data**, generated from a hand-written
-  prior about when and where Leuven gets messy (nightlife, shopping streets,
-  campus term time, parks; see `ml/generate_data.py`). Its R² is measured
-  against that same prior, so it shows the pipeline, not real-world accuracy.
-- **The demo resets nightly.** Anything reported on the live demo is gone the
-  next morning (see above).
-- **Demo photos are drawn, not taken.** The seeded feed shows illustrated
-  street scenes generated by the app, with more litter for dirtier scores.
-  Reports sent in over WhatsApp or the browser keep their real photos.
-- **Planon is mocked.** Work orders get a Planon-style reference, but nothing is
-  sent to a real Planon instance.
-- **Rate limits are in memory**, so they are per instance. That's fine for a
-  single-instance deployment.
+The clans are the teams of KU Leuven's 24 urenloop relay. Clan logos belong to
+their organisations; used for this non-commercial student project. Where each
+one comes from is listed in `frontend/src/assets/clans/SOURCES.md`.
