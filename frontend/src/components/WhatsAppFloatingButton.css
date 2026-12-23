@@ -44,4 +44,9 @@
     right: 16px;
     bottom: calc(72px + var(--bottom-inset));
   }
+
+  /* At the end of the page the button sits over the footer, so its text wraps clear of it. */
+  :root:has(.wa-float-btn) .app-footer {
+    padding-inline: 72px;
+  }
 }

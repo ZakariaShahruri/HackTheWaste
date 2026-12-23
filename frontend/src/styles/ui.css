@@ -425,6 +425,19 @@ button.list-row:hover {
   background: var(--surface);
 }
 
+.app-footer-award {
+  white-space: nowrap;
+}
+
+.app-footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.app-footer a:hover {
+  color: var(--text);
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;

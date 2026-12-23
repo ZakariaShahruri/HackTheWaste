@@ -1,6 +1,7 @@
 import { Camera, Gift, Images, Map, Trophy } from "lucide-react";
 import { Suspense } from "react";
 import { Link, Outlet, useLocation } from "react-router";
+import { AppFooter } from "../components/AppFooter";
 import { PageSkeleton } from "../components/PageSkeleton";
 import { ServerWakeNotice } from "../components/ServerWakeNotice";
 import { TabBar, type Tab } from "../components/TabBar";
@@ -29,7 +30,7 @@ export function StudentLayout() {
           <Outlet />
         </Suspense>
       </main>
-      <footer className="app-footer">© 2026 ReCode</footer>
+      <AppFooter />
       {/* The report page has its own WhatsApp button. */}
       {pathname !== "/report" && <WhatsAppFloatingButton />}
       <TabBar tabs={PAGES} />

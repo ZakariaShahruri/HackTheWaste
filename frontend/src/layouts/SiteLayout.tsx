@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Outlet } from "react-router";
+import { AppFooter } from "../components/AppFooter";
 import { PageSkeleton } from "../components/PageSkeleton";
 import { ServerWakeNotice } from "../components/ServerWakeNotice";
 import { TopBar } from "../components/TopBar";
@@ -22,7 +23,7 @@ export function SiteLayout() {
           <Outlet />
         </Suspense>
       </main>
-      <footer className="app-footer">© 2026 ReCode</footer>
+      <AppFooter />
     </div>
   );
 }

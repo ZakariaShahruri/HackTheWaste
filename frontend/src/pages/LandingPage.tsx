@@ -26,7 +26,7 @@ export default function LandingPage() {
     <div className="container landing">
       <section className="landing-hero">
         <div className="landing-hero-text">
-          <p className="landing-eyebrow">Stad Leuven · Hack the Waste 2026</p>
+          <p className="landing-eyebrow">Winner of Hack the Waste 2026</p>
           <h1>Send one photo, and Leuven knows where to clean.</h1>
           <p className="landing-lede">
             AI scores every litter report, reports on the same spot add up to a work order for the city's
