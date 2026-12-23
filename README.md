@@ -7,8 +7,8 @@ WhatsApp. An AI rates how dirty the spot is, nearby reports merge into a single
 hotspot, and once enough people report the same place the city gets a work
 order. Students earn points for their faculty clan along the way.
 
-The winning project of [Hack the Waste 2026](https://hackthewaste.com/2026),
-and it runs live:
+Leuven Go won [Hack the Waste 2026](https://hackthewaste.com/2026), a 24-hour
+international student hackathon, and it runs live:
 
 ## Try it live: [leuvengo.zakariashahruri.com](https://leuvengo.zakariashahruri.com)
 
@@ -73,16 +73,16 @@ They follow your GitHub theme, light or dark, like the site follows your system'
 
 ## How I built it
 
-Leuven Go started at [Hack the Waste 2026](https://hackthewaste.com/2026), an
-international student hackathon on 8 and 9 May 2026, where it won. I study at
-UCLL in Belgium and was part of team ReCode: four students from different
-parts of the world, with teammates from Turkey and South Africa. I wrote the
-code during those two days: the Spring Boot backend, the React app, the
-WhatsApp bot through Twilio, photo scoring with Gemini and a first litter
-forecast.
+I'm Zakaria Shahruri, and I created Leuven Go as part of team ReCode at
+[Hack the Waste 2026](https://hackthewaste.com/2026), a 24-hour international
+student hackathon on 8 and 9 May 2026, where it won. I study at UCLL in
+Belgium; the team was four students from different parts of the world, with
+teammates from Turkey and South Africa. In those 24 hours I wrote the code:
+the Spring Boot backend, the React app, the WhatsApp bot through Twilio,
+photo scoring with Gemini and a first litter forecast.
 
-A hackathon build only has to survive one demo. Afterwards I kept working on
-it until it could stay online for anyone to use:
+A hackathon build only has to survive one demo. After the hackathon I kept
+improving it until it could stay online for anyone to use:
 
 - **Security first.** Plain hashes of phone numbers became keyed pseudonyms,
   and webhook signatures, safe photo downloads, hashed session tokens and rate
