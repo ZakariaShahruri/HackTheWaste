@@ -5,7 +5,7 @@
 **Cleanliness, gamified.** Residents send one photo and a location pin over
 WhatsApp. An AI rates how dirty the spot is, nearby reports merge into a single
 hotspot, and once enough people report the same place the city gets a work
-order. Students earn points for their faculty clan along the way.
+order. Students earn points for their clan along the way.
 
 Leuven Go won [Hack the Waste 2026](https://hackthewaste.com/2026), a 24-hour
 international student hackathon, and it runs live:
@@ -45,7 +45,7 @@ It has two views over the same data:
 | View             | For                | What it shows                                                                                       |
 | ---------------- | ------------------ | --------------------------------------------------------------------------------------------------- |
 | **Professional** | City teams         | Hotspots, street scores, charts of the last two weeks, a litter forecast, the crews' work-order queue |
-| **Student**      | KU Leuven students | Clan territories on the map, the clan leaderboard, a photo feed, the rewards marketplace            |
+| **Student**      | Students in Leuven | Clan territories on the map, the clan leaderboard, a photo feed, the rewards marketplace            |
 
 ## Screenshots
 
@@ -305,6 +305,8 @@ After a deploy, the same script checks the live API.
 
 ## Credits
 
-The clans are the teams of KU Leuven's 24 urenloop relay. Clan logos belong to
-their organisations; used for this non-commercial student project. Where each
+The clans are the university clans of Leuven: the student groups you hear about
+most around the city, from faculty circles and residences such as Thomas Morus
+to UCLL. They were the inspiration for the game. Clan logos belong to their
+organisations; used for this non-commercial student project. Where each
 one comes from is listed in `frontend/src/assets/clans/SOURCES.md`.

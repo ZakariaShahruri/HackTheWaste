@@ -1,13 +1,15 @@
 # Clan logos
 
-The clans are the teams of the 24 urenloop, KU Leuven's 24-hour relay between
-student associations. Each logo belongs to its organisation and is used here
-for this non-commercial student project. Files are trimmed, squared and
-resized to 128 px WebP, with a 64 px copy in `64/` for small sizes; nothing
-else is changed.
+The clans are the university clans of Leuven: the student groups you hear about
+most around the city, from faculty circles and residences such as Thomas Morus
+to UCLL. Each logo belongs to its organisation and is used here for this
+non-commercial student project. Files are trimmed, squared and resized to
+128 px WebP, with a 64 px copy in `64/` for small sizes; nothing else is
+changed.
 
-Unless noted, a logo is the one the official 24 urenloop site shows for that
-team: `https://24urenloop.be/verenigingen/<team>.png` (downloaded 2026-12-07).
+Most of them also run in the 24 urenloop relay, so unless noted, a logo is the
+one the official 24 urenloop site shows for that team:
+`https://24urenloop.be/verenigingen/<team>.png` (downloaded 2026-12-07).
 
 | Code | Clan | Source |
 | --- | --- | --- |

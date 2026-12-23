@@ -92,7 +92,7 @@ export default function SignupPage() {
 
         <div>
           <div className="field-label">
-            Clan <span className="muted">(optional, the faculty your reports score for)</span>
+            Clan <span className="muted">(optional, your reports earn it points)</span>
           </div>
           <ClanPills label="Clan" faculties={facultiesError ? [] : faculties} selected={clan} onSelect={setClan} />
           {clan && (
